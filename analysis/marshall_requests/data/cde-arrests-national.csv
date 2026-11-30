@@ -2526,7 +2526,7 @@ year,offense,field,category,value
 1990,all,Female Arrests By Age,65 and over,17019
 1990,all,Female Arrests By Age,Adult Other,0
 1990,all,Female Arrests By Age,Juvenile Other,0
-1990,all,Coverage,Share of population covered,0.9466416666666667
+1990,all,Coverage,Share of population covered,0.9466416666666668
 1990,11,Arrestee Sex,Male,18313
 1990,11,Arrestee Sex,Female,2157
 1990,11,Arrestee Race,Asian,0
@@ -3498,7 +3498,7 @@ year,offense,field,category,value
 1992,all,Female Arrests By Age,65 and over,17209
 1992,all,Female Arrests By Age,Adult Other,0
 1992,all,Female Arrests By Age,Juvenile Other,0
-1992,all,Coverage,Share of population covered,0.9317416666666667
+1992,all,Coverage,Share of population covered,0.9317416666666668
 1992,11,Arrestee Sex,Male,19305
 1992,11,Arrestee Sex,Female,2058
 1992,11,Arrestee Race,Asian,0
@@ -3984,7 +3984,7 @@ year,offense,field,category,value
 1993,all,Female Arrests By Age,65 and over,15255
 1993,all,Female Arrests By Age,Adult Other,0
 1993,all,Female Arrests By Age,Juvenile Other,0
-1993,all,Coverage,Share of population covered,0.9244916666666667
+1993,all,Coverage,Share of population covered,0.9244916666666668
 1993,11,Arrestee Sex,Male,19595
 1993,11,Arrestee Sex,Female,2009
 1993,11,Arrestee Race,Asian,0
@@ -8844,7 +8844,7 @@ year,offense,field,category,value
 2003,all,Female Arrests By Age,65 and over,11251
 2003,all,Female Arrests By Age,Adult Other,0
 2003,all,Female Arrests By Age,Juvenile Other,0
-2003,all,Coverage,Share of population covered,0.9183916666666667
+2003,all,Coverage,Share of population covered,0.9183916666666668
 2003,11,Arrestee Sex,Male,9477
 2003,11,Arrestee Sex,Female,1157
 2003,11,Arrestee Race,Asian,0
@@ -9330,7 +9330,7 @@ year,offense,field,category,value
 2004,all,Female Arrests By Age,65 and over,11985
 2004,all,Female Arrests By Age,Adult Other,0
 2004,all,Female Arrests By Age,Juvenile Other,0
-2004,all,Coverage,Share of population covered,0.9354166666666667
+2004,all,Coverage,Share of population covered,0.9354166666666668
 2004,11,Arrestee Sex,Male,9335
 2004,11,Arrestee Sex,Female,1209
 2004,11,Arrestee Race,Asian,0
@@ -10788,7 +10788,7 @@ year,offense,field,category,value
 2007,all,Female Arrests By Age,65 and over,12294
 2007,all,Female Arrests By Age,Adult Other,0
 2007,all,Female Arrests By Age,Juvenile Other,0
-2007,all,Coverage,Share of population covered,0.9632416666666667
+2007,all,Coverage,Share of population covered,0.9632416666666668
 2007,11,Arrestee Sex,Male,9596
 2007,11,Arrestee Sex,Female,1103
 2007,11,Arrestee Race,Asian,0
@@ -11760,7 +11760,7 @@ year,offense,field,category,value
 2009,all,Female Arrests By Age,65 and over,18801
 2009,all,Female Arrests By Age,Adult Other,0
 2009,all,Female Arrests By Age,Juvenile Other,0
-2009,all,Coverage,Share of population covered,0.9678166666666667
+2009,all,Coverage,Share of population covered,0.9678166666666668
 2009,11,Arrestee Sex,Male,9241
 2009,11,Arrestee Sex,Female,1089
 2009,11,Arrestee Race,Asian,0
@@ -12246,7 +12246,7 @@ year,offense,field,category,value
 2010,all,Female Arrests By Age,65 and over,14979
 2010,all,Female Arrests By Age,Adult Other,0
 2010,all,Female Arrests By Age,Juvenile Other,0
-2010,all,Coverage,Share of population covered,0.9792583333333333
+2010,all,Coverage,Share of population covered,0.9792583333333332
 2010,11,Arrestee Sex,Male,8350
 2010,11,Arrestee Sex,Female,1018
 2010,11,Arrestee Race,Asian,0
@@ -13704,7 +13704,7 @@ year,offense,field,category,value
 2013,all,Female Arrests By Age,65 and over,17704
 2013,all,Female Arrests By Age,Adult Other,0
 2013,all,Female Arrests By Age,Juvenile Other,0
-2013,all,Coverage,Share of population covered,0.9756666666666667
+2013,all,Coverage,Share of population covered,0.9756666666666668
 2013,11,Arrestee Sex,Male,7953
 2013,11,Arrestee Sex,Female,1059
 2013,11,Arrestee Race,Asian,128
@@ -14190,7 +14190,7 @@ year,offense,field,category,value
 2014,all,Female Arrests By Age,65 and over,18683
 2014,all,Female Arrests By Age,Adult Other,0
 2014,all,Female Arrests By Age,Juvenile Other,0
-2014,all,Coverage,Share of population covered,0.9737333333333333
+2014,all,Coverage,Share of population covered,0.9737333333333332
 2014,11,Arrestee Sex,Male,7784
 2014,11,Arrestee Sex,Female,1031
 2014,11,Arrestee Race,Asian,129
@@ -17106,7 +17106,7 @@ year,offense,field,category,value
 2020,all,Female Arrests By Age,65 and over,18966
 2020,all,Female Arrests By Age,Adult Other,102699
 2020,all,Female Arrests By Age,Juvenile Other,6679
-2020,all,Coverage,Share of population covered,0.9588500000000001
+2020,all,Coverage,Share of population covered,0.95885
 2020,11,Arrestee Sex,Male,10354
 2020,11,Arrestee Sex,Female,1476
 2020,11,Arrestee Race,Asian,125
@@ -18078,7 +18078,7 @@ year,offense,field,category,value
 2022,all,Female Arrests By Age,65 and over,24814
 2022,all,Female Arrests By Age,Adult Other,0
 2022,all,Female Arrests By Age,Juvenile Other,0
-2022,all,Coverage,Share of population covered,0.9480500000000001
+2022,all,Coverage,Share of population covered,0.94805
 2022,11,Arrestee Sex,Male,10120
 2022,11,Arrestee Sex,Female,1314
 2022,11,Arrestee Race,Asian,128
@@ -18564,7 +18564,7 @@ year,offense,field,category,value
 2023,all,Female Arrests By Age,65 and over,31407
 2023,all,Female Arrests By Age,Adult Other,0
 2023,all,Female Arrests By Age,Juvenile Other,0
-2023,all,Coverage,Share of population covered,0.9598416666666667
+2023,all,Coverage,Share of population covered,0.9598416666666668
 2023,11,Arrestee Sex,Male,10176
 2023,11,Arrestee Sex,Female,1283
 2023,11,Arrestee Race,Asian,136
@@ -19050,7 +19050,7 @@ year,offense,field,category,value
 2024,all,Female Arrests By Age,65 and over,36940
 2024,all,Female Arrests By Age,Adult Other,0
 2024,all,Female Arrests By Age,Juvenile Other,0
-2024,all,Coverage,Share of population covered,0.9649500000000001
+2024,all,Coverage,Share of population covered,0.96495
 2024,11,Arrestee Sex,Male,9142
 2024,11,Arrestee Sex,Female,1185
 2024,11,Arrestee Race,Asian,123
@@ -19925,3 +19925,3980 @@ year,offense,field,category,value
 2025,50,Female Arrests By Age,65 and over,1596
 2025,50,Female Arrests By Age,Adult Other,0
 2025,50,Female Arrests By Age,Juvenile Other,0
+1985,150,Arrestee Sex,Male,655971
+1985,150,Arrestee Sex,Female,104047
+1985,150,Arrestee Race,Asian,0
+1985,150,Arrestee Race,White,515625
+1985,150,Arrestee Race,Unknown,0
+1985,150,Arrestee Race,Multiple,0
+1985,150,Arrestee Race,Not Specified,0
+1985,150,Arrestee Race,Black or African American,235610
+1985,150,Arrestee Race,American Indian or Alaska Native,3190
+1985,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,0
+1985,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",4595
+1985,150,Offense Name,Rape,0
+1985,150,Offense Name,Arson,0
+1985,150,Offense Name,Fraud,0
+1985,150,Offense Name,Larceny,0
+1985,150,Offense Name,Robbery,0
+1985,150,Offense Name,Runaway,0
+1985,150,Offense Name,Weapons,0
+1985,150,Offense Name,Burglary,0
+1985,150,Offense Name,Gambling,0
+1985,150,Offense Name,Vagrancy,0
+1985,150,Offense Name,Suspicion,0
+1985,150,Offense Name,Vandalism,0
+1985,150,Offense Name,Drunkenness,0
+1985,150,Offense Name,Embezzlement,0
+1985,150,Offense Name,Sex Offenses,0
+1985,150,Offense Name,Rape (Legacy),0
+1985,150,Offense Name,Simple Assault,0
+1985,150,Offense Name,Drug Possession,0
+1985,150,Offense Name,Stolen Property,0
+1985,150,Offense Name,Human Trafficking,0
+1985,150,Offense Name,Aggravated Assault,0
+1985,150,Offense Name,All Other Offenses,0
+1985,150,Offense Name,Disorderly Conduct,0
+1985,150,Offense Name,Motor Vehicle Theft,0
+1985,150,Offense Name,Drug Abuse Violations,760018
+1985,150,Offense Name,Liquor Law Violations,0
+1985,150,Offense Name,Counterfeiting/Forgery,0
+1985,150,Offense Name,Drug Sale/Manufacturing,0
+1985,150,Offense Name,Drive Under the Influence,0
+1985,150,Offense Name,Manslaughter by Negligence,0
+1985,150,Offense Name,Murder and Nonnegligent Homicide,0
+1985,150,Offense Name,Curfew and Loitering Law Violations,0
+1985,150,Offense Name,Prostitution and Commercialized Vice,0
+1985,150,Offense Name,Offenses Against the Family and Children,0
+1985,150,Male Arrests By Age,15,13766
+1985,150,Male Arrests By Age,16,21447
+1985,150,Male Arrests By Age,17,28001
+1985,150,Male Arrests By Age,18,36316
+1985,150,Male Arrests By Age,19,39256
+1985,150,Male Arrests By Age,20,40747
+1985,150,Male Arrests By Age,21,41132
+1985,150,Male Arrests By Age,22,39826
+1985,150,Male Arrests By Age,23,38344
+1985,150,Male Arrests By Age,24,37020
+1985,150,Male Arrests By Age,10-12,1154
+1985,150,Male Arrests By Age,11-12,0
+1985,150,Male Arrests By Age,13-14,9785
+1985,150,Male Arrests By Age,25-29,143443
+1985,150,Male Arrests By Age,30-34,84312
+1985,150,Male Arrests By Age,35-39,42944
+1985,150,Male Arrests By Age,40-44,18767
+1985,150,Male Arrests By Age,45-49,8778
+1985,150,Male Arrests By Age,50-54,4970
+1985,150,Male Arrests By Age,55-59,2857
+1985,150,Male Arrests By Age,60-64,1689
+1985,150,Male Arrests By Age,Under 10,178
+1985,150,Male Arrests By Age,Under 11,0
+1985,150,Male Arrests By Age,65 and over,1239
+1985,150,Male Arrests By Age,Adult Other,0
+1985,150,Male Arrests By Age,Juvenile Other,0
+1985,150,Female Arrests By Age,15,2657
+1985,150,Female Arrests By Age,16,3293
+1985,150,Female Arrests By Age,17,3739
+1985,150,Female Arrests By Age,18,4597
+1985,150,Female Arrests By Age,19,5167
+1985,150,Female Arrests By Age,20,5692
+1985,150,Female Arrests By Age,21,6065
+1985,150,Female Arrests By Age,22,6079
+1985,150,Female Arrests By Age,23,6159
+1985,150,Female Arrests By Age,24,6205
+1985,150,Female Arrests By Age,10-12,333
+1985,150,Female Arrests By Age,11-12,0
+1985,150,Female Arrests By Age,13-14,2664
+1985,150,Female Arrests By Age,25-29,24519
+1985,150,Female Arrests By Age,30-34,14145
+1985,150,Female Arrests By Age,35-39,6847
+1985,150,Female Arrests By Age,40-44,3009
+1985,150,Female Arrests By Age,45-49,1332
+1985,150,Female Arrests By Age,50-54,695
+1985,150,Female Arrests By Age,55-59,436
+1985,150,Female Arrests By Age,60-64,227
+1985,150,Female Arrests By Age,Under 10,28
+1985,150,Female Arrests By Age,Under 11,0
+1985,150,Female Arrests By Age,65 and over,159
+1985,150,Female Arrests By Age,Adult Other,0
+1985,150,Female Arrests By Age,Juvenile Other,0
+1986,150,Arrestee Sex,Male,660069
+1986,150,Arrestee Sex,Female,110108
+1986,150,Arrestee Race,Asian,0
+1986,150,Arrestee Race,White,501596
+1986,150,Arrestee Race,Unknown,0
+1986,150,Arrestee Race,Multiple,0
+1986,150,Arrestee Race,Not Specified,0
+1986,150,Arrestee Race,Black or African American,260493
+1986,150,Arrestee Race,American Indian or Alaska Native,3204
+1986,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,0
+1986,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",3702
+1986,150,Offense Name,Rape,0
+1986,150,Offense Name,Arson,0
+1986,150,Offense Name,Fraud,0
+1986,150,Offense Name,Larceny,0
+1986,150,Offense Name,Robbery,0
+1986,150,Offense Name,Runaway,0
+1986,150,Offense Name,Weapons,0
+1986,150,Offense Name,Burglary,0
+1986,150,Offense Name,Gambling,0
+1986,150,Offense Name,Vagrancy,0
+1986,150,Offense Name,Suspicion,0
+1986,150,Offense Name,Vandalism,0
+1986,150,Offense Name,Drunkenness,0
+1986,150,Offense Name,Embezzlement,0
+1986,150,Offense Name,Sex Offenses,0
+1986,150,Offense Name,Rape (Legacy),0
+1986,150,Offense Name,Simple Assault,0
+1986,150,Offense Name,Drug Possession,0
+1986,150,Offense Name,Stolen Property,0
+1986,150,Offense Name,Human Trafficking,0
+1986,150,Offense Name,Aggravated Assault,0
+1986,150,Offense Name,All Other Offenses,0
+1986,150,Offense Name,Disorderly Conduct,0
+1986,150,Offense Name,Motor Vehicle Theft,0
+1986,150,Offense Name,Drug Abuse Violations,770177
+1986,150,Offense Name,Liquor Law Violations,0
+1986,150,Offense Name,Counterfeiting/Forgery,0
+1986,150,Offense Name,Drug Sale/Manufacturing,0
+1986,150,Offense Name,Drive Under the Influence,0
+1986,150,Offense Name,Manslaughter by Negligence,0
+1986,150,Offense Name,Murder and Nonnegligent Homicide,0
+1986,150,Offense Name,Curfew and Loitering Law Violations,0
+1986,150,Offense Name,Prostitution and Commercialized Vice,0
+1986,150,Offense Name,Offenses Against the Family and Children,0
+1986,150,Male Arrests By Age,15,11489
+1986,150,Male Arrests By Age,16,19412
+1986,150,Male Arrests By Age,17,26512
+1986,150,Male Arrests By Age,18,34137
+1986,150,Male Arrests By Age,19,36375
+1986,150,Male Arrests By Age,20,36946
+1986,150,Male Arrests By Age,21,38497
+1986,150,Male Arrests By Age,22,38254
+1986,150,Male Arrests By Age,23,37313
+1986,150,Male Arrests By Age,24,35908
+1986,150,Male Arrests By Age,10-12,846
+1986,150,Male Arrests By Age,11-12,0
+1986,150,Male Arrests By Age,13-14,7168
+1986,150,Male Arrests By Age,25-29,149263
+1986,150,Male Arrests By Age,30-34,92871
+1986,150,Male Arrests By Age,35-39,50998
+1986,150,Male Arrests By Age,40-44,21237
+1986,150,Male Arrests By Age,45-49,10379
+1986,150,Male Arrests By Age,50-54,5539
+1986,150,Male Arrests By Age,55-59,3284
+1986,150,Male Arrests By Age,60-64,1951
+1986,150,Male Arrests By Age,Under 10,188
+1986,150,Male Arrests By Age,Under 11,0
+1986,150,Male Arrests By Age,65 and over,1502
+1986,150,Male Arrests By Age,Adult Other,0
+1986,150,Male Arrests By Age,Juvenile Other,0
+1986,150,Female Arrests By Age,15,2104
+1986,150,Female Arrests By Age,16,2931
+1986,150,Female Arrests By Age,17,3616
+1986,150,Female Arrests By Age,18,4408
+1986,150,Female Arrests By Age,19,5011
+1986,150,Female Arrests By Age,20,5367
+1986,150,Female Arrests By Age,21,5838
+1986,150,Female Arrests By Age,22,6237
+1986,150,Female Arrests By Age,23,6416
+1986,150,Female Arrests By Age,24,6454
+1986,150,Female Arrests By Age,10-12,249
+1986,150,Female Arrests By Age,11-12,0
+1986,150,Female Arrests By Age,13-14,1828
+1986,150,Female Arrests By Age,25-29,27507
+1986,150,Female Arrests By Age,30-34,17126
+1986,150,Female Arrests By Age,35-39,8394
+1986,150,Female Arrests By Age,40-44,3367
+1986,150,Female Arrests By Age,45-49,1542
+1986,150,Female Arrests By Age,50-54,721
+1986,150,Female Arrests By Age,55-59,482
+1986,150,Female Arrests By Age,60-64,283
+1986,150,Female Arrests By Age,Under 10,28
+1986,150,Female Arrests By Age,Under 11,0
+1986,150,Female Arrests By Age,65 and over,199
+1986,150,Female Arrests By Age,Adult Other,0
+1986,150,Female Arrests By Age,Juvenile Other,0
+1987,150,Arrestee Sex,Male,731421
+1987,150,Arrestee Sex,Female,128255
+1987,150,Arrestee Race,Asian,0
+1987,150,Arrestee Race,White,544201
+1987,150,Arrestee Race,Unknown,0
+1987,150,Arrestee Race,Multiple,0
+1987,150,Arrestee Race,Not Specified,0
+1987,150,Arrestee Race,Black or African American,306403
+1987,150,Arrestee Race,American Indian or Alaska Native,3301
+1987,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,0
+1987,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",3902
+1987,150,Offense Name,Rape,0
+1987,150,Offense Name,Arson,0
+1987,150,Offense Name,Fraud,0
+1987,150,Offense Name,Larceny,0
+1987,150,Offense Name,Robbery,0
+1987,150,Offense Name,Runaway,0
+1987,150,Offense Name,Weapons,0
+1987,150,Offense Name,Burglary,0
+1987,150,Offense Name,Gambling,0
+1987,150,Offense Name,Vagrancy,0
+1987,150,Offense Name,Suspicion,0
+1987,150,Offense Name,Vandalism,0
+1987,150,Offense Name,Drunkenness,0
+1987,150,Offense Name,Embezzlement,0
+1987,150,Offense Name,Sex Offenses,0
+1987,150,Offense Name,Rape (Legacy),0
+1987,150,Offense Name,Simple Assault,0
+1987,150,Offense Name,Drug Possession,0
+1987,150,Offense Name,Stolen Property,0
+1987,150,Offense Name,Human Trafficking,0
+1987,150,Offense Name,Aggravated Assault,0
+1987,150,Offense Name,All Other Offenses,0
+1987,150,Offense Name,Disorderly Conduct,0
+1987,150,Offense Name,Motor Vehicle Theft,0
+1987,150,Offense Name,Drug Abuse Violations,859676
+1987,150,Offense Name,Liquor Law Violations,0
+1987,150,Offense Name,Counterfeiting/Forgery,0
+1987,150,Offense Name,Drug Sale/Manufacturing,0
+1987,150,Offense Name,Drive Under the Influence,0
+1987,150,Offense Name,Manslaughter by Negligence,0
+1987,150,Offense Name,Murder and Nonnegligent Homicide,0
+1987,150,Offense Name,Curfew and Loitering Law Violations,0
+1987,150,Offense Name,Prostitution and Commercialized Vice,0
+1987,150,Offense Name,Offenses Against the Family and Children,0
+1987,150,Male Arrests By Age,15,11467
+1987,150,Male Arrests By Age,16,20513
+1987,150,Male Arrests By Age,17,29320
+1987,150,Male Arrests By Age,18,37449
+1987,150,Male Arrests By Age,19,39493
+1987,150,Male Arrests By Age,20,38693
+1987,150,Male Arrests By Age,21,40356
+1987,150,Male Arrests By Age,22,40559
+1987,150,Male Arrests By Age,23,40249
+1987,150,Male Arrests By Age,24,39589
+1987,150,Male Arrests By Age,10-12,729
+1987,150,Male Arrests By Age,11-12,0
+1987,150,Male Arrests By Age,13-14,7323
+1987,150,Male Arrests By Age,25-29,167047
+1987,150,Male Arrests By Age,30-34,109217
+1987,150,Male Arrests By Age,35-39,60384
+1987,150,Male Arrests By Age,40-44,26042
+1987,150,Male Arrests By Age,45-49,11722
+1987,150,Male Arrests By Age,50-54,5585
+1987,150,Male Arrests By Age,55-59,2911
+1987,150,Male Arrests By Age,60-64,1403
+1987,150,Male Arrests By Age,Under 10,264
+1987,150,Male Arrests By Age,Under 11,0
+1987,150,Male Arrests By Age,65 and over,1106
+1987,150,Male Arrests By Age,Adult Other,0
+1987,150,Male Arrests By Age,Juvenile Other,0
+1987,150,Female Arrests By Age,15,1855
+1987,150,Female Arrests By Age,16,3002
+1987,150,Female Arrests By Age,17,3806
+1987,150,Female Arrests By Age,18,4850
+1987,150,Female Arrests By Age,19,5487
+1987,150,Female Arrests By Age,20,5969
+1987,150,Female Arrests By Age,21,6376
+1987,150,Female Arrests By Age,22,6930
+1987,150,Female Arrests By Age,23,7219
+1987,150,Female Arrests By Age,24,7312
+1987,150,Female Arrests By Age,10-12,189
+1987,150,Female Arrests By Age,11-12,0
+1987,150,Female Arrests By Age,13-14,1681
+1987,150,Female Arrests By Age,25-29,32989
+1987,150,Female Arrests By Age,30-34,21764
+1987,150,Female Arrests By Age,35-39,10514
+1987,150,Female Arrests By Age,40-44,4620
+1987,150,Female Arrests By Age,45-49,1945
+1987,150,Female Arrests By Age,50-54,896
+1987,150,Female Arrests By Age,55-59,437
+1987,150,Female Arrests By Age,60-64,193
+1987,150,Female Arrests By Age,Under 10,45
+1987,150,Female Arrests By Age,Under 11,0
+1987,150,Female Arrests By Age,65 and over,176
+1987,150,Female Arrests By Age,Adult Other,0
+1987,150,Female Arrests By Age,Juvenile Other,0
+1988,150,Arrestee Sex,Male,776775
+1988,150,Arrestee Sex,Female,141075
+1988,150,Arrestee Race,Asian,0
+1988,150,Arrestee Race,White,544578
+1988,150,Arrestee Race,Unknown,0
+1988,150,Arrestee Race,Multiple,0
+1988,150,Arrestee Race,Not Specified,0
+1988,150,Arrestee Race,Black or African American,363245
+1988,150,Arrestee Race,American Indian or Alaska Native,3521
+1988,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,0
+1988,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",4354
+1988,150,Offense Name,Rape,0
+1988,150,Offense Name,Arson,0
+1988,150,Offense Name,Fraud,0
+1988,150,Offense Name,Larceny,0
+1988,150,Offense Name,Robbery,0
+1988,150,Offense Name,Runaway,0
+1988,150,Offense Name,Weapons,0
+1988,150,Offense Name,Burglary,0
+1988,150,Offense Name,Gambling,0
+1988,150,Offense Name,Vagrancy,0
+1988,150,Offense Name,Suspicion,0
+1988,150,Offense Name,Vandalism,0
+1988,150,Offense Name,Drunkenness,0
+1988,150,Offense Name,Embezzlement,0
+1988,150,Offense Name,Sex Offenses,0
+1988,150,Offense Name,Rape (Legacy),0
+1988,150,Offense Name,Simple Assault,0
+1988,150,Offense Name,Drug Possession,0
+1988,150,Offense Name,Stolen Property,0
+1988,150,Offense Name,Human Trafficking,0
+1988,150,Offense Name,Aggravated Assault,0
+1988,150,Offense Name,All Other Offenses,0
+1988,150,Offense Name,Disorderly Conduct,0
+1988,150,Offense Name,Motor Vehicle Theft,0
+1988,150,Offense Name,Drug Abuse Violations,917850
+1988,150,Offense Name,Liquor Law Violations,0
+1988,150,Offense Name,Counterfeiting/Forgery,0
+1988,150,Offense Name,Drug Sale/Manufacturing,0
+1988,150,Offense Name,Drive Under the Influence,0
+1988,150,Offense Name,Manslaughter by Negligence,0
+1988,150,Offense Name,Murder and Nonnegligent Homicide,0
+1988,150,Offense Name,Curfew and Loitering Law Violations,0
+1988,150,Offense Name,Prostitution and Commercialized Vice,0
+1988,150,Offense Name,Offenses Against the Family and Children,0
+1988,150,Male Arrests By Age,15,11840
+1988,150,Male Arrests By Age,16,20461
+1988,150,Male Arrests By Age,17,32091
+1988,150,Male Arrests By Age,18,42373
+1988,150,Male Arrests By Age,19,42705
+1988,150,Male Arrests By Age,20,41210
+1988,150,Male Arrests By Age,21,40565
+1988,150,Male Arrests By Age,22,40264
+1988,150,Male Arrests By Age,23,40266
+1988,150,Male Arrests By Age,24,39909
+1988,150,Male Arrests By Age,10-12,932
+1988,150,Male Arrests By Age,11-12,0
+1988,150,Male Arrests By Age,13-14,7888
+1988,150,Male Arrests By Age,25-29,173904
+1988,150,Male Arrests By Age,30-34,120103
+1988,150,Male Arrests By Age,35-39,66917
+1988,150,Male Arrests By Age,40-44,30469
+1988,150,Male Arrests By Age,45-49,13078
+1988,150,Male Arrests By Age,50-54,6021
+1988,150,Male Arrests By Age,55-59,3027
+1988,150,Male Arrests By Age,60-64,1459
+1988,150,Male Arrests By Age,Under 10,197
+1988,150,Male Arrests By Age,Under 11,0
+1988,150,Male Arrests By Age,65 and over,1096
+1988,150,Male Arrests By Age,Adult Other,0
+1988,150,Male Arrests By Age,Juvenile Other,0
+1988,150,Female Arrests By Age,15,1843
+1988,150,Female Arrests By Age,16,2713
+1988,150,Female Arrests By Age,17,3948
+1988,150,Female Arrests By Age,18,5471
+1988,150,Female Arrests By Age,19,5766
+1988,150,Female Arrests By Age,20,6193
+1988,150,Female Arrests By Age,21,6697
+1988,150,Female Arrests By Age,22,7018
+1988,150,Female Arrests By Age,23,7411
+1988,150,Female Arrests By Age,24,7979
+1988,150,Female Arrests By Age,10-12,204
+1988,150,Female Arrests By Age,11-12,0
+1988,150,Female Arrests By Age,13-14,1591
+1988,150,Female Arrests By Age,25-29,36529
+1988,150,Female Arrests By Age,30-34,25588
+1988,150,Female Arrests By Age,35-39,12682
+1988,150,Female Arrests By Age,40-44,5531
+1988,150,Female Arrests By Age,45-49,2121
+1988,150,Female Arrests By Age,50-54,884
+1988,150,Female Arrests By Age,55-59,458
+1988,150,Female Arrests By Age,60-64,231
+1988,150,Female Arrests By Age,Under 10,41
+1988,150,Female Arrests By Age,Under 11,0
+1988,150,Female Arrests By Age,65 and over,176
+1988,150,Female Arrests By Age,Adult Other,0
+1988,150,Female Arrests By Age,Juvenile Other,0
+1989,150,Arrestee Sex,Male,938675
+1989,150,Arrestee Sex,Female,181670
+1989,150,Arrestee Race,Asian,0
+1989,150,Arrestee Race,White,646132
+1989,150,Arrestee Race,Unknown,0
+1989,150,Arrestee Race,Multiple,0
+1989,150,Arrestee Race,Not Specified,0
+1989,150,Arrestee Race,Black or African American,465770
+1989,150,Arrestee Race,American Indian or Alaska Native,3730
+1989,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,0
+1989,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",2787
+1989,150,Offense Name,Rape,0
+1989,150,Offense Name,Arson,0
+1989,150,Offense Name,Fraud,0
+1989,150,Offense Name,Larceny,0
+1989,150,Offense Name,Robbery,0
+1989,150,Offense Name,Runaway,0
+1989,150,Offense Name,Weapons,0
+1989,150,Offense Name,Burglary,0
+1989,150,Offense Name,Gambling,0
+1989,150,Offense Name,Vagrancy,0
+1989,150,Offense Name,Suspicion,0
+1989,150,Offense Name,Vandalism,0
+1989,150,Offense Name,Drunkenness,0
+1989,150,Offense Name,Embezzlement,0
+1989,150,Offense Name,Sex Offenses,0
+1989,150,Offense Name,Rape (Legacy),0
+1989,150,Offense Name,Simple Assault,0
+1989,150,Offense Name,Drug Possession,0
+1989,150,Offense Name,Stolen Property,0
+1989,150,Offense Name,Human Trafficking,0
+1989,150,Offense Name,Aggravated Assault,0
+1989,150,Offense Name,All Other Offenses,0
+1989,150,Offense Name,Disorderly Conduct,0
+1989,150,Offense Name,Motor Vehicle Theft,0
+1989,150,Offense Name,Drug Abuse Violations,1120345
+1989,150,Offense Name,Liquor Law Violations,0
+1989,150,Offense Name,Counterfeiting/Forgery,0
+1989,150,Offense Name,Drug Sale/Manufacturing,0
+1989,150,Offense Name,Drive Under the Influence,0
+1989,150,Offense Name,Manslaughter by Negligence,0
+1989,150,Offense Name,Murder and Nonnegligent Homicide,0
+1989,150,Offense Name,Curfew and Loitering Law Violations,0
+1989,150,Offense Name,Prostitution and Commercialized Vice,0
+1989,150,Offense Name,Offenses Against the Family and Children,0
+1989,150,Male Arrests By Age,15,13540
+1989,150,Male Arrests By Age,16,23288
+1989,150,Male Arrests By Age,17,34757
+1989,150,Male Arrests By Age,18,51353
+1989,150,Male Arrests By Age,19,52491
+1989,150,Male Arrests By Age,20,49443
+1989,150,Male Arrests By Age,21,47884
+1989,150,Male Arrests By Age,22,46070
+1989,150,Male Arrests By Age,23,45455
+1989,150,Male Arrests By Age,24,45795
+1989,150,Male Arrests By Age,10-12,1113
+1989,150,Male Arrests By Age,11-12,0
+1989,150,Male Arrests By Age,13-14,9319
+1989,150,Male Arrests By Age,25-29,207639
+1989,150,Male Arrests By Age,30-34,149842
+1989,150,Male Arrests By Age,35-39,87058
+1989,150,Male Arrests By Age,40-44,40889
+1989,150,Male Arrests By Age,45-49,17705
+1989,150,Male Arrests By Age,50-54,7589
+1989,150,Male Arrests By Age,55-59,3861
+1989,150,Male Arrests By Age,60-64,1786
+1989,150,Male Arrests By Age,Under 10,278
+1989,150,Male Arrests By Age,Under 11,0
+1989,150,Male Arrests By Age,65 and over,1520
+1989,150,Male Arrests By Age,Adult Other,0
+1989,150,Male Arrests By Age,Juvenile Other,0
+1989,150,Female Arrests By Age,15,1857
+1989,150,Female Arrests By Age,16,2846
+1989,150,Female Arrests By Age,17,4043
+1989,150,Female Arrests By Age,18,6271
+1989,150,Female Arrests By Age,19,7236
+1989,150,Female Arrests By Age,20,7526
+1989,150,Female Arrests By Age,21,7950
+1989,150,Female Arrests By Age,22,8312
+1989,150,Female Arrests By Age,23,8956
+1989,150,Female Arrests By Age,24,9666
+1989,150,Female Arrests By Age,10-12,233
+1989,150,Female Arrests By Age,11-12,0
+1989,150,Female Arrests By Age,13-14,1748
+1989,150,Female Arrests By Age,25-29,47722
+1989,150,Female Arrests By Age,30-34,35297
+1989,150,Female Arrests By Age,35-39,18728
+1989,150,Female Arrests By Age,40-44,7938
+1989,150,Female Arrests By Age,45-49,2992
+1989,150,Female Arrests By Age,50-54,1222
+1989,150,Female Arrests By Age,55-59,579
+1989,150,Female Arrests By Age,60-64,251
+1989,150,Female Arrests By Age,Under 10,52
+1989,150,Female Arrests By Age,Under 11,0
+1989,150,Female Arrests By Age,65 and over,245
+1989,150,Female Arrests By Age,Adult Other,0
+1989,150,Female Arrests By Age,Juvenile Other,0
+1990,150,Arrestee Sex,Male,811502
+1990,150,Arrestee Sex,Female,161266
+1990,150,Arrestee Race,Asian,0
+1990,150,Arrestee Race,White,562866
+1990,150,Arrestee Race,Unknown,0
+1990,150,Arrestee Race,Multiple,0
+1990,150,Arrestee Race,Not Specified,0
+1990,150,Arrestee Race,Black or African American,400629
+1990,150,Arrestee Race,American Indian or Alaska Native,3141
+1990,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,0
+1990,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",3986
+1990,150,Offense Name,Rape,0
+1990,150,Offense Name,Arson,0
+1990,150,Offense Name,Fraud,0
+1990,150,Offense Name,Larceny,0
+1990,150,Offense Name,Robbery,0
+1990,150,Offense Name,Runaway,0
+1990,150,Offense Name,Weapons,0
+1990,150,Offense Name,Burglary,0
+1990,150,Offense Name,Gambling,0
+1990,150,Offense Name,Vagrancy,0
+1990,150,Offense Name,Suspicion,0
+1990,150,Offense Name,Vandalism,0
+1990,150,Offense Name,Drunkenness,0
+1990,150,Offense Name,Embezzlement,0
+1990,150,Offense Name,Sex Offenses,0
+1990,150,Offense Name,Rape (Legacy),0
+1990,150,Offense Name,Simple Assault,0
+1990,150,Offense Name,Drug Possession,0
+1990,150,Offense Name,Stolen Property,0
+1990,150,Offense Name,Human Trafficking,0
+1990,150,Offense Name,Aggravated Assault,0
+1990,150,Offense Name,All Other Offenses,0
+1990,150,Offense Name,Disorderly Conduct,0
+1990,150,Offense Name,Motor Vehicle Theft,0
+1990,150,Offense Name,Drug Abuse Violations,972768
+1990,150,Offense Name,Liquor Law Violations,0
+1990,150,Offense Name,Counterfeiting/Forgery,0
+1990,150,Offense Name,Drug Sale/Manufacturing,0
+1990,150,Offense Name,Drive Under the Influence,0
+1990,150,Offense Name,Manslaughter by Negligence,0
+1990,150,Offense Name,Murder and Nonnegligent Homicide,0
+1990,150,Offense Name,Curfew and Loitering Law Violations,0
+1990,150,Offense Name,Prostitution and Commercialized Vice,0
+1990,150,Offense Name,Offenses Against the Family and Children,0
+1990,150,Male Arrests By Age,15,10550
+1990,150,Male Arrests By Age,16,18118
+1990,150,Male Arrests By Age,17,27413
+1990,150,Male Arrests By Age,18,39841
+1990,150,Male Arrests By Age,19,44337
+1990,150,Male Arrests By Age,20,42836
+1990,150,Male Arrests By Age,21,40214
+1990,150,Male Arrests By Age,22,38092
+1990,150,Male Arrests By Age,23,36513
+1990,150,Male Arrests By Age,24,36995
+1990,150,Male Arrests By Age,10-12,760
+1990,150,Male Arrests By Age,11-12,0
+1990,150,Male Arrests By Age,13-14,7234
+1990,150,Male Arrests By Age,25-29,175886
+1990,150,Male Arrests By Age,30-34,135777
+1990,150,Male Arrests By Age,35-39,82896
+1990,150,Male Arrests By Age,40-44,41724
+1990,150,Male Arrests By Age,45-49,17476
+1990,150,Male Arrests By Age,50-54,7820
+1990,150,Male Arrests By Age,55-59,3597
+1990,150,Male Arrests By Age,60-64,1900
+1990,150,Male Arrests By Age,Under 10,184
+1990,150,Male Arrests By Age,Under 11,0
+1990,150,Male Arrests By Age,65 and over,1339
+1990,150,Male Arrests By Age,Adult Other,0
+1990,150,Male Arrests By Age,Juvenile Other,0
+1990,150,Female Arrests By Age,15,1467
+1990,150,Female Arrests By Age,16,2103
+1990,150,Female Arrests By Age,17,2954
+1990,150,Female Arrests By Age,18,4581
+1990,150,Female Arrests By Age,19,5759
+1990,150,Female Arrests By Age,20,5991
+1990,150,Female Arrests By Age,21,6531
+1990,150,Female Arrests By Age,22,6843
+1990,150,Female Arrests By Age,23,7172
+1990,150,Female Arrests By Age,24,7779
+1990,150,Female Arrests By Age,10-12,171
+1990,150,Female Arrests By Age,11-12,0
+1990,150,Female Arrests By Age,13-14,1266
+1990,150,Female Arrests By Age,25-29,41804
+1990,150,Female Arrests By Age,30-34,33904
+1990,150,Female Arrests By Age,35-39,19129
+1990,150,Female Arrests By Age,40-44,8358
+1990,150,Female Arrests By Age,45-49,3092
+1990,150,Female Arrests By Age,50-54,1286
+1990,150,Female Arrests By Age,55-59,553
+1990,150,Female Arrests By Age,60-64,249
+1990,150,Female Arrests By Age,Under 10,27
+1990,150,Female Arrests By Age,Under 11,0
+1990,150,Female Arrests By Age,65 and over,247
+1990,150,Female Arrests By Age,Adult Other,0
+1990,150,Female Arrests By Age,Juvenile Other,0
+1991,150,Arrestee Sex,Male,724576
+1991,150,Arrestee Sex,Female,142129
+1991,150,Arrestee Race,Asian,0
+1991,150,Arrestee Race,White,494077
+1991,150,Arrestee Race,Unknown,0
+1991,150,Arrestee Race,Multiple,0
+1991,150,Arrestee Race,Not Specified,0
+1991,150,Arrestee Race,Black or African American,364025
+1991,150,Arrestee Race,American Indian or Alaska Native,2800
+1991,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,0
+1991,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",4361
+1991,150,Offense Name,Rape,0
+1991,150,Offense Name,Arson,0
+1991,150,Offense Name,Fraud,0
+1991,150,Offense Name,Larceny,0
+1991,150,Offense Name,Robbery,0
+1991,150,Offense Name,Runaway,0
+1991,150,Offense Name,Weapons,0
+1991,150,Offense Name,Burglary,0
+1991,150,Offense Name,Gambling,0
+1991,150,Offense Name,Vagrancy,0
+1991,150,Offense Name,Suspicion,0
+1991,150,Offense Name,Vandalism,0
+1991,150,Offense Name,Drunkenness,0
+1991,150,Offense Name,Embezzlement,0
+1991,150,Offense Name,Sex Offenses,0
+1991,150,Offense Name,Rape (Legacy),0
+1991,150,Offense Name,Simple Assault,0
+1991,150,Offense Name,Drug Possession,0
+1991,150,Offense Name,Stolen Property,0
+1991,150,Offense Name,Human Trafficking,0
+1991,150,Offense Name,Aggravated Assault,0
+1991,150,Offense Name,All Other Offenses,0
+1991,150,Offense Name,Disorderly Conduct,0
+1991,150,Offense Name,Motor Vehicle Theft,0
+1991,150,Offense Name,Drug Abuse Violations,866705
+1991,150,Offense Name,Liquor Law Violations,0
+1991,150,Offense Name,Counterfeiting/Forgery,0
+1991,150,Offense Name,Drug Sale/Manufacturing,0
+1991,150,Offense Name,Drive Under the Influence,0
+1991,150,Offense Name,Manslaughter by Negligence,0
+1991,150,Offense Name,Murder and Nonnegligent Homicide,0
+1991,150,Offense Name,Curfew and Loitering Law Violations,0
+1991,150,Offense Name,Prostitution and Commercialized Vice,0
+1991,150,Offense Name,Offenses Against the Family and Children,0
+1991,150,Male Arrests By Age,15,9874
+1991,150,Male Arrests By Age,16,17060
+1991,150,Male Arrests By Age,17,24781
+1991,150,Male Arrests By Age,18,35461
+1991,150,Male Arrests By Age,19,38034
+1991,150,Male Arrests By Age,20,39021
+1991,150,Male Arrests By Age,21,37226
+1991,150,Male Arrests By Age,22,34031
+1991,150,Male Arrests By Age,23,32387
+1991,150,Male Arrests By Age,24,31312
+1991,150,Male Arrests By Age,10-12,798
+1991,150,Male Arrests By Age,11-12,0
+1991,150,Male Arrests By Age,13-14,6846
+1991,150,Male Arrests By Age,25-29,149602
+1991,150,Male Arrests By Age,30-34,121345
+1991,150,Male Arrests By Age,35-39,75896
+1991,150,Male Arrests By Age,40-44,40353
+1991,150,Male Arrests By Age,45-49,16865
+1991,150,Male Arrests By Age,50-54,7294
+1991,150,Male Arrests By Age,55-59,3301
+1991,150,Male Arrests By Age,60-64,1605
+1991,150,Male Arrests By Age,Under 10,139
+1991,150,Male Arrests By Age,Under 11,0
+1991,150,Male Arrests By Age,65 and over,1345
+1991,150,Male Arrests By Age,Adult Other,0
+1991,150,Male Arrests By Age,Juvenile Other,0
+1991,150,Female Arrests By Age,15,1301
+1991,150,Female Arrests By Age,16,1863
+1991,150,Female Arrests By Age,17,2462
+1991,150,Female Arrests By Age,18,4004
+1991,150,Female Arrests By Age,19,4701
+1991,150,Female Arrests By Age,20,5387
+1991,150,Female Arrests By Age,21,5717
+1991,150,Female Arrests By Age,22,5688
+1991,150,Female Arrests By Age,23,6009
+1991,150,Female Arrests By Age,24,6406
+1991,150,Female Arrests By Age,10-12,171
+1991,150,Female Arrests By Age,11-12,0
+1991,150,Female Arrests By Age,13-14,1272
+1991,150,Female Arrests By Age,25-29,35031
+1991,150,Female Arrests By Age,30-34,30711
+1991,150,Female Arrests By Age,35-39,18172
+1991,150,Female Arrests By Age,40-44,7999
+1991,150,Female Arrests By Age,45-49,2892
+1991,150,Female Arrests By Age,50-54,1278
+1991,150,Female Arrests By Age,55-59,511
+1991,150,Female Arrests By Age,60-64,264
+1991,150,Female Arrests By Age,Under 10,28
+1991,150,Female Arrests By Age,Under 11,0
+1991,150,Female Arrests By Age,65 and over,262
+1991,150,Female Arrests By Age,Adult Other,0
+1991,150,Female Arrests By Age,Juvenile Other,0
+1992,150,Arrestee Sex,Male,849645
+1992,150,Arrestee Sex,Female,163772
+1992,150,Arrestee Race,Asian,0
+1992,150,Arrestee Race,White,581963
+1992,150,Arrestee Race,Unknown,0
+1992,150,Arrestee Race,Multiple,0
+1992,150,Arrestee Race,Not Specified,0
+1992,150,Arrestee Race,Black or African American,421151
+1992,150,Arrestee Race,American Indian or Alaska Native,3736
+1992,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,0
+1992,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",5261
+1992,150,Offense Name,Rape,0
+1992,150,Offense Name,Arson,0
+1992,150,Offense Name,Fraud,0
+1992,150,Offense Name,Larceny,0
+1992,150,Offense Name,Robbery,0
+1992,150,Offense Name,Runaway,0
+1992,150,Offense Name,Weapons,0
+1992,150,Offense Name,Burglary,0
+1992,150,Offense Name,Gambling,0
+1992,150,Offense Name,Vagrancy,0
+1992,150,Offense Name,Suspicion,0
+1992,150,Offense Name,Vandalism,0
+1992,150,Offense Name,Drunkenness,0
+1992,150,Offense Name,Embezzlement,0
+1992,150,Offense Name,Sex Offenses,0
+1992,150,Offense Name,Rape (Legacy),0
+1992,150,Offense Name,Simple Assault,0
+1992,150,Offense Name,Drug Possession,0
+1992,150,Offense Name,Stolen Property,0
+1992,150,Offense Name,Human Trafficking,0
+1992,150,Offense Name,Aggravated Assault,0
+1992,150,Offense Name,All Other Offenses,0
+1992,150,Offense Name,Disorderly Conduct,0
+1992,150,Offense Name,Motor Vehicle Theft,0
+1992,150,Offense Name,Drug Abuse Violations,1013417
+1992,150,Offense Name,Liquor Law Violations,0
+1992,150,Offense Name,Counterfeiting/Forgery,0
+1992,150,Offense Name,Drug Sale/Manufacturing,0
+1992,150,Offense Name,Drive Under the Influence,0
+1992,150,Offense Name,Manslaughter by Negligence,0
+1992,150,Offense Name,Murder and Nonnegligent Homicide,0
+1992,150,Offense Name,Curfew and Loitering Law Violations,0
+1992,150,Offense Name,Prostitution and Commercialized Vice,0
+1992,150,Offense Name,Offenses Against the Family and Children,0
+1992,150,Male Arrests By Age,15,13514
+1992,150,Male Arrests By Age,16,22009
+1992,150,Male Arrests By Age,17,30620
+1992,150,Male Arrests By Age,18,40712
+1992,150,Male Arrests By Age,19,43629
+1992,150,Male Arrests By Age,20,42878
+1992,150,Male Arrests By Age,21,43811
+1992,150,Male Arrests By Age,22,41330
+1992,150,Male Arrests By Age,23,37422
+1992,150,Male Arrests By Age,24,35803
+1992,150,Male Arrests By Age,10-12,1042
+1992,150,Male Arrests By Age,11-12,0
+1992,150,Male Arrests By Age,13-14,9454
+1992,150,Male Arrests By Age,25-29,165668
+1992,150,Male Arrests By Age,30-34,140945
+1992,150,Male Arrests By Age,35-39,92530
+1992,150,Male Arrests By Age,40-44,49941
+1992,150,Male Arrests By Age,45-49,21127
+1992,150,Male Arrests By Age,50-54,9126
+1992,150,Male Arrests By Age,55-59,4108
+1992,150,Male Arrests By Age,60-64,2040
+1992,150,Male Arrests By Age,Under 10,164
+1992,150,Male Arrests By Age,Under 11,0
+1992,150,Male Arrests By Age,65 and over,1772
+1992,150,Male Arrests By Age,Adult Other,0
+1992,150,Male Arrests By Age,Juvenile Other,0
+1992,150,Female Arrests By Age,15,1662
+1992,150,Female Arrests By Age,16,2356
+1992,150,Female Arrests By Age,17,3061
+1992,150,Female Arrests By Age,18,4531
+1992,150,Female Arrests By Age,19,5112
+1992,150,Female Arrests By Age,20,5461
+1992,150,Female Arrests By Age,21,6230
+1992,150,Female Arrests By Age,22,6488
+1992,150,Female Arrests By Age,23,6657
+1992,150,Female Arrests By Age,24,6900
+1992,150,Female Arrests By Age,10-12,220
+1992,150,Female Arrests By Age,11-12,0
+1992,150,Female Arrests By Age,13-14,1670
+1992,150,Female Arrests By Age,25-29,38275
+1992,150,Female Arrests By Age,30-34,35796
+1992,150,Female Arrests By Age,35-39,22517
+1992,150,Female Arrests By Age,40-44,10252
+1992,150,Female Arrests By Age,45-49,3883
+1992,150,Female Arrests By Age,50-54,1451
+1992,150,Female Arrests By Age,55-59,623
+1992,150,Female Arrests By Age,60-64,296
+1992,150,Female Arrests By Age,Under 10,34
+1992,150,Female Arrests By Age,Under 11,0
+1992,150,Female Arrests By Age,65 and over,297
+1992,150,Female Arrests By Age,Adult Other,0
+1992,150,Female Arrests By Age,Juvenile Other,0
+1993,150,Arrestee Sex,Male,864455
+1993,150,Arrestee Sex,Female,165357
+1993,150,Arrestee Race,Asian,0
+1993,150,Arrestee Race,White,600270
+1993,150,Arrestee Race,Unknown,0
+1993,150,Arrestee Race,Multiple,0
+1993,150,Arrestee Race,Not Specified,0
+1993,150,Arrestee Race,Black or African American,418962
+1993,150,Arrestee Race,American Indian or Alaska Native,4140
+1993,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,0
+1993,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",5283
+1993,150,Offense Name,Rape,0
+1993,150,Offense Name,Arson,0
+1993,150,Offense Name,Fraud,0
+1993,150,Offense Name,Larceny,0
+1993,150,Offense Name,Robbery,0
+1993,150,Offense Name,Runaway,0
+1993,150,Offense Name,Weapons,0
+1993,150,Offense Name,Burglary,0
+1993,150,Offense Name,Gambling,0
+1993,150,Offense Name,Vagrancy,0
+1993,150,Offense Name,Suspicion,0
+1993,150,Offense Name,Vandalism,0
+1993,150,Offense Name,Drunkenness,0
+1993,150,Offense Name,Embezzlement,0
+1993,150,Offense Name,Sex Offenses,0
+1993,150,Offense Name,Rape (Legacy),0
+1993,150,Offense Name,Simple Assault,0
+1993,150,Offense Name,Drug Possession,0
+1993,150,Offense Name,Stolen Property,0
+1993,150,Offense Name,Human Trafficking,0
+1993,150,Offense Name,Aggravated Assault,0
+1993,150,Offense Name,All Other Offenses,0
+1993,150,Offense Name,Disorderly Conduct,0
+1993,150,Offense Name,Motor Vehicle Theft,0
+1993,150,Offense Name,Drug Abuse Violations,1029812
+1993,150,Offense Name,Liquor Law Violations,0
+1993,150,Offense Name,Counterfeiting/Forgery,0
+1993,150,Offense Name,Drug Sale/Manufacturing,0
+1993,150,Offense Name,Drive Under the Influence,0
+1993,150,Offense Name,Manslaughter by Negligence,0
+1993,150,Offense Name,Murder and Nonnegligent Homicide,0
+1993,150,Offense Name,Curfew and Loitering Law Violations,0
+1993,150,Offense Name,Prostitution and Commercialized Vice,0
+1993,150,Offense Name,Offenses Against the Family and Children,0
+1993,150,Male Arrests By Age,15,16596
+1993,150,Male Arrests By Age,16,27064
+1993,150,Male Arrests By Age,17,34971
+1993,150,Male Arrests By Age,18,46795
+1993,150,Male Arrests By Age,19,45198
+1993,150,Male Arrests By Age,20,43241
+1993,150,Male Arrests By Age,21,40906
+1993,150,Male Arrests By Age,22,40825
+1993,150,Male Arrests By Age,23,38420
+1993,150,Male Arrests By Age,24,34471
+1993,150,Male Arrests By Age,10-12,1281
+1993,150,Male Arrests By Age,11-12,0
+1993,150,Male Arrests By Age,13-14,12374
+1993,150,Male Arrests By Age,25-29,155649
+1993,150,Male Arrests By Age,30-34,137530
+1993,150,Male Arrests By Age,35-39,95554
+1993,150,Male Arrests By Age,40-44,52802
+1993,150,Male Arrests By Age,45-49,22864
+1993,150,Male Arrests By Age,50-54,9985
+1993,150,Male Arrests By Age,55-59,4215
+1993,150,Male Arrests By Age,60-64,1966
+1993,150,Male Arrests By Age,Under 10,192
+1993,150,Male Arrests By Age,Under 11,0
+1993,150,Male Arrests By Age,65 and over,1556
+1993,150,Male Arrests By Age,Adult Other,0
+1993,150,Male Arrests By Age,Juvenile Other,0
+1993,150,Female Arrests By Age,15,2117
+1993,150,Female Arrests By Age,16,2865
+1993,150,Female Arrests By Age,17,3497
+1993,150,Female Arrests By Age,18,4953
+1993,150,Female Arrests By Age,19,5127
+1993,150,Female Arrests By Age,20,5307
+1993,150,Female Arrests By Age,21,5743
+1993,150,Female Arrests By Age,22,6126
+1993,150,Female Arrests By Age,23,6527
+1993,150,Female Arrests By Age,24,6552
+1993,150,Female Arrests By Age,10-12,323
+1993,150,Female Arrests By Age,11-12,0
+1993,150,Female Arrests By Age,13-14,2268
+1993,150,Female Arrests By Age,25-29,35326
+1993,150,Female Arrests By Age,30-34,35756
+1993,150,Female Arrests By Age,35-39,24273
+1993,150,Female Arrests By Age,40-44,11570
+1993,150,Female Arrests By Age,45-49,4303
+1993,150,Female Arrests By Age,50-54,1589
+1993,150,Female Arrests By Age,55-59,590
+1993,150,Female Arrests By Age,60-64,285
+1993,150,Female Arrests By Age,Under 10,30
+1993,150,Female Arrests By Age,Under 11,0
+1993,150,Female Arrests By Age,65 and over,230
+1993,150,Female Arrests By Age,Adult Other,0
+1993,150,Female Arrests By Age,Juvenile Other,0
+1994,150,Arrestee Sex,Male,978212
+1994,150,Arrestee Sex,Female,191798
+1994,150,Arrestee Race,Asian,0
+1994,150,Arrestee Race,White,710598
+1994,150,Arrestee Race,Unknown,0
+1994,150,Arrestee Race,Multiple,0
+1994,150,Arrestee Race,Not Specified,0
+1994,150,Arrestee Race,Black or African American,447223
+1994,150,Arrestee Race,American Indian or Alaska Native,4818
+1994,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,0
+1994,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",6312
+1994,150,Offense Name,Rape,0
+1994,150,Offense Name,Arson,0
+1994,150,Offense Name,Fraud,0
+1994,150,Offense Name,Larceny,0
+1994,150,Offense Name,Robbery,0
+1994,150,Offense Name,Runaway,0
+1994,150,Offense Name,Weapons,0
+1994,150,Offense Name,Burglary,0
+1994,150,Offense Name,Gambling,0
+1994,150,Offense Name,Vagrancy,0
+1994,150,Offense Name,Suspicion,0
+1994,150,Offense Name,Vandalism,0
+1994,150,Offense Name,Drunkenness,0
+1994,150,Offense Name,Embezzlement,0
+1994,150,Offense Name,Sex Offenses,0
+1994,150,Offense Name,Rape (Legacy),0
+1994,150,Offense Name,Simple Assault,0
+1994,150,Offense Name,Drug Possession,0
+1994,150,Offense Name,Stolen Property,0
+1994,150,Offense Name,Human Trafficking,0
+1994,150,Offense Name,Aggravated Assault,0
+1994,150,Offense Name,All Other Offenses,0
+1994,150,Offense Name,Disorderly Conduct,0
+1994,150,Offense Name,Motor Vehicle Theft,0
+1994,150,Offense Name,Drug Abuse Violations,1170010
+1994,150,Offense Name,Liquor Law Violations,0
+1994,150,Offense Name,Counterfeiting/Forgery,0
+1994,150,Offense Name,Drug Sale/Manufacturing,0
+1994,150,Offense Name,Drive Under the Influence,0
+1994,150,Offense Name,Manslaughter by Negligence,0
+1994,150,Offense Name,Murder and Nonnegligent Homicide,0
+1994,150,Offense Name,Curfew and Loitering Law Violations,0
+1994,150,Offense Name,Prostitution and Commercialized Vice,0
+1994,150,Offense Name,Offenses Against the Family and Children,0
+1994,150,Male Arrests By Age,15,21866
+1994,150,Male Arrests By Age,16,34201
+1994,150,Male Arrests By Age,17,45955
+1994,150,Male Arrests By Age,18,57460
+1994,150,Male Arrests By Age,19,54866
+1994,150,Male Arrests By Age,20,48245
+1994,150,Male Arrests By Age,21,44606
+1994,150,Male Arrests By Age,22,41625
+1994,150,Male Arrests By Age,23,40836
+1994,150,Male Arrests By Age,24,38482
+1994,150,Male Arrests By Age,10-12,1891
+1994,150,Male Arrests By Age,11-12,0
+1994,150,Male Arrests By Age,13-14,16524
+1994,150,Male Arrests By Age,25-29,160546
+1994,150,Male Arrests By Age,30-34,150024
+1994,150,Male Arrests By Age,35-39,109706
+1994,150,Male Arrests By Age,40-44,62451
+1994,150,Male Arrests By Age,45-49,28460
+1994,150,Male Arrests By Age,50-54,11510
+1994,150,Male Arrests By Age,55-59,4846
+1994,150,Male Arrests By Age,60-64,2120
+1994,150,Male Arrests By Age,Under 10,233
+1994,150,Male Arrests By Age,Under 11,0
+1994,150,Male Arrests By Age,65 and over,1759
+1994,150,Male Arrests By Age,Adult Other,0
+1994,150,Male Arrests By Age,Juvenile Other,0
+1994,150,Female Arrests By Age,15,3196
+1994,150,Female Arrests By Age,16,4023
+1994,150,Female Arrests By Age,17,4810
+1994,150,Female Arrests By Age,18,6240
+1994,150,Female Arrests By Age,19,6099
+1994,150,Female Arrests By Age,20,5940
+1994,150,Female Arrests By Age,21,6051
+1994,150,Female Arrests By Age,22,6239
+1994,150,Female Arrests By Age,23,6983
+1994,150,Female Arrests By Age,24,7490
+1994,150,Female Arrests By Age,10-12,503
+1994,150,Female Arrests By Age,11-12,0
+1994,150,Female Arrests By Age,13-14,3471
+1994,150,Female Arrests By Age,25-29,37977
+1994,150,Female Arrests By Age,30-34,41400
+1994,150,Female Arrests By Age,35-39,28970
+1994,150,Female Arrests By Age,40-44,13995
+1994,150,Female Arrests By Age,45-49,5352
+1994,150,Female Arrests By Age,50-54,1859
+1994,150,Female Arrests By Age,55-59,613
+1994,150,Female Arrests By Age,60-64,299
+1994,150,Female Arrests By Age,Under 10,43
+1994,150,Female Arrests By Age,Under 11,0
+1994,150,Female Arrests By Age,65 and over,245
+1994,150,Female Arrests By Age,Adult Other,0
+1994,150,Female Arrests By Age,Juvenile Other,0
+1995,150,Arrestee Sex,Male,1072743
+1995,150,Arrestee Sex,Female,212248
+1995,150,Arrestee Race,Asian,0
+1995,150,Arrestee Race,White,773028
+1995,150,Arrestee Race,Unknown,0
+1995,150,Arrestee Race,Multiple,0
+1995,150,Arrestee Race,Not Specified,0
+1995,150,Arrestee Race,Black or African American,497896
+1995,150,Arrestee Race,American Indian or Alaska Native,5607
+1995,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,0
+1995,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",7194
+1995,150,Offense Name,Rape,0
+1995,150,Offense Name,Arson,0
+1995,150,Offense Name,Fraud,0
+1995,150,Offense Name,Larceny,0
+1995,150,Offense Name,Robbery,0
+1995,150,Offense Name,Runaway,0
+1995,150,Offense Name,Weapons,0
+1995,150,Offense Name,Burglary,0
+1995,150,Offense Name,Gambling,0
+1995,150,Offense Name,Vagrancy,0
+1995,150,Offense Name,Suspicion,0
+1995,150,Offense Name,Vandalism,0
+1995,150,Offense Name,Drunkenness,0
+1995,150,Offense Name,Embezzlement,0
+1995,150,Offense Name,Sex Offenses,0
+1995,150,Offense Name,Rape (Legacy),0
+1995,150,Offense Name,Simple Assault,0
+1995,150,Offense Name,Drug Possession,0
+1995,150,Offense Name,Stolen Property,0
+1995,150,Offense Name,Human Trafficking,0
+1995,150,Offense Name,Aggravated Assault,0
+1995,150,Offense Name,All Other Offenses,0
+1995,150,Offense Name,Disorderly Conduct,0
+1995,150,Offense Name,Motor Vehicle Theft,0
+1995,150,Offense Name,Drug Abuse Violations,1284991
+1995,150,Offense Name,Liquor Law Violations,0
+1995,150,Offense Name,Counterfeiting/Forgery,0
+1995,150,Offense Name,Drug Sale/Manufacturing,0
+1995,150,Offense Name,Drive Under the Influence,0
+1995,150,Offense Name,Manslaughter by Negligence,0
+1995,150,Offense Name,Murder and Nonnegligent Homicide,0
+1995,150,Offense Name,Curfew and Loitering Law Violations,0
+1995,150,Offense Name,Prostitution and Commercialized Vice,0
+1995,150,Offense Name,Offenses Against the Family and Children,0
+1995,150,Male Arrests By Age,15,27603
+1995,150,Male Arrests By Age,16,42358
+1995,150,Male Arrests By Age,17,55386
+1995,150,Male Arrests By Age,18,67453
+1995,150,Male Arrests By Age,19,60921
+1995,150,Male Arrests By Age,20,53975
+1995,150,Male Arrests By Age,21,47377
+1995,150,Male Arrests By Age,22,43713
+1995,150,Male Arrests By Age,23,40762
+1995,150,Male Arrests By Age,24,40448
+1995,150,Male Arrests By Age,10-12,2274
+1995,150,Male Arrests By Age,11-12,0
+1995,150,Male Arrests By Age,13-14,20204
+1995,150,Male Arrests By Age,25-29,165950
+1995,150,Male Arrests By Age,30-34,153977
+1995,150,Male Arrests By Age,35-39,121401
+1995,150,Male Arrests By Age,40-44,71124
+1995,150,Male Arrests By Age,45-49,34428
+1995,150,Male Arrests By Age,50-54,13415
+1995,150,Male Arrests By Age,55-59,5414
+1995,150,Male Arrests By Age,60-64,2444
+1995,150,Male Arrests By Age,Under 10,283
+1995,150,Male Arrests By Age,Under 11,0
+1995,150,Male Arrests By Age,65 and over,1833
+1995,150,Male Arrests By Age,Adult Other,0
+1995,150,Male Arrests By Age,Juvenile Other,0
+1995,150,Female Arrests By Age,15,4246
+1995,150,Female Arrests By Age,16,5119
+1995,150,Female Arrests By Age,17,6059
+1995,150,Female Arrests By Age,18,7636
+1995,150,Female Arrests By Age,19,7073
+1995,150,Female Arrests By Age,20,6484
+1995,150,Female Arrests By Age,21,6172
+1995,150,Female Arrests By Age,22,6400
+1995,150,Female Arrests By Age,23,6715
+1995,150,Female Arrests By Age,24,7523
+1995,150,Female Arrests By Age,10-12,654
+1995,150,Female Arrests By Age,11-12,0
+1995,150,Female Arrests By Age,13-14,4436
+1995,150,Female Arrests By Age,25-29,38318
+1995,150,Female Arrests By Age,30-34,44315
+1995,150,Female Arrests By Age,35-39,33875
+1995,150,Female Arrests By Age,40-44,17191
+1995,150,Female Arrests By Age,45-49,6632
+1995,150,Female Arrests By Age,50-54,2070
+1995,150,Female Arrests By Age,55-59,738
+1995,150,Female Arrests By Age,60-64,278
+1995,150,Female Arrests By Age,Under 10,49
+1995,150,Female Arrests By Age,Under 11,0
+1995,150,Female Arrests By Age,65 and over,265
+1995,150,Female Arrests By Age,Adult Other,0
+1995,150,Female Arrests By Age,Juvenile Other,0
+1996,150,Arrestee Sex,Male,1018725
+1996,150,Arrestee Sex,Female,202600
+1996,150,Arrestee Race,Asian,0
+1996,150,Arrestee Race,White,735612
+1996,150,Arrestee Race,Unknown,0
+1996,150,Arrestee Race,Multiple,0
+1996,150,Arrestee Race,Not Specified,0
+1996,150,Arrestee Race,Black or African American,469416
+1996,150,Arrestee Race,American Indian or Alaska Native,5849
+1996,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,0
+1996,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",7470
+1996,150,Offense Name,Rape,0
+1996,150,Offense Name,Arson,0
+1996,150,Offense Name,Fraud,0
+1996,150,Offense Name,Larceny,0
+1996,150,Offense Name,Robbery,0
+1996,150,Offense Name,Runaway,0
+1996,150,Offense Name,Weapons,0
+1996,150,Offense Name,Burglary,0
+1996,150,Offense Name,Gambling,0
+1996,150,Offense Name,Vagrancy,0
+1996,150,Offense Name,Suspicion,0
+1996,150,Offense Name,Vandalism,0
+1996,150,Offense Name,Drunkenness,0
+1996,150,Offense Name,Embezzlement,0
+1996,150,Offense Name,Sex Offenses,0
+1996,150,Offense Name,Rape (Legacy),0
+1996,150,Offense Name,Simple Assault,0
+1996,150,Offense Name,Drug Possession,0
+1996,150,Offense Name,Stolen Property,0
+1996,150,Offense Name,Human Trafficking,0
+1996,150,Offense Name,Aggravated Assault,0
+1996,150,Offense Name,All Other Offenses,0
+1996,150,Offense Name,Disorderly Conduct,0
+1996,150,Offense Name,Motor Vehicle Theft,0
+1996,150,Offense Name,Drug Abuse Violations,1221325
+1996,150,Offense Name,Liquor Law Violations,0
+1996,150,Offense Name,Counterfeiting/Forgery,0
+1996,150,Offense Name,Drug Sale/Manufacturing,0
+1996,150,Offense Name,Drive Under the Influence,0
+1996,150,Offense Name,Manslaughter by Negligence,0
+1996,150,Offense Name,Murder and Nonnegligent Homicide,0
+1996,150,Offense Name,Curfew and Loitering Law Violations,0
+1996,150,Offense Name,Prostitution and Commercialized Vice,0
+1996,150,Offense Name,Offenses Against the Family and Children,0
+1996,150,Male Arrests By Age,15,27040
+1996,150,Male Arrests By Age,16,42337
+1996,150,Male Arrests By Age,17,56842
+1996,150,Male Arrests By Age,18,68443
+1996,150,Male Arrests By Age,19,63001
+1996,150,Male Arrests By Age,20,52887
+1996,150,Male Arrests By Age,21,46117
+1996,150,Male Arrests By Age,22,40016
+1996,150,Male Arrests By Age,23,37100
+1996,150,Male Arrests By Age,24,35460
+1996,150,Male Arrests By Age,10-12,2480
+1996,150,Male Arrests By Age,11-12,0
+1996,150,Male Arrests By Age,13-14,20316
+1996,150,Male Arrests By Age,25-29,149745
+1996,150,Male Arrests By Age,30-34,134239
+1996,150,Male Arrests By Age,35-39,113044
+1996,150,Male Arrests By Age,40-44,70116
+1996,150,Male Arrests By Age,45-49,35816
+1996,150,Male Arrests By Age,50-54,13566
+1996,150,Male Arrests By Age,55-59,5711
+1996,150,Male Arrests By Age,60-64,2377
+1996,150,Male Arrests By Age,Under 10,261
+1996,150,Male Arrests By Age,Under 11,0
+1996,150,Male Arrests By Age,65 and over,1811
+1996,150,Male Arrests By Age,Adult Other,0
+1996,150,Male Arrests By Age,Juvenile Other,0
+1996,150,Female Arrests By Age,15,4213
+1996,150,Female Arrests By Age,16,5671
+1996,150,Female Arrests By Age,17,6617
+1996,150,Female Arrests By Age,18,8031
+1996,150,Female Arrests By Age,19,7452
+1996,150,Female Arrests By Age,20,6496
+1996,150,Female Arrests By Age,21,5985
+1996,150,Female Arrests By Age,22,5723
+1996,150,Female Arrests By Age,23,5897
+1996,150,Female Arrests By Age,24,6158
+1996,150,Female Arrests By Age,10-12,661
+1996,150,Female Arrests By Age,11-12,0
+1996,150,Female Arrests By Age,13-14,4715
+1996,150,Female Arrests By Age,25-29,33601
+1996,150,Female Arrests By Age,30-34,39428
+1996,150,Female Arrests By Age,35-39,33043
+1996,150,Female Arrests By Age,40-44,18314
+1996,150,Female Arrests By Age,45-49,7036
+1996,150,Female Arrests By Age,50-54,2178
+1996,150,Female Arrests By Age,55-59,790
+1996,150,Female Arrests By Age,60-64,289
+1996,150,Female Arrests By Age,Under 10,58
+1996,150,Female Arrests By Age,Under 11,0
+1996,150,Female Arrests By Age,65 and over,244
+1996,150,Female Arrests By Age,Adult Other,0
+1996,150,Female Arrests By Age,Juvenile Other,0
+1997,150,Arrestee Sex,Male,1088667
+1997,150,Arrestee Sex,Female,223257
+1997,150,Arrestee Race,Asian,0
+1997,150,Arrestee Race,White,793643
+1997,150,Arrestee Race,Unknown,0
+1997,150,Arrestee Race,Multiple,0
+1997,150,Arrestee Race,Not Specified,0
+1997,150,Arrestee Race,Black or African American,501408
+1997,150,Arrestee Race,American Indian or Alaska Native,6645
+1997,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,0
+1997,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",8843
+1997,150,Offense Name,Rape,0
+1997,150,Offense Name,Arson,0
+1997,150,Offense Name,Fraud,0
+1997,150,Offense Name,Larceny,0
+1997,150,Offense Name,Robbery,0
+1997,150,Offense Name,Runaway,0
+1997,150,Offense Name,Weapons,0
+1997,150,Offense Name,Burglary,0
+1997,150,Offense Name,Gambling,0
+1997,150,Offense Name,Vagrancy,0
+1997,150,Offense Name,Suspicion,0
+1997,150,Offense Name,Vandalism,0
+1997,150,Offense Name,Drunkenness,0
+1997,150,Offense Name,Embezzlement,0
+1997,150,Offense Name,Sex Offenses,0
+1997,150,Offense Name,Rape (Legacy),0
+1997,150,Offense Name,Simple Assault,0
+1997,150,Offense Name,Drug Possession,0
+1997,150,Offense Name,Stolen Property,0
+1997,150,Offense Name,Human Trafficking,0
+1997,150,Offense Name,Aggravated Assault,0
+1997,150,Offense Name,All Other Offenses,0
+1997,150,Offense Name,Disorderly Conduct,0
+1997,150,Offense Name,Motor Vehicle Theft,0
+1997,150,Offense Name,Drug Abuse Violations,1311924
+1997,150,Offense Name,Liquor Law Violations,0
+1997,150,Offense Name,Counterfeiting/Forgery,0
+1997,150,Offense Name,Drug Sale/Manufacturing,0
+1997,150,Offense Name,Drive Under the Influence,0
+1997,150,Offense Name,Manslaughter by Negligence,0
+1997,150,Offense Name,Murder and Nonnegligent Homicide,0
+1997,150,Offense Name,Curfew and Loitering Law Violations,0
+1997,150,Offense Name,Prostitution and Commercialized Vice,0
+1997,150,Offense Name,Offenses Against the Family and Children,0
+1997,150,Male Arrests By Age,15,26658
+1997,150,Male Arrests By Age,16,43562
+1997,150,Male Arrests By Age,17,59711
+1997,150,Male Arrests By Age,18,74102
+1997,150,Male Arrests By Age,19,67851
+1997,150,Male Arrests By Age,20,59392
+1997,150,Male Arrests By Age,21,50182
+1997,150,Male Arrests By Age,22,43660
+1997,150,Male Arrests By Age,23,39089
+1997,150,Male Arrests By Age,24,36364
+1997,150,Male Arrests By Age,10-12,2447
+1997,150,Male Arrests By Age,11-12,0
+1997,150,Male Arrests By Age,13-14,20106
+1997,150,Male Arrests By Age,25-29,157981
+1997,150,Male Arrests By Age,30-34,138584
+1997,150,Male Arrests By Age,35-39,121911
+1997,150,Male Arrests By Age,40-44,79390
+1997,150,Male Arrests By Age,45-49,40217
+1997,150,Male Arrests By Age,50-54,16262
+1997,150,Male Arrests By Age,55-59,6386
+1997,150,Male Arrests By Age,60-64,2629
+1997,150,Male Arrests By Age,Under 10,347
+1997,150,Male Arrests By Age,Under 11,0
+1997,150,Male Arrests By Age,65 and over,1836
+1997,150,Male Arrests By Age,Adult Other,0
+1997,150,Male Arrests By Age,Juvenile Other,0
+1997,150,Female Arrests By Age,15,4394
+1997,150,Female Arrests By Age,16,5906
+1997,150,Female Arrests By Age,17,7575
+1997,150,Female Arrests By Age,18,9593
+1997,150,Female Arrests By Age,19,8737
+1997,150,Female Arrests By Age,20,7785
+1997,150,Female Arrests By Age,21,6846
+1997,150,Female Arrests By Age,22,6552
+1997,150,Female Arrests By Age,23,6138
+1997,150,Female Arrests By Age,24,6384
+1997,150,Female Arrests By Age,10-12,724
+1997,150,Female Arrests By Age,11-12,0
+1997,150,Female Arrests By Age,13-14,4565
+1997,150,Female Arrests By Age,25-29,35680
+1997,150,Female Arrests By Age,30-34,41233
+1997,150,Female Arrests By Age,35-39,37164
+1997,150,Female Arrests By Age,40-44,21281
+1997,150,Female Arrests By Age,45-49,8545
+1997,150,Female Arrests By Age,50-54,2656
+1997,150,Female Arrests By Age,55-59,873
+1997,150,Female Arrests By Age,60-64,328
+1997,150,Female Arrests By Age,Under 10,48
+1997,150,Female Arrests By Age,Under 11,0
+1997,150,Female Arrests By Age,65 and over,250
+1997,150,Female Arrests By Age,Adult Other,0
+1997,150,Female Arrests By Age,Juvenile Other,0
+1998,150,Arrestee Sex,Male,1107007
+1998,150,Arrestee Sex,Female,228421
+1998,150,Arrestee Race,Asian,0
+1998,150,Arrestee Race,White,794995
+1998,150,Arrestee Race,Unknown,0
+1998,150,Arrestee Race,Multiple,0
+1998,150,Arrestee Race,Not Specified,0
+1998,150,Arrestee Race,Black or African American,521686
+1998,150,Arrestee Race,American Indian or Alaska Native,6630
+1998,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,0
+1998,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",8312
+1998,150,Offense Name,Rape,0
+1998,150,Offense Name,Arson,0
+1998,150,Offense Name,Fraud,0
+1998,150,Offense Name,Larceny,0
+1998,150,Offense Name,Robbery,0
+1998,150,Offense Name,Runaway,0
+1998,150,Offense Name,Weapons,0
+1998,150,Offense Name,Burglary,0
+1998,150,Offense Name,Gambling,0
+1998,150,Offense Name,Vagrancy,0
+1998,150,Offense Name,Suspicion,0
+1998,150,Offense Name,Vandalism,0
+1998,150,Offense Name,Drunkenness,0
+1998,150,Offense Name,Embezzlement,0
+1998,150,Offense Name,Sex Offenses,0
+1998,150,Offense Name,Rape (Legacy),0
+1998,150,Offense Name,Simple Assault,0
+1998,150,Offense Name,Drug Possession,0
+1998,150,Offense Name,Stolen Property,0
+1998,150,Offense Name,Human Trafficking,0
+1998,150,Offense Name,Aggravated Assault,0
+1998,150,Offense Name,All Other Offenses,0
+1998,150,Offense Name,Disorderly Conduct,0
+1998,150,Offense Name,Motor Vehicle Theft,0
+1998,150,Offense Name,Drug Abuse Violations,1335428
+1998,150,Offense Name,Liquor Law Violations,0
+1998,150,Offense Name,Counterfeiting/Forgery,0
+1998,150,Offense Name,Drug Sale/Manufacturing,0
+1998,150,Offense Name,Drive Under the Influence,0
+1998,150,Offense Name,Manslaughter by Negligence,0
+1998,150,Offense Name,Murder and Nonnegligent Homicide,0
+1998,150,Offense Name,Curfew and Loitering Law Violations,0
+1998,150,Offense Name,Prostitution and Commercialized Vice,0
+1998,150,Offense Name,Offenses Against the Family and Children,0
+1998,150,Male Arrests By Age,15,25279
+1998,150,Male Arrests By Age,16,41952
+1998,150,Male Arrests By Age,17,59270
+1998,150,Male Arrests By Age,18,76710
+1998,150,Male Arrests By Age,19,71629
+1998,150,Male Arrests By Age,20,62313
+1998,150,Male Arrests By Age,21,53324
+1998,150,Male Arrests By Age,22,45030
+1998,150,Male Arrests By Age,23,39901
+1998,150,Male Arrests By Age,24,36055
+1998,150,Male Arrests By Age,10-12,2189
+1998,150,Male Arrests By Age,11-12,0
+1998,150,Male Arrests By Age,13-14,17958
+1998,150,Male Arrests By Age,25-29,154889
+1998,150,Male Arrests By Age,30-34,133907
+1998,150,Male Arrests By Age,35-39,124440
+1998,150,Male Arrests By Age,40-44,85993
+1998,150,Male Arrests By Age,45-49,45293
+1998,150,Male Arrests By Age,50-54,18605
+1998,150,Male Arrests By Age,55-59,7109
+1998,150,Male Arrests By Age,60-64,2860
+1998,150,Male Arrests By Age,Under 10,315
+1998,150,Male Arrests By Age,Under 11,0
+1998,150,Male Arrests By Age,65 and over,1986
+1998,150,Male Arrests By Age,Adult Other,0
+1998,150,Male Arrests By Age,Juvenile Other,0
+1998,150,Female Arrests By Age,15,4231
+1998,150,Female Arrests By Age,16,6006
+1998,150,Female Arrests By Age,17,7584
+1998,150,Female Arrests By Age,18,10047
+1998,150,Female Arrests By Age,19,9305
+1998,150,Female Arrests By Age,20,8588
+1998,150,Female Arrests By Age,21,7545
+1998,150,Female Arrests By Age,22,6574
+1998,150,Female Arrests By Age,23,6199
+1998,150,Female Arrests By Age,24,6217
+1998,150,Female Arrests By Age,10-12,568
+1998,150,Female Arrests By Age,11-12,0
+1998,150,Female Arrests By Age,13-14,4074
+1998,150,Female Arrests By Age,25-29,33980
+1998,150,Female Arrests By Age,30-34,39586
+1998,150,Female Arrests By Age,35-39,39058
+1998,150,Female Arrests By Age,40-44,23967
+1998,150,Female Arrests By Age,45-49,9945
+1998,150,Female Arrests By Age,50-54,3275
+1998,150,Female Arrests By Age,55-59,1039
+1998,150,Female Arrests By Age,60-64,307
+1998,150,Female Arrests By Age,Under 10,80
+1998,150,Female Arrests By Age,Under 11,0
+1998,150,Female Arrests By Age,65 and over,246
+1998,150,Female Arrests By Age,Adult Other,0
+1998,150,Female Arrests By Age,Juvenile Other,0
+1999,150,Arrestee Sex,Male,1073676
+1999,150,Arrestee Sex,Female,223071
+1999,150,Arrestee Race,Asian,0
+1999,150,Arrestee Race,White,787894
+1999,150,Arrestee Race,Unknown,0
+1999,150,Arrestee Race,Multiple,0
+1999,150,Arrestee Race,Not Specified,0
+1999,150,Arrestee Race,Black or African American,491892
+1999,150,Arrestee Race,American Indian or Alaska Native,6765
+1999,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,0
+1999,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",8382
+1999,150,Offense Name,Rape,0
+1999,150,Offense Name,Arson,0
+1999,150,Offense Name,Fraud,0
+1999,150,Offense Name,Larceny,0
+1999,150,Offense Name,Robbery,0
+1999,150,Offense Name,Runaway,0
+1999,150,Offense Name,Weapons,0
+1999,150,Offense Name,Burglary,0
+1999,150,Offense Name,Gambling,0
+1999,150,Offense Name,Vagrancy,0
+1999,150,Offense Name,Suspicion,0
+1999,150,Offense Name,Vandalism,0
+1999,150,Offense Name,Drunkenness,0
+1999,150,Offense Name,Embezzlement,0
+1999,150,Offense Name,Sex Offenses,0
+1999,150,Offense Name,Rape (Legacy),0
+1999,150,Offense Name,Simple Assault,0
+1999,150,Offense Name,Drug Possession,0
+1999,150,Offense Name,Stolen Property,0
+1999,150,Offense Name,Human Trafficking,0
+1999,150,Offense Name,Aggravated Assault,0
+1999,150,Offense Name,All Other Offenses,0
+1999,150,Offense Name,Disorderly Conduct,0
+1999,150,Offense Name,Motor Vehicle Theft,0
+1999,150,Offense Name,Drug Abuse Violations,1296747
+1999,150,Offense Name,Liquor Law Violations,0
+1999,150,Offense Name,Counterfeiting/Forgery,0
+1999,150,Offense Name,Drug Sale/Manufacturing,0
+1999,150,Offense Name,Drive Under the Influence,0
+1999,150,Offense Name,Manslaughter by Negligence,0
+1999,150,Offense Name,Murder and Nonnegligent Homicide,0
+1999,150,Offense Name,Curfew and Loitering Law Violations,0
+1999,150,Offense Name,Prostitution and Commercialized Vice,0
+1999,150,Offense Name,Offenses Against the Family and Children,0
+1999,150,Male Arrests By Age,15,23067
+1999,150,Male Arrests By Age,16,39192
+1999,150,Male Arrests By Age,17,55928
+1999,150,Male Arrests By Age,18,75055
+1999,150,Male Arrests By Age,19,72724
+1999,150,Male Arrests By Age,20,62810
+1999,150,Male Arrests By Age,21,54329
+1999,150,Male Arrests By Age,22,46784
+1999,150,Male Arrests By Age,23,39753
+1999,150,Male Arrests By Age,24,35879
+1999,150,Male Arrests By Age,10-12,2112
+1999,150,Male Arrests By Age,11-12,0
+1999,150,Male Arrests By Age,13-14,17068
+1999,150,Male Arrests By Age,25-29,145495
+1999,150,Male Arrests By Age,30-34,122276
+1999,150,Male Arrests By Age,35-39,116920
+1999,150,Male Arrests By Age,40-44,84828
+1999,150,Male Arrests By Age,45-49,46208
+1999,150,Male Arrests By Age,50-54,20171
+1999,150,Male Arrests By Age,55-59,7530
+1999,150,Male Arrests By Age,60-64,2924
+1999,150,Male Arrests By Age,Under 10,322
+1999,150,Male Arrests By Age,Under 11,0
+1999,150,Male Arrests By Age,65 and over,2301
+1999,150,Male Arrests By Age,Adult Other,0
+1999,150,Male Arrests By Age,Juvenile Other,0
+1999,150,Female Arrests By Age,15,4030
+1999,150,Female Arrests By Age,16,5903
+1999,150,Female Arrests By Age,17,7713
+1999,150,Female Arrests By Age,18,10065
+1999,150,Female Arrests By Age,19,9705
+1999,150,Female Arrests By Age,20,8638
+1999,150,Female Arrests By Age,21,7706
+1999,150,Female Arrests By Age,22,6937
+1999,150,Female Arrests By Age,23,6265
+1999,150,Female Arrests By Age,24,5957
+1999,150,Female Arrests By Age,10-12,569
+1999,150,Female Arrests By Age,11-12,0
+1999,150,Female Arrests By Age,13-14,4060
+1999,150,Female Arrests By Age,25-29,30792
+1999,150,Female Arrests By Age,30-34,35894
+1999,150,Female Arrests By Age,35-39,37677
+1999,150,Female Arrests By Age,40-44,24804
+1999,150,Female Arrests By Age,45-49,10819
+1999,150,Female Arrests By Age,50-54,3642
+1999,150,Female Arrests By Age,55-59,1148
+1999,150,Female Arrests By Age,60-64,378
+1999,150,Female Arrests By Age,Under 10,53
+1999,150,Female Arrests By Age,Under 11,0
+1999,150,Female Arrests By Age,65 and over,316
+1999,150,Female Arrests By Age,Adult Other,0
+1999,150,Female Arrests By Age,Juvenile Other,0
+2000,150,Arrestee Sex,Male,1110272
+2000,150,Arrestee Sex,Female,229350
+2000,150,Arrestee Race,Asian,0
+2000,150,Arrestee Race,White,820810
+2000,150,Arrestee Race,Unknown,0
+2000,150,Arrestee Race,Multiple,0
+2000,150,Arrestee Race,Not Specified,0
+2000,150,Arrestee Race,Black or African American,496996
+2000,150,Arrestee Race,American Indian or Alaska Native,7261
+2000,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,0
+2000,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",9061
+2000,150,Offense Name,Rape,0
+2000,150,Offense Name,Arson,0
+2000,150,Offense Name,Fraud,0
+2000,150,Offense Name,Larceny,0
+2000,150,Offense Name,Robbery,0
+2000,150,Offense Name,Runaway,0
+2000,150,Offense Name,Weapons,0
+2000,150,Offense Name,Burglary,0
+2000,150,Offense Name,Gambling,0
+2000,150,Offense Name,Vagrancy,0
+2000,150,Offense Name,Suspicion,0
+2000,150,Offense Name,Vandalism,0
+2000,150,Offense Name,Drunkenness,0
+2000,150,Offense Name,Embezzlement,0
+2000,150,Offense Name,Sex Offenses,0
+2000,150,Offense Name,Rape (Legacy),0
+2000,150,Offense Name,Simple Assault,0
+2000,150,Offense Name,Drug Possession,0
+2000,150,Offense Name,Stolen Property,0
+2000,150,Offense Name,Human Trafficking,0
+2000,150,Offense Name,Aggravated Assault,0
+2000,150,Offense Name,All Other Offenses,0
+2000,150,Offense Name,Disorderly Conduct,0
+2000,150,Offense Name,Motor Vehicle Theft,0
+2000,150,Offense Name,Drug Abuse Violations,1339622
+2000,150,Offense Name,Liquor Law Violations,0
+2000,150,Offense Name,Counterfeiting/Forgery,0
+2000,150,Offense Name,Drug Sale/Manufacturing,0
+2000,150,Offense Name,Drive Under the Influence,0
+2000,150,Offense Name,Manslaughter by Negligence,0
+2000,150,Offense Name,Murder and Nonnegligent Homicide,0
+2000,150,Offense Name,Curfew and Loitering Law Violations,0
+2000,150,Offense Name,Prostitution and Commercialized Vice,0
+2000,150,Offense Name,Offenses Against the Family and Children,0
+2000,150,Male Arrests By Age,15,24147
+2000,150,Male Arrests By Age,16,39021
+2000,150,Male Arrests By Age,17,57775
+2000,150,Male Arrests By Age,18,76467
+2000,150,Male Arrests By Age,19,76843
+2000,150,Male Arrests By Age,20,68438
+2000,150,Male Arrests By Age,21,58424
+2000,150,Male Arrests By Age,22,50427
+2000,150,Male Arrests By Age,23,43552
+2000,150,Male Arrests By Age,24,37859
+2000,150,Male Arrests By Age,10-12,2243
+2000,150,Male Arrests By Age,11-12,0
+2000,150,Male Arrests By Age,13-14,18308
+2000,150,Male Arrests By Age,25-29,146371
+2000,150,Male Arrests By Age,30-34,119329
+2000,150,Male Arrests By Age,35-39,114539
+2000,150,Male Arrests By Age,40-44,87732
+2000,150,Male Arrests By Age,45-49,50050
+2000,150,Male Arrests By Age,50-54,22575
+2000,150,Male Arrests By Age,55-59,8441
+2000,150,Male Arrests By Age,60-64,3446
+2000,150,Male Arrests By Age,Under 10,255
+2000,150,Male Arrests By Age,Under 11,0
+2000,150,Male Arrests By Age,65 and over,4030
+2000,150,Male Arrests By Age,Adult Other,0
+2000,150,Male Arrests By Age,Juvenile Other,0
+2000,150,Female Arrests By Age,15,4443
+2000,150,Female Arrests By Age,16,5971
+2000,150,Female Arrests By Age,17,8022
+2000,150,Female Arrests By Age,18,11058
+2000,150,Female Arrests By Age,19,10839
+2000,150,Female Arrests By Age,20,9904
+2000,150,Female Arrests By Age,21,8402
+2000,150,Female Arrests By Age,22,7681
+2000,150,Female Arrests By Age,23,6730
+2000,150,Female Arrests By Age,24,6159
+2000,150,Female Arrests By Age,10-12,628
+2000,150,Female Arrests By Age,11-12,0
+2000,150,Female Arrests By Age,13-14,4564
+2000,150,Female Arrests By Age,25-29,29742
+2000,150,Female Arrests By Age,30-34,34174
+2000,150,Female Arrests By Age,35-39,37006
+2000,150,Female Arrests By Age,40-44,26100
+2000,150,Female Arrests By Age,45-49,11541
+2000,150,Female Arrests By Age,50-54,4101
+2000,150,Female Arrests By Age,55-59,1289
+2000,150,Female Arrests By Age,60-64,397
+2000,150,Female Arrests By Age,Under 10,41
+2000,150,Female Arrests By Age,Under 11,0
+2000,150,Female Arrests By Age,65 and over,558
+2000,150,Female Arrests By Age,Adult Other,0
+2000,150,Female Arrests By Age,Juvenile Other,0
+2001,150,Arrestee Sex,Male,1079960
+2001,150,Arrestee Sex,Female,226580
+2001,150,Arrestee Race,Asian,0
+2001,150,Arrestee Race,White,811337
+2001,150,Arrestee Race,Unknown,0
+2001,150,Arrestee Race,Multiple,0
+2001,150,Arrestee Race,Not Specified,0
+2001,150,Arrestee Race,Black or African American,477170
+2001,150,Arrestee Race,American Indian or Alaska Native,6935
+2001,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,0
+2001,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",9531
+2001,150,Offense Name,Rape,0
+2001,150,Offense Name,Arson,0
+2001,150,Offense Name,Fraud,0
+2001,150,Offense Name,Larceny,0
+2001,150,Offense Name,Robbery,0
+2001,150,Offense Name,Runaway,0
+2001,150,Offense Name,Weapons,0
+2001,150,Offense Name,Burglary,0
+2001,150,Offense Name,Gambling,0
+2001,150,Offense Name,Vagrancy,0
+2001,150,Offense Name,Suspicion,0
+2001,150,Offense Name,Vandalism,0
+2001,150,Offense Name,Drunkenness,0
+2001,150,Offense Name,Embezzlement,0
+2001,150,Offense Name,Sex Offenses,0
+2001,150,Offense Name,Rape (Legacy),0
+2001,150,Offense Name,Simple Assault,0
+2001,150,Offense Name,Drug Possession,0
+2001,150,Offense Name,Stolen Property,0
+2001,150,Offense Name,Human Trafficking,0
+2001,150,Offense Name,Aggravated Assault,0
+2001,150,Offense Name,All Other Offenses,0
+2001,150,Offense Name,Disorderly Conduct,0
+2001,150,Offense Name,Motor Vehicle Theft,0
+2001,150,Offense Name,Drug Abuse Violations,1306540
+2001,150,Offense Name,Liquor Law Violations,0
+2001,150,Offense Name,Counterfeiting/Forgery,0
+2001,150,Offense Name,Drug Sale/Manufacturing,0
+2001,150,Offense Name,Drive Under the Influence,0
+2001,150,Offense Name,Manslaughter by Negligence,0
+2001,150,Offense Name,Murder and Nonnegligent Homicide,0
+2001,150,Offense Name,Curfew and Loitering Law Violations,0
+2001,150,Offense Name,Prostitution and Commercialized Vice,0
+2001,150,Offense Name,Offenses Against the Family and Children,0
+2001,150,Male Arrests By Age,15,24201
+2001,150,Male Arrests By Age,16,39360
+2001,150,Male Arrests By Age,17,53973
+2001,150,Male Arrests By Age,18,74240
+2001,150,Male Arrests By Age,19,72675
+2001,150,Male Arrests By Age,20,67129
+2001,150,Male Arrests By Age,21,59656
+2001,150,Male Arrests By Age,22,50925
+2001,150,Male Arrests By Age,23,43982
+2001,150,Male Arrests By Age,24,39133
+2001,150,Male Arrests By Age,10-12,2560
+2001,150,Male Arrests By Age,11-12,0
+2001,150,Male Arrests By Age,13-14,18457
+2001,150,Male Arrests By Age,25-29,140826
+2001,150,Male Arrests By Age,30-34,113981
+2001,150,Male Arrests By Age,35-39,106353
+2001,150,Male Arrests By Age,40-44,85927
+2001,150,Male Arrests By Age,45-49,49316
+2001,150,Male Arrests By Age,50-54,23383
+2001,150,Male Arrests By Age,55-59,8324
+2001,150,Male Arrests By Age,60-64,3172
+2001,150,Male Arrests By Age,Under 10,269
+2001,150,Male Arrests By Age,Under 11,0
+2001,150,Male Arrests By Age,65 and over,2118
+2001,150,Male Arrests By Age,Adult Other,0
+2001,150,Male Arrests By Age,Juvenile Other,0
+2001,150,Female Arrests By Age,15,4683
+2001,150,Female Arrests By Age,16,6325
+2001,150,Female Arrests By Age,17,7804
+2001,150,Female Arrests By Age,18,10893
+2001,150,Female Arrests By Age,19,10997
+2001,150,Female Arrests By Age,20,10156
+2001,150,Female Arrests By Age,21,9235
+2001,150,Female Arrests By Age,22,7971
+2001,150,Female Arrests By Age,23,7212
+2001,150,Female Arrests By Age,24,6474
+2001,150,Female Arrests By Age,10-12,778
+2001,150,Female Arrests By Age,11-12,0
+2001,150,Female Arrests By Age,13-14,4962
+2001,150,Female Arrests By Age,25-29,27723
+2001,150,Female Arrests By Age,30-34,31898
+2001,150,Female Arrests By Age,35-39,34450
+2001,150,Female Arrests By Age,40-44,26385
+2001,150,Female Arrests By Age,45-49,12384
+2001,150,Female Arrests By Age,50-54,4216
+2001,150,Female Arrests By Age,55-59,1322
+2001,150,Female Arrests By Age,60-64,407
+2001,150,Female Arrests By Age,Under 10,57
+2001,150,Female Arrests By Age,Under 11,0
+2001,150,Female Arrests By Age,65 and over,248
+2001,150,Female Arrests By Age,Adult Other,0
+2001,150,Female Arrests By Age,Juvenile Other,0
+2002,150,Arrestee Sex,Male,1053826
+2002,150,Arrestee Sex,Female,228259
+2002,150,Arrestee Race,Asian,0
+2002,150,Arrestee Race,White,819554
+2002,150,Arrestee Race,Unknown,0
+2002,150,Arrestee Race,Multiple,0
+2002,150,Arrestee Race,Not Specified,0
+2002,150,Arrestee Race,Black or African American,443571
+2002,150,Arrestee Race,American Indian or Alaska Native,7593
+2002,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,0
+2002,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",9722
+2002,150,Offense Name,Rape,0
+2002,150,Offense Name,Arson,0
+2002,150,Offense Name,Fraud,0
+2002,150,Offense Name,Larceny,0
+2002,150,Offense Name,Robbery,0
+2002,150,Offense Name,Runaway,0
+2002,150,Offense Name,Weapons,0
+2002,150,Offense Name,Burglary,0
+2002,150,Offense Name,Gambling,0
+2002,150,Offense Name,Vagrancy,0
+2002,150,Offense Name,Suspicion,0
+2002,150,Offense Name,Vandalism,0
+2002,150,Offense Name,Drunkenness,0
+2002,150,Offense Name,Embezzlement,0
+2002,150,Offense Name,Sex Offenses,0
+2002,150,Offense Name,Rape (Legacy),0
+2002,150,Offense Name,Simple Assault,0
+2002,150,Offense Name,Drug Possession,0
+2002,150,Offense Name,Stolen Property,0
+2002,150,Offense Name,Human Trafficking,0
+2002,150,Offense Name,Aggravated Assault,0
+2002,150,Offense Name,All Other Offenses,0
+2002,150,Offense Name,Disorderly Conduct,0
+2002,150,Offense Name,Motor Vehicle Theft,0
+2002,150,Offense Name,Drug Abuse Violations,1282085
+2002,150,Offense Name,Liquor Law Violations,0
+2002,150,Offense Name,Counterfeiting/Forgery,0
+2002,150,Offense Name,Drug Sale/Manufacturing,0
+2002,150,Offense Name,Drive Under the Influence,0
+2002,150,Offense Name,Manslaughter by Negligence,0
+2002,150,Offense Name,Murder and Nonnegligent Homicide,0
+2002,150,Offense Name,Curfew and Loitering Law Violations,0
+2002,150,Offense Name,Prostitution and Commercialized Vice,0
+2002,150,Offense Name,Offenses Against the Family and Children,0
+2002,150,Male Arrests By Age,15,21716
+2002,150,Male Arrests By Age,16,36354
+2002,150,Male Arrests By Age,17,51710
+2002,150,Male Arrests By Age,18,69143
+2002,150,Male Arrests By Age,19,71520
+2002,150,Male Arrests By Age,20,64685
+2002,150,Male Arrests By Age,21,58421
+2002,150,Male Arrests By Age,22,52880
+2002,150,Male Arrests By Age,23,45191
+2002,150,Male Arrests By Age,24,39790
+2002,150,Male Arrests By Age,10-12,2218
+2002,150,Male Arrests By Age,11-12,0
+2002,150,Male Arrests By Age,13-14,16747
+2002,150,Male Arrests By Age,25-29,142606
+2002,150,Male Arrests By Age,30-34,110173
+2002,150,Male Arrests By Age,35-39,98359
+2002,150,Male Arrests By Age,40-44,83506
+2002,150,Male Arrests By Age,45-49,50800
+2002,150,Male Arrests By Age,50-54,23575
+2002,150,Male Arrests By Age,55-59,8786
+2002,150,Male Arrests By Age,60-64,3302
+2002,150,Male Arrests By Age,Under 10,297
+2002,150,Male Arrests By Age,Under 11,0
+2002,150,Male Arrests By Age,65 and over,2047
+2002,150,Male Arrests By Age,Adult Other,0
+2002,150,Male Arrests By Age,Juvenile Other,0
+2002,150,Female Arrests By Age,15,4545
+2002,150,Female Arrests By Age,16,6306
+2002,150,Female Arrests By Age,17,7885
+2002,150,Female Arrests By Age,18,10934
+2002,150,Female Arrests By Age,19,11449
+2002,150,Female Arrests By Age,20,10933
+2002,150,Female Arrests By Age,21,9563
+2002,150,Female Arrests By Age,22,8967
+2002,150,Female Arrests By Age,23,7860
+2002,150,Female Arrests By Age,24,7129
+2002,150,Female Arrests By Age,10-12,696
+2002,150,Female Arrests By Age,11-12,0
+2002,150,Female Arrests By Age,13-14,4584
+2002,150,Female Arrests By Age,25-29,28674
+2002,150,Female Arrests By Age,30-34,30184
+2002,150,Female Arrests By Age,35-39,32309
+2002,150,Female Arrests By Age,40-44,26133
+2002,150,Female Arrests By Age,45-49,13293
+2002,150,Female Arrests By Age,50-54,4758
+2002,150,Female Arrests By Age,55-59,1318
+2002,150,Female Arrests By Age,60-64,409
+2002,150,Female Arrests By Age,Under 10,60
+2002,150,Female Arrests By Age,Under 11,0
+2002,150,Female Arrests By Age,65 and over,270
+2002,150,Female Arrests By Age,Adult Other,0
+2002,150,Female Arrests By Age,Juvenile Other,0
+2003,150,Arrestee Sex,Male,1060662
+2003,150,Arrestee Sex,Female,236917
+2003,150,Arrestee Race,Asian,0
+2003,150,Arrestee Race,White,846450
+2003,150,Arrestee Race,Unknown,0
+2003,150,Arrestee Race,Multiple,0
+2003,150,Arrestee Race,Not Specified,0
+2003,150,Arrestee Race,Black or African American,431050
+2003,150,Arrestee Race,American Indian or Alaska Native,8133
+2003,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,0
+2003,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",9759
+2003,150,Offense Name,Rape,0
+2003,150,Offense Name,Arson,0
+2003,150,Offense Name,Fraud,0
+2003,150,Offense Name,Larceny,0
+2003,150,Offense Name,Robbery,0
+2003,150,Offense Name,Runaway,0
+2003,150,Offense Name,Weapons,0
+2003,150,Offense Name,Burglary,0
+2003,150,Offense Name,Gambling,0
+2003,150,Offense Name,Vagrancy,0
+2003,150,Offense Name,Suspicion,0
+2003,150,Offense Name,Vandalism,0
+2003,150,Offense Name,Drunkenness,0
+2003,150,Offense Name,Embezzlement,0
+2003,150,Offense Name,Sex Offenses,0
+2003,150,Offense Name,Rape (Legacy),0
+2003,150,Offense Name,Simple Assault,0
+2003,150,Offense Name,Drug Possession,0
+2003,150,Offense Name,Stolen Property,0
+2003,150,Offense Name,Human Trafficking,0
+2003,150,Offense Name,Aggravated Assault,0
+2003,150,Offense Name,All Other Offenses,0
+2003,150,Offense Name,Disorderly Conduct,0
+2003,150,Offense Name,Motor Vehicle Theft,0
+2003,150,Offense Name,Drug Abuse Violations,1297579
+2003,150,Offense Name,Liquor Law Violations,0
+2003,150,Offense Name,Counterfeiting/Forgery,0
+2003,150,Offense Name,Drug Sale/Manufacturing,0
+2003,150,Offense Name,Drive Under the Influence,0
+2003,150,Offense Name,Manslaughter by Negligence,0
+2003,150,Offense Name,Murder and Nonnegligent Homicide,0
+2003,150,Offense Name,Curfew and Loitering Law Violations,0
+2003,150,Offense Name,Prostitution and Commercialized Vice,0
+2003,150,Offense Name,Offenses Against the Family and Children,0
+2003,150,Male Arrests By Age,15,21786
+2003,150,Male Arrests By Age,16,34416
+2003,150,Male Arrests By Age,17,50688
+2003,150,Male Arrests By Age,18,70754
+2003,150,Male Arrests By Age,19,69824
+2003,150,Male Arrests By Age,20,64131
+2003,150,Male Arrests By Age,21,57402
+2003,150,Male Arrests By Age,22,52735
+2003,150,Male Arrests By Age,23,48311
+2003,150,Male Arrests By Age,24,42494
+2003,150,Male Arrests By Age,10-12,2424
+2003,150,Male Arrests By Age,11-12,0
+2003,150,Male Arrests By Age,13-14,17515
+2003,150,Male Arrests By Age,25-29,147431
+2003,150,Male Arrests By Age,30-34,108431
+2003,150,Male Arrests By Age,35-39,94154
+2003,150,Male Arrests By Age,40-44,84244
+2003,150,Male Arrests By Age,45-49,53202
+2003,150,Male Arrests By Age,50-54,25444
+2003,150,Male Arrests By Age,55-59,9533
+2003,150,Male Arrests By Age,60-64,3425
+2003,150,Male Arrests By Age,Under 10,303
+2003,150,Male Arrests By Age,Under 11,0
+2003,150,Male Arrests By Age,65 and over,2015
+2003,150,Male Arrests By Age,Adult Other,0
+2003,150,Male Arrests By Age,Juvenile Other,0
+2003,150,Female Arrests By Age,15,4733
+2003,150,Female Arrests By Age,16,6144
+2003,150,Female Arrests By Age,17,8277
+2003,150,Female Arrests By Age,18,11673
+2003,150,Female Arrests By Age,19,11597
+2003,150,Female Arrests By Age,20,11047
+2003,150,Female Arrests By Age,21,10168
+2003,150,Female Arrests By Age,22,9392
+2003,150,Female Arrests By Age,23,9013
+2003,150,Female Arrests By Age,24,8071
+2003,150,Female Arrests By Age,10-12,766
+2003,150,Female Arrests By Age,11-12,0
+2003,150,Female Arrests By Age,13-14,4997
+2003,150,Female Arrests By Age,25-29,30169
+2003,150,Female Arrests By Age,30-34,29936
+2003,150,Female Arrests By Age,35-39,31554
+2003,150,Female Arrests By Age,40-44,27649
+2003,150,Female Arrests By Age,45-49,14224
+2003,150,Female Arrests By Age,50-54,5266
+2003,150,Female Arrests By Age,55-59,1482
+2003,150,Female Arrests By Age,60-64,427
+2003,150,Female Arrests By Age,Under 10,79
+2003,150,Female Arrests By Age,Under 11,0
+2003,150,Female Arrests By Age,65 and over,253
+2003,150,Female Arrests By Age,Adult Other,0
+2003,150,Female Arrests By Age,Juvenile Other,0
+2004,150,Arrestee Sex,Male,1115936
+2004,150,Arrestee Sex,Female,259888
+2004,150,Arrestee Race,Asian,0
+2004,150,Arrestee Race,White,898526
+2004,150,Arrestee Race,Unknown,0
+2004,150,Arrestee Race,Multiple,0
+2004,150,Arrestee Race,Not Specified,0
+2004,150,Arrestee Race,Black or African American,456541
+2004,150,Arrestee Race,American Indian or Alaska Native,8597
+2004,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,0
+2004,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",9649
+2004,150,Offense Name,Rape,0
+2004,150,Offense Name,Arson,0
+2004,150,Offense Name,Fraud,0
+2004,150,Offense Name,Larceny,0
+2004,150,Offense Name,Robbery,0
+2004,150,Offense Name,Runaway,0
+2004,150,Offense Name,Weapons,0
+2004,150,Offense Name,Burglary,0
+2004,150,Offense Name,Gambling,0
+2004,150,Offense Name,Vagrancy,0
+2004,150,Offense Name,Suspicion,0
+2004,150,Offense Name,Vandalism,0
+2004,150,Offense Name,Drunkenness,0
+2004,150,Offense Name,Embezzlement,0
+2004,150,Offense Name,Sex Offenses,0
+2004,150,Offense Name,Rape (Legacy),0
+2004,150,Offense Name,Simple Assault,0
+2004,150,Offense Name,Drug Possession,0
+2004,150,Offense Name,Stolen Property,0
+2004,150,Offense Name,Human Trafficking,0
+2004,150,Offense Name,Aggravated Assault,0
+2004,150,Offense Name,All Other Offenses,0
+2004,150,Offense Name,Disorderly Conduct,0
+2004,150,Offense Name,Motor Vehicle Theft,0
+2004,150,Offense Name,Drug Abuse Violations,1375824
+2004,150,Offense Name,Liquor Law Violations,0
+2004,150,Offense Name,Counterfeiting/Forgery,0
+2004,150,Offense Name,Drug Sale/Manufacturing,0
+2004,150,Offense Name,Drive Under the Influence,0
+2004,150,Offense Name,Manslaughter by Negligence,0
+2004,150,Offense Name,Murder and Nonnegligent Homicide,0
+2004,150,Offense Name,Curfew and Loitering Law Violations,0
+2004,150,Offense Name,Prostitution and Commercialized Vice,0
+2004,150,Offense Name,Offenses Against the Family and Children,0
+2004,150,Male Arrests By Age,15,21670
+2004,150,Male Arrests By Age,16,34445
+2004,150,Male Arrests By Age,17,49946
+2004,150,Male Arrests By Age,18,71642
+2004,150,Male Arrests By Age,19,72457
+2004,150,Male Arrests By Age,20,65182
+2004,150,Male Arrests By Age,21,59433
+2004,150,Male Arrests By Age,22,54568
+2004,150,Male Arrests By Age,23,50073
+2004,150,Male Arrests By Age,24,46614
+2004,150,Male Arrests By Age,10-12,2275
+2004,150,Male Arrests By Age,11-12,0
+2004,150,Male Arrests By Age,13-14,17403
+2004,150,Male Arrests By Age,25-29,161820
+2004,150,Male Arrests By Age,30-34,113163
+2004,150,Male Arrests By Age,35-39,97312
+2004,150,Male Arrests By Age,40-44,90405
+2004,150,Male Arrests By Age,45-49,60127
+2004,150,Male Arrests By Age,50-54,29594
+2004,150,Male Arrests By Age,55-59,11359
+2004,150,Male Arrests By Age,60-64,3973
+2004,150,Male Arrests By Age,Under 10,285
+2004,150,Male Arrests By Age,Under 11,0
+2004,150,Male Arrests By Age,65 and over,2190
+2004,150,Male Arrests By Age,Adult Other,0
+2004,150,Male Arrests By Age,Juvenile Other,0
+2004,150,Female Arrests By Age,15,5102
+2004,150,Female Arrests By Age,16,6457
+2004,150,Female Arrests By Age,17,8726
+2004,150,Female Arrests By Age,18,12678
+2004,150,Female Arrests By Age,19,12916
+2004,150,Female Arrests By Age,20,11674
+2004,150,Female Arrests By Age,21,11275
+2004,150,Female Arrests By Age,22,10385
+2004,150,Female Arrests By Age,23,9944
+2004,150,Female Arrests By Age,24,9429
+2004,150,Female Arrests By Age,10-12,723
+2004,150,Female Arrests By Age,11-12,0
+2004,150,Female Arrests By Age,13-14,5431
+2004,150,Female Arrests By Age,25-29,34467
+2004,150,Female Arrests By Age,30-34,31291
+2004,150,Female Arrests By Age,35-39,32634
+2004,150,Female Arrests By Age,40-44,30534
+2004,150,Female Arrests By Age,45-49,17087
+2004,150,Female Arrests By Age,50-54,6410
+2004,150,Female Arrests By Age,55-59,1861
+2004,150,Female Arrests By Age,60-64,516
+2004,150,Female Arrests By Age,Under 10,39
+2004,150,Female Arrests By Age,Under 11,0
+2004,150,Female Arrests By Age,65 and over,309
+2004,150,Female Arrests By Age,Adult Other,0
+2004,150,Female Arrests By Age,Juvenile Other,0
+2005,150,Arrestee Sex,Male,1180766
+2005,150,Arrestee Sex,Female,279790
+2005,150,Arrestee Race,Asian,0
+2005,150,Arrestee Race,White,927550
+2005,150,Arrestee Race,Unknown,0
+2005,150,Arrestee Race,Multiple,0
+2005,150,Arrestee Race,Not Specified,0
+2005,150,Arrestee Race,Black or African American,484425
+2005,150,Arrestee Race,American Indian or Alaska Native,9384
+2005,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,0
+2005,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",10205
+2005,150,Offense Name,Rape,0
+2005,150,Offense Name,Arson,0
+2005,150,Offense Name,Fraud,0
+2005,150,Offense Name,Larceny,0
+2005,150,Offense Name,Robbery,0
+2005,150,Offense Name,Runaway,0
+2005,150,Offense Name,Weapons,0
+2005,150,Offense Name,Burglary,0
+2005,150,Offense Name,Gambling,0
+2005,150,Offense Name,Vagrancy,0
+2005,150,Offense Name,Suspicion,0
+2005,150,Offense Name,Vandalism,0
+2005,150,Offense Name,Drunkenness,0
+2005,150,Offense Name,Embezzlement,0
+2005,150,Offense Name,Sex Offenses,0
+2005,150,Offense Name,Rape (Legacy),0
+2005,150,Offense Name,Simple Assault,0
+2005,150,Offense Name,Drug Possession,0
+2005,150,Offense Name,Stolen Property,0
+2005,150,Offense Name,Human Trafficking,0
+2005,150,Offense Name,Aggravated Assault,0
+2005,150,Offense Name,All Other Offenses,0
+2005,150,Offense Name,Disorderly Conduct,0
+2005,150,Offense Name,Motor Vehicle Theft,0
+2005,150,Offense Name,Drug Abuse Violations,1460556
+2005,150,Offense Name,Liquor Law Violations,0
+2005,150,Offense Name,Counterfeiting/Forgery,0
+2005,150,Offense Name,Drug Sale/Manufacturing,0
+2005,150,Offense Name,Drive Under the Influence,0
+2005,150,Offense Name,Manslaughter by Negligence,0
+2005,150,Offense Name,Murder and Nonnegligent Homicide,0
+2005,150,Offense Name,Curfew and Loitering Law Violations,0
+2005,150,Offense Name,Prostitution and Commercialized Vice,0
+2005,150,Offense Name,Offenses Against the Family and Children,0
+2005,150,Male Arrests By Age,15,22069
+2005,150,Male Arrests By Age,16,35045
+2005,150,Male Arrests By Age,17,50487
+2005,150,Male Arrests By Age,18,73127
+2005,150,Male Arrests By Age,19,74261
+2005,150,Male Arrests By Age,20,68421
+2005,150,Male Arrests By Age,21,61266
+2005,150,Male Arrests By Age,22,56723
+2005,150,Male Arrests By Age,23,52696
+2005,150,Male Arrests By Age,24,49178
+2005,150,Male Arrests By Age,10-12,1980
+2005,150,Male Arrests By Age,11-12,0
+2005,150,Male Arrests By Age,13-14,16563
+2005,150,Male Arrests By Age,25-29,180178
+2005,150,Male Arrests By Age,30-34,118777
+2005,150,Male Arrests By Age,35-39,101532
+2005,150,Male Arrests By Age,40-44,95159
+2005,150,Male Arrests By Age,45-49,67890
+2005,150,Male Arrests By Age,50-54,34285
+2005,150,Male Arrests By Age,55-59,13886
+2005,150,Male Arrests By Age,60-64,4465
+2005,150,Male Arrests By Age,Under 10,255
+2005,150,Male Arrests By Age,Under 11,0
+2005,150,Male Arrests By Age,65 and over,2523
+2005,150,Male Arrests By Age,Adult Other,0
+2005,150,Male Arrests By Age,Juvenile Other,0
+2005,150,Female Arrests By Age,15,5021
+2005,150,Female Arrests By Age,16,6552
+2005,150,Female Arrests By Age,17,8627
+2005,150,Female Arrests By Age,18,12792
+2005,150,Female Arrests By Age,19,13529
+2005,150,Female Arrests By Age,20,12720
+2005,150,Female Arrests By Age,21,11868
+2005,150,Female Arrests By Age,22,11415
+2005,150,Female Arrests By Age,23,10946
+2005,150,Female Arrests By Age,24,10580
+2005,150,Female Arrests By Age,10-12,639
+2005,150,Female Arrests By Age,11-12,0
+2005,150,Female Arrests By Age,13-14,5014
+2005,150,Female Arrests By Age,25-29,40360
+2005,150,Female Arrests By Age,30-34,32633
+2005,150,Female Arrests By Age,35-39,33839
+2005,150,Female Arrests By Age,40-44,32520
+2005,150,Female Arrests By Age,45-49,19819
+2005,150,Female Arrests By Age,50-54,7665
+2005,150,Female Arrests By Age,55-59,2268
+2005,150,Female Arrests By Age,60-64,595
+2005,150,Female Arrests By Age,Under 10,43
+2005,150,Female Arrests By Age,Under 11,0
+2005,150,Female Arrests By Age,65 and over,345
+2005,150,Female Arrests By Age,Adult Other,0
+2005,150,Female Arrests By Age,Juvenile Other,0
+2006,150,Arrestee Sex,Male,1197909
+2006,150,Arrestee Sex,Female,280205
+2006,150,Arrestee Race,Asian,0
+2006,150,Arrestee Race,White,936419
+2006,150,Arrestee Race,Unknown,0
+2006,150,Arrestee Race,Multiple,0
+2006,150,Arrestee Race,Not Specified,0
+2006,150,Arrestee Race,Black or African American,518384
+2006,150,Arrestee Race,American Indian or Alaska Native,9087
+2006,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,0
+2006,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",10455
+2006,150,Offense Name,Rape,0
+2006,150,Offense Name,Arson,0
+2006,150,Offense Name,Fraud,0
+2006,150,Offense Name,Larceny,0
+2006,150,Offense Name,Robbery,0
+2006,150,Offense Name,Runaway,0
+2006,150,Offense Name,Weapons,0
+2006,150,Offense Name,Burglary,0
+2006,150,Offense Name,Gambling,0
+2006,150,Offense Name,Vagrancy,0
+2006,150,Offense Name,Suspicion,0
+2006,150,Offense Name,Vandalism,0
+2006,150,Offense Name,Drunkenness,0
+2006,150,Offense Name,Embezzlement,0
+2006,150,Offense Name,Sex Offenses,0
+2006,150,Offense Name,Rape (Legacy),0
+2006,150,Offense Name,Simple Assault,0
+2006,150,Offense Name,Drug Possession,0
+2006,150,Offense Name,Stolen Property,0
+2006,150,Offense Name,Human Trafficking,0
+2006,150,Offense Name,Aggravated Assault,0
+2006,150,Offense Name,All Other Offenses,0
+2006,150,Offense Name,Disorderly Conduct,0
+2006,150,Offense Name,Motor Vehicle Theft,0
+2006,150,Offense Name,Drug Abuse Violations,1478114
+2006,150,Offense Name,Liquor Law Violations,0
+2006,150,Offense Name,Counterfeiting/Forgery,0
+2006,150,Offense Name,Drug Sale/Manufacturing,0
+2006,150,Offense Name,Drive Under the Influence,0
+2006,150,Offense Name,Manslaughter by Negligence,0
+2006,150,Offense Name,Murder and Nonnegligent Homicide,0
+2006,150,Offense Name,Curfew and Loitering Law Violations,0
+2006,150,Offense Name,Prostitution and Commercialized Vice,0
+2006,150,Offense Name,Offenses Against the Family and Children,0
+2006,150,Male Arrests By Age,15,21953
+2006,150,Male Arrests By Age,16,36553
+2006,150,Male Arrests By Age,17,52489
+2006,150,Male Arrests By Age,18,74468
+2006,150,Male Arrests By Age,19,75541
+2006,150,Male Arrests By Age,20,68786
+2006,150,Male Arrests By Age,21,61510
+2006,150,Male Arrests By Age,22,55657
+2006,150,Male Arrests By Age,23,52139
+2006,150,Male Arrests By Age,24,48746
+2006,150,Male Arrests By Age,10-12,1998
+2006,150,Male Arrests By Age,11-12,0
+2006,150,Male Arrests By Age,13-14,16242
+2006,150,Male Arrests By Age,25-29,186938
+2006,150,Male Arrests By Age,30-34,116594
+2006,150,Male Arrests By Age,35-39,100861
+2006,150,Male Arrests By Age,40-44,93357
+2006,150,Male Arrests By Age,45-49,71462
+2006,150,Male Arrests By Age,50-54,38148
+2006,150,Male Arrests By Age,55-59,16312
+2006,150,Male Arrests By Age,60-64,5156
+2006,150,Male Arrests By Age,Under 10,254
+2006,150,Male Arrests By Age,Under 11,0
+2006,150,Male Arrests By Age,65 and over,2745
+2006,150,Male Arrests By Age,Adult Other,0
+2006,150,Male Arrests By Age,Juvenile Other,0
+2006,150,Female Arrests By Age,15,4637
+2006,150,Female Arrests By Age,16,6479
+2006,150,Female Arrests By Age,17,8521
+2006,150,Female Arrests By Age,18,12714
+2006,150,Female Arrests By Age,19,13337
+2006,150,Female Arrests By Age,20,13032
+2006,150,Female Arrests By Age,21,12003
+2006,150,Female Arrests By Age,22,11175
+2006,150,Female Arrests By Age,23,10733
+2006,150,Female Arrests By Age,24,10406
+2006,150,Female Arrests By Age,10-12,518
+2006,150,Female Arrests By Age,11-12,0
+2006,150,Female Arrests By Age,13-14,4391
+2006,150,Female Arrests By Age,25-29,41843
+2006,150,Female Arrests By Age,30-34,30850
+2006,150,Female Arrests By Age,35-39,33221
+2006,150,Female Arrests By Age,40-44,32363
+2006,150,Female Arrests By Age,45-49,21585
+2006,150,Female Arrests By Age,50-54,8677
+2006,150,Female Arrests By Age,55-59,2674
+2006,150,Female Arrests By Age,60-64,706
+2006,150,Female Arrests By Age,Under 10,48
+2006,150,Female Arrests By Age,Under 11,0
+2006,150,Female Arrests By Age,65 and over,292
+2006,150,Female Arrests By Age,Adult Other,0
+2006,150,Female Arrests By Age,Juvenile Other,0
+2007,150,Arrestee Sex,Male,1184389
+2007,150,Arrestee Sex,Female,276272
+2007,150,Arrestee Race,Asian,0
+2007,150,Arrestee Race,White,928772
+2007,150,Arrestee Race,Unknown,0
+2007,150,Arrestee Race,Multiple,0
+2007,150,Arrestee Race,Not Specified,0
+2007,150,Arrestee Race,Black or African American,508766
+2007,150,Arrestee Race,American Indian or Alaska Native,9361
+2007,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,0
+2007,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",10335
+2007,150,Offense Name,Rape,0
+2007,150,Offense Name,Arson,0
+2007,150,Offense Name,Fraud,0
+2007,150,Offense Name,Larceny,0
+2007,150,Offense Name,Robbery,0
+2007,150,Offense Name,Runaway,0
+2007,150,Offense Name,Weapons,0
+2007,150,Offense Name,Burglary,0
+2007,150,Offense Name,Gambling,0
+2007,150,Offense Name,Vagrancy,0
+2007,150,Offense Name,Suspicion,0
+2007,150,Offense Name,Vandalism,0
+2007,150,Offense Name,Drunkenness,0
+2007,150,Offense Name,Embezzlement,0
+2007,150,Offense Name,Sex Offenses,0
+2007,150,Offense Name,Rape (Legacy),0
+2007,150,Offense Name,Simple Assault,0
+2007,150,Offense Name,Drug Possession,0
+2007,150,Offense Name,Stolen Property,0
+2007,150,Offense Name,Human Trafficking,0
+2007,150,Offense Name,Aggravated Assault,0
+2007,150,Offense Name,All Other Offenses,0
+2007,150,Offense Name,Disorderly Conduct,0
+2007,150,Offense Name,Motor Vehicle Theft,0
+2007,150,Offense Name,Drug Abuse Violations,1460661
+2007,150,Offense Name,Liquor Law Violations,0
+2007,150,Offense Name,Counterfeiting/Forgery,0
+2007,150,Offense Name,Drug Sale/Manufacturing,0
+2007,150,Offense Name,Drive Under the Influence,0
+2007,150,Offense Name,Manslaughter by Negligence,0
+2007,150,Offense Name,Murder and Nonnegligent Homicide,0
+2007,150,Offense Name,Curfew and Loitering Law Violations,0
+2007,150,Offense Name,Prostitution and Commercialized Vice,0
+2007,150,Offense Name,Offenses Against the Family and Children,0
+2007,150,Male Arrests By Age,15,21761
+2007,150,Male Arrests By Age,16,36155
+2007,150,Male Arrests By Age,17,54240
+2007,150,Male Arrests By Age,18,76190
+2007,150,Male Arrests By Age,19,75018
+2007,150,Male Arrests By Age,20,68101
+2007,150,Male Arrests By Age,21,61065
+2007,150,Male Arrests By Age,22,55310
+2007,150,Male Arrests By Age,23,50051
+2007,150,Male Arrests By Age,24,46910
+2007,150,Male Arrests By Age,10-12,1879
+2007,150,Male Arrests By Age,11-12,0
+2007,150,Male Arrests By Age,13-14,15931
+2007,150,Male Arrests By Age,25-29,187573
+2007,150,Male Arrests By Age,30-34,114688
+2007,150,Male Arrests By Age,35-39,95530
+2007,150,Male Arrests By Age,40-44,86177
+2007,150,Male Arrests By Age,45-49,71059
+2007,150,Male Arrests By Age,50-54,40737
+2007,150,Male Arrests By Age,55-59,17117
+2007,150,Male Arrests By Age,60-64,5806
+2007,150,Male Arrests By Age,Under 10,241
+2007,150,Male Arrests By Age,Under 11,0
+2007,150,Male Arrests By Age,65 and over,2850
+2007,150,Male Arrests By Age,Adult Other,0
+2007,150,Male Arrests By Age,Juvenile Other,0
+2007,150,Female Arrests By Age,15,4537
+2007,150,Female Arrests By Age,16,6428
+2007,150,Female Arrests By Age,17,8890
+2007,150,Female Arrests By Age,18,12966
+2007,150,Female Arrests By Age,19,13666
+2007,150,Female Arrests By Age,20,12503
+2007,150,Female Arrests By Age,21,12211
+2007,150,Female Arrests By Age,22,11293
+2007,150,Female Arrests By Age,23,10445
+2007,150,Female Arrests By Age,24,10180
+2007,150,Female Arrests By Age,10-12,468
+2007,150,Female Arrests By Age,11-12,0
+2007,150,Female Arrests By Age,13-14,4090
+2007,150,Female Arrests By Age,25-29,42248
+2007,150,Female Arrests By Age,30-34,29613
+2007,150,Female Arrests By Age,35-39,30644
+2007,150,Female Arrests By Age,40-44,30179
+2007,150,Female Arrests By Age,45-49,22031
+2007,150,Female Arrests By Age,50-54,9513
+2007,150,Female Arrests By Age,55-59,3090
+2007,150,Female Arrests By Age,60-64,876
+2007,150,Female Arrests By Age,Under 10,54
+2007,150,Female Arrests By Age,Under 11,0
+2007,150,Female Arrests By Age,65 and over,347
+2007,150,Female Arrests By Age,Adult Other,0
+2007,150,Female Arrests By Age,Juvenile Other,0
+2008,150,Arrestee Sex,Male,1124204
+2008,150,Arrestee Sex,Female,255289
+2008,150,Arrestee Race,Asian,0
+2008,150,Arrestee Race,White,878165
+2008,150,Arrestee Race,Unknown,0
+2008,150,Arrestee Race,Multiple,0
+2008,150,Arrestee Race,Not Specified,0
+2008,150,Arrestee Race,Black or African American,478163
+2008,150,Arrestee Race,American Indian or Alaska Native,8926
+2008,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,0
+2008,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",9901
+2008,150,Offense Name,Rape,0
+2008,150,Offense Name,Arson,0
+2008,150,Offense Name,Fraud,0
+2008,150,Offense Name,Larceny,0
+2008,150,Offense Name,Robbery,0
+2008,150,Offense Name,Runaway,0
+2008,150,Offense Name,Weapons,0
+2008,150,Offense Name,Burglary,0
+2008,150,Offense Name,Gambling,0
+2008,150,Offense Name,Vagrancy,0
+2008,150,Offense Name,Suspicion,0
+2008,150,Offense Name,Vandalism,0
+2008,150,Offense Name,Drunkenness,0
+2008,150,Offense Name,Embezzlement,0
+2008,150,Offense Name,Sex Offenses,0
+2008,150,Offense Name,Rape (Legacy),0
+2008,150,Offense Name,Simple Assault,0
+2008,150,Offense Name,Drug Possession,0
+2008,150,Offense Name,Stolen Property,0
+2008,150,Offense Name,Human Trafficking,0
+2008,150,Offense Name,Aggravated Assault,0
+2008,150,Offense Name,All Other Offenses,0
+2008,150,Offense Name,Disorderly Conduct,0
+2008,150,Offense Name,Motor Vehicle Theft,0
+2008,150,Offense Name,Drug Abuse Violations,1379493
+2008,150,Offense Name,Liquor Law Violations,0
+2008,150,Offense Name,Counterfeiting/Forgery,0
+2008,150,Offense Name,Drug Sale/Manufacturing,0
+2008,150,Offense Name,Drive Under the Influence,0
+2008,150,Offense Name,Manslaughter by Negligence,0
+2008,150,Offense Name,Murder and Nonnegligent Homicide,0
+2008,150,Offense Name,Curfew and Loitering Law Violations,0
+2008,150,Offense Name,Prostitution and Commercialized Vice,0
+2008,150,Offense Name,Offenses Against the Family and Children,0
+2008,150,Male Arrests By Age,15,20197
+2008,150,Male Arrests By Age,16,33743
+2008,150,Male Arrests By Age,17,51531
+2008,150,Male Arrests By Age,18,74946
+2008,150,Male Arrests By Age,19,74175
+2008,150,Male Arrests By Age,20,65272
+2008,150,Male Arrests By Age,21,58008
+2008,150,Male Arrests By Age,22,52369
+2008,150,Male Arrests By Age,23,47843
+2008,150,Male Arrests By Age,24,43836
+2008,150,Male Arrests By Age,10-12,1843
+2008,150,Male Arrests By Age,11-12,0
+2008,150,Male Arrests By Age,13-14,15128
+2008,150,Male Arrests By Age,25-29,180150
+2008,150,Male Arrests By Age,30-34,111125
+2008,150,Male Arrests By Age,35-39,86542
+2008,150,Male Arrests By Age,40-44,75928
+2008,150,Male Arrests By Age,45-49,65349
+2008,150,Male Arrests By Age,50-54,39346
+2008,150,Male Arrests By Age,55-59,17693
+2008,150,Male Arrests By Age,60-64,6122
+2008,150,Male Arrests By Age,Under 10,169
+2008,150,Male Arrests By Age,Under 11,0
+2008,150,Male Arrests By Age,65 and over,2889
+2008,150,Male Arrests By Age,Adult Other,0
+2008,150,Male Arrests By Age,Juvenile Other,0
+2008,150,Female Arrests By Age,15,4109
+2008,150,Female Arrests By Age,16,5728
+2008,150,Female Arrests By Age,17,8292
+2008,150,Female Arrests By Age,18,12647
+2008,150,Female Arrests By Age,19,12897
+2008,150,Female Arrests By Age,20,12131
+2008,150,Female Arrests By Age,21,11127
+2008,150,Female Arrests By Age,22,10563
+2008,150,Female Arrests By Age,23,10017
+2008,150,Female Arrests By Age,24,9210
+2008,150,Female Arrests By Age,10-12,474
+2008,150,Female Arrests By Age,11-12,0
+2008,150,Female Arrests By Age,13-14,3876
+2008,150,Female Arrests By Age,25-29,40254
+2008,150,Female Arrests By Age,30-34,27257
+2008,150,Female Arrests By Age,35-39,26313
+2008,150,Female Arrests By Age,40-44,25530
+2008,150,Female Arrests By Age,45-49,20319
+2008,150,Female Arrests By Age,50-54,9796
+2008,150,Female Arrests By Age,55-59,3397
+2008,150,Female Arrests By Age,60-64,954
+2008,150,Female Arrests By Age,Under 10,38
+2008,150,Female Arrests By Age,Under 11,0
+2008,150,Female Arrests By Age,65 and over,360
+2008,150,Female Arrests By Age,Adult Other,0
+2008,150,Female Arrests By Age,Juvenile Other,0
+2009,150,Arrestee Sex,Male,1117578
+2009,150,Arrestee Sex,Female,256741
+2009,150,Arrestee Race,Asian,0
+2009,150,Arrestee Race,White,892952
+2009,150,Arrestee Race,Unknown,0
+2009,150,Arrestee Race,Multiple,0
+2009,150,Arrestee Race,Not Specified,0
+2009,150,Arrestee Race,Black or African American,458099
+2009,150,Arrestee Race,American Indian or Alaska Native,8952
+2009,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,0
+2009,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",10179
+2009,150,Offense Name,Rape,0
+2009,150,Offense Name,Arson,0
+2009,150,Offense Name,Fraud,0
+2009,150,Offense Name,Larceny,0
+2009,150,Offense Name,Robbery,0
+2009,150,Offense Name,Runaway,0
+2009,150,Offense Name,Weapons,0
+2009,150,Offense Name,Burglary,0
+2009,150,Offense Name,Gambling,0
+2009,150,Offense Name,Vagrancy,0
+2009,150,Offense Name,Suspicion,0
+2009,150,Offense Name,Vandalism,0
+2009,150,Offense Name,Drunkenness,0
+2009,150,Offense Name,Embezzlement,0
+2009,150,Offense Name,Sex Offenses,0
+2009,150,Offense Name,Rape (Legacy),0
+2009,150,Offense Name,Simple Assault,0
+2009,150,Offense Name,Drug Possession,0
+2009,150,Offense Name,Stolen Property,0
+2009,150,Offense Name,Human Trafficking,0
+2009,150,Offense Name,Aggravated Assault,0
+2009,150,Offense Name,All Other Offenses,0
+2009,150,Offense Name,Disorderly Conduct,0
+2009,150,Offense Name,Motor Vehicle Theft,0
+2009,150,Offense Name,Drug Abuse Violations,1374319
+2009,150,Offense Name,Liquor Law Violations,0
+2009,150,Offense Name,Counterfeiting/Forgery,0
+2009,150,Offense Name,Drug Sale/Manufacturing,0
+2009,150,Offense Name,Drive Under the Influence,0
+2009,150,Offense Name,Manslaughter by Negligence,0
+2009,150,Offense Name,Murder and Nonnegligent Homicide,0
+2009,150,Offense Name,Curfew and Loitering Law Violations,0
+2009,150,Offense Name,Prostitution and Commercialized Vice,0
+2009,150,Offense Name,Offenses Against the Family and Children,0
+2009,150,Male Arrests By Age,15,19772
+2009,150,Male Arrests By Age,16,31825
+2009,150,Male Arrests By Age,17,48955
+2009,150,Male Arrests By Age,18,74133
+2009,150,Male Arrests By Age,19,74869
+2009,150,Male Arrests By Age,20,66923
+2009,150,Male Arrests By Age,21,57899
+2009,150,Male Arrests By Age,22,52091
+2009,150,Male Arrests By Age,23,48216
+2009,150,Male Arrests By Age,24,44581
+2009,150,Male Arrests By Age,10-12,1972
+2009,150,Male Arrests By Age,11-12,0
+2009,150,Male Arrests By Age,13-14,15549
+2009,150,Male Arrests By Age,25-29,181540
+2009,150,Male Arrests By Age,30-34,116062
+2009,150,Male Arrests By Age,35-39,83971
+2009,150,Male Arrests By Age,40-44,70853
+2009,150,Male Arrests By Age,45-49,61238
+2009,150,Male Arrests By Age,50-54,39276
+2009,150,Male Arrests By Age,55-59,18034
+2009,150,Male Arrests By Age,60-64,6624
+2009,150,Male Arrests By Age,Under 10,140
+2009,150,Male Arrests By Age,Under 11,0
+2009,150,Male Arrests By Age,65 and over,3055
+2009,150,Male Arrests By Age,Adult Other,0
+2009,150,Male Arrests By Age,Juvenile Other,0
+2009,150,Female Arrests By Age,15,4035
+2009,150,Female Arrests By Age,16,5603
+2009,150,Female Arrests By Age,17,8027
+2009,150,Female Arrests By Age,18,12883
+2009,150,Female Arrests By Age,19,13921
+2009,150,Female Arrests By Age,20,12924
+2009,150,Female Arrests By Age,21,12082
+2009,150,Female Arrests By Age,22,10851
+2009,150,Female Arrests By Age,23,10492
+2009,150,Female Arrests By Age,24,9906
+2009,150,Female Arrests By Age,10-12,503
+2009,150,Female Arrests By Age,11-12,0
+2009,150,Female Arrests By Age,13-14,3809
+2009,150,Female Arrests By Age,25-29,41950
+2009,150,Female Arrests By Age,30-34,28506
+2009,150,Female Arrests By Age,35-39,24615
+2009,150,Female Arrests By Age,40-44,22932
+2009,150,Female Arrests By Age,45-49,19215
+2009,150,Female Arrests By Age,50-54,9631
+2009,150,Female Arrests By Age,55-59,3440
+2009,150,Female Arrests By Age,60-64,1005
+2009,150,Female Arrests By Age,Under 10,25
+2009,150,Female Arrests By Age,Under 11,0
+2009,150,Female Arrests By Age,65 and over,386
+2009,150,Female Arrests By Age,Adult Other,0
+2009,150,Female Arrests By Age,Juvenile Other,0
+2010,150,Arrestee Sex,Male,1085344
+2010,150,Arrestee Sex,Female,258126
+2010,150,Arrestee Race,Asian,0
+2010,150,Arrestee Race,White,892919
+2010,150,Arrestee Race,Unknown,0
+2010,150,Arrestee Race,Multiple,0
+2010,150,Arrestee Race,Not Specified,0
+2010,150,Arrestee Race,Black or African American,426206
+2010,150,Arrestee Race,American Indian or Alaska Native,9165
+2010,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,0
+2010,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",11158
+2010,150,Offense Name,Rape,0
+2010,150,Offense Name,Arson,0
+2010,150,Offense Name,Fraud,0
+2010,150,Offense Name,Larceny,0
+2010,150,Offense Name,Robbery,0
+2010,150,Offense Name,Runaway,0
+2010,150,Offense Name,Weapons,0
+2010,150,Offense Name,Burglary,0
+2010,150,Offense Name,Gambling,0
+2010,150,Offense Name,Vagrancy,0
+2010,150,Offense Name,Suspicion,0
+2010,150,Offense Name,Vandalism,0
+2010,150,Offense Name,Drunkenness,0
+2010,150,Offense Name,Embezzlement,0
+2010,150,Offense Name,Sex Offenses,0
+2010,150,Offense Name,Rape (Legacy),0
+2010,150,Offense Name,Simple Assault,0
+2010,150,Offense Name,Drug Possession,0
+2010,150,Offense Name,Stolen Property,0
+2010,150,Offense Name,Human Trafficking,0
+2010,150,Offense Name,Aggravated Assault,0
+2010,150,Offense Name,All Other Offenses,0
+2010,150,Offense Name,Disorderly Conduct,0
+2010,150,Offense Name,Motor Vehicle Theft,0
+2010,150,Offense Name,Drug Abuse Violations,1343470
+2010,150,Offense Name,Liquor Law Violations,0
+2010,150,Offense Name,Counterfeiting/Forgery,0
+2010,150,Offense Name,Drug Sale/Manufacturing,0
+2010,150,Offense Name,Drive Under the Influence,0
+2010,150,Offense Name,Manslaughter by Negligence,0
+2010,150,Offense Name,Murder and Nonnegligent Homicide,0
+2010,150,Offense Name,Curfew and Loitering Law Violations,0
+2010,150,Offense Name,Prostitution and Commercialized Vice,0
+2010,150,Offense Name,Offenses Against the Family and Children,0
+2010,150,Male Arrests By Age,15,19980
+2010,150,Male Arrests By Age,16,31284
+2010,150,Male Arrests By Age,17,45996
+2010,150,Male Arrests By Age,18,70451
+2010,150,Male Arrests By Age,19,72160
+2010,150,Male Arrests By Age,20,65439
+2010,150,Male Arrests By Age,21,57507
+2010,150,Male Arrests By Age,22,50508
+2010,150,Male Arrests By Age,23,45737
+2010,150,Male Arrests By Age,24,42749
+2010,150,Male Arrests By Age,10-12,2373
+2010,150,Male Arrests By Age,11-12,0
+2010,150,Male Arrests By Age,13-14,16478
+2010,150,Male Arrests By Age,25-29,174698
+2010,150,Male Arrests By Age,30-34,118403
+2010,150,Male Arrests By Age,35-39,79272
+2010,150,Male Arrests By Age,40-44,66859
+2010,150,Male Arrests By Age,45-49,58193
+2010,150,Male Arrests By Age,50-54,38718
+2010,150,Male Arrests By Age,55-59,18358
+2010,150,Male Arrests By Age,60-64,7040
+2010,150,Male Arrests By Age,Under 10,142
+2010,150,Male Arrests By Age,Under 11,0
+2010,150,Male Arrests By Age,65 and over,2999
+2010,150,Male Arrests By Age,Adult Other,0
+2010,150,Male Arrests By Age,Juvenile Other,0
+2010,150,Female Arrests By Age,15,4245
+2010,150,Female Arrests By Age,16,5664
+2010,150,Female Arrests By Age,17,7926
+2010,150,Female Arrests By Age,18,12329
+2010,150,Female Arrests By Age,19,13806
+2010,150,Female Arrests By Age,20,13840
+2010,150,Female Arrests By Age,21,12431
+2010,150,Female Arrests By Age,22,11328
+2010,150,Female Arrests By Age,23,10454
+2010,150,Female Arrests By Age,24,10202
+2010,150,Female Arrests By Age,10-12,562
+2010,150,Female Arrests By Age,11-12,0
+2010,150,Female Arrests By Age,13-14,4495
+2010,150,Female Arrests By Age,25-29,42766
+2010,150,Female Arrests By Age,30-34,30303
+2010,150,Female Arrests By Age,35-39,23386
+2010,150,Female Arrests By Age,40-44,21424
+2010,150,Female Arrests By Age,45-49,17956
+2010,150,Female Arrests By Age,50-54,9907
+2010,150,Female Arrests By Age,55-59,3514
+2010,150,Female Arrests By Age,60-64,1080
+2010,150,Female Arrests By Age,Under 10,29
+2010,150,Female Arrests By Age,Under 11,0
+2010,150,Female Arrests By Age,65 and over,479
+2010,150,Female Arrests By Age,Adult Other,0
+2010,150,Female Arrests By Age,Juvenile Other,0
+2011,150,Arrestee Sex,Male,1002002
+2011,150,Arrestee Sex,Female,247806
+2011,150,Arrestee Race,Asian,0
+2011,150,Arrestee Race,White,833075
+2011,150,Arrestee Race,Unknown,0
+2011,150,Arrestee Race,Multiple,0
+2011,150,Arrestee Race,Not Specified,0
+2011,150,Arrestee Race,Black or African American,393099
+2011,150,Arrestee Race,American Indian or Alaska Native,8896
+2011,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,0
+2011,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",11040
+2011,150,Offense Name,Rape,0
+2011,150,Offense Name,Arson,0
+2011,150,Offense Name,Fraud,0
+2011,150,Offense Name,Larceny,0
+2011,150,Offense Name,Robbery,0
+2011,150,Offense Name,Runaway,0
+2011,150,Offense Name,Weapons,0
+2011,150,Offense Name,Burglary,0
+2011,150,Offense Name,Gambling,0
+2011,150,Offense Name,Vagrancy,0
+2011,150,Offense Name,Suspicion,0
+2011,150,Offense Name,Vandalism,0
+2011,150,Offense Name,Drunkenness,0
+2011,150,Offense Name,Embezzlement,0
+2011,150,Offense Name,Sex Offenses,0
+2011,150,Offense Name,Rape (Legacy),0
+2011,150,Offense Name,Simple Assault,0
+2011,150,Offense Name,Drug Possession,0
+2011,150,Offense Name,Stolen Property,0
+2011,150,Offense Name,Human Trafficking,0
+2011,150,Offense Name,Aggravated Assault,0
+2011,150,Offense Name,All Other Offenses,0
+2011,150,Offense Name,Disorderly Conduct,0
+2011,150,Offense Name,Motor Vehicle Theft,0
+2011,150,Offense Name,Drug Abuse Violations,1249808
+2011,150,Offense Name,Liquor Law Violations,0
+2011,150,Offense Name,Counterfeiting/Forgery,0
+2011,150,Offense Name,Drug Sale/Manufacturing,0
+2011,150,Offense Name,Drive Under the Influence,0
+2011,150,Offense Name,Manslaughter by Negligence,0
+2011,150,Offense Name,Murder and Nonnegligent Homicide,0
+2011,150,Offense Name,Curfew and Loitering Law Violations,0
+2011,150,Offense Name,Prostitution and Commercialized Vice,0
+2011,150,Offense Name,Offenses Against the Family and Children,0
+2011,150,Male Arrests By Age,15,17000
+2011,150,Male Arrests By Age,16,26733
+2011,150,Male Arrests By Age,17,40126
+2011,150,Male Arrests By Age,18,61076
+2011,150,Male Arrests By Age,19,63919
+2011,150,Male Arrests By Age,20,59916
+2011,150,Male Arrests By Age,21,53432
+2011,150,Male Arrests By Age,22,47776
+2011,150,Male Arrests By Age,23,42777
+2011,150,Male Arrests By Age,24,39975
+2011,150,Male Arrests By Age,10-12,2072
+2011,150,Male Arrests By Age,11-12,0
+2011,150,Male Arrests By Age,13-14,13933
+2011,150,Male Arrests By Age,25-29,161892
+2011,150,Male Arrests By Age,30-34,115410
+2011,150,Male Arrests By Age,35-39,73545
+2011,150,Male Arrests By Age,40-44,62439
+2011,150,Male Arrests By Age,45-49,53446
+2011,150,Male Arrests By Age,50-54,37488
+2011,150,Male Arrests By Age,55-59,18454
+2011,150,Male Arrests By Age,60-64,7455
+2011,150,Male Arrests By Age,Under 10,103
+2011,150,Male Arrests By Age,Under 11,0
+2011,150,Male Arrests By Age,65 and over,3035
+2011,150,Male Arrests By Age,Adult Other,0
+2011,150,Male Arrests By Age,Juvenile Other,0
+2011,150,Female Arrests By Age,15,3622
+2011,150,Female Arrests By Age,16,5005
+2011,150,Female Arrests By Age,17,7060
+2011,150,Female Arrests By Age,18,11115
+2011,150,Female Arrests By Age,19,12643
+2011,150,Female Arrests By Age,20,12579
+2011,150,Female Arrests By Age,21,12160
+2011,150,Female Arrests By Age,22,11273
+2011,150,Female Arrests By Age,23,10467
+2011,150,Female Arrests By Age,24,9881
+2011,150,Female Arrests By Age,10-12,534
+2011,150,Female Arrests By Age,11-12,0
+2011,150,Female Arrests By Age,13-14,3874
+2011,150,Female Arrests By Age,25-29,41940
+2011,150,Female Arrests By Age,30-34,31134
+2011,150,Female Arrests By Age,35-39,21801
+2011,150,Female Arrests By Age,40-44,20222
+2011,150,Female Arrests By Age,45-49,17064
+2011,150,Female Arrests By Age,50-54,10128
+2011,150,Female Arrests By Age,55-59,3653
+2011,150,Female Arrests By Age,60-64,1179
+2011,150,Female Arrests By Age,Under 10,20
+2011,150,Female Arrests By Age,Under 11,0
+2011,150,Female Arrests By Age,65 and over,452
+2011,150,Female Arrests By Age,Adult Other,0
+2011,150,Female Arrests By Age,Juvenile Other,0
+2012,150,Arrestee Sex,Male,1012798
+2012,150,Arrestee Sex,Female,258589
+2012,150,Arrestee Race,Asian,0
+2012,150,Arrestee Race,White,848240
+2012,150,Arrestee Race,Unknown,0
+2012,150,Arrestee Race,Multiple,0
+2012,150,Arrestee Race,Not Specified,0
+2012,150,Arrestee Race,Black or African American,393664
+2012,150,Arrestee Race,American Indian or Alaska Native,9092
+2012,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,0
+2012,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",14504
+2012,150,Offense Name,Rape,0
+2012,150,Offense Name,Arson,0
+2012,150,Offense Name,Fraud,0
+2012,150,Offense Name,Larceny,0
+2012,150,Offense Name,Robbery,0
+2012,150,Offense Name,Runaway,0
+2012,150,Offense Name,Weapons,0
+2012,150,Offense Name,Burglary,0
+2012,150,Offense Name,Gambling,0
+2012,150,Offense Name,Vagrancy,0
+2012,150,Offense Name,Suspicion,0
+2012,150,Offense Name,Vandalism,0
+2012,150,Offense Name,Drunkenness,0
+2012,150,Offense Name,Embezzlement,0
+2012,150,Offense Name,Sex Offenses,0
+2012,150,Offense Name,Rape (Legacy),0
+2012,150,Offense Name,Simple Assault,0
+2012,150,Offense Name,Drug Possession,0
+2012,150,Offense Name,Stolen Property,0
+2012,150,Offense Name,Human Trafficking,0
+2012,150,Offense Name,Aggravated Assault,0
+2012,150,Offense Name,All Other Offenses,0
+2012,150,Offense Name,Disorderly Conduct,0
+2012,150,Offense Name,Motor Vehicle Theft,0
+2012,150,Offense Name,Drug Abuse Violations,1271387
+2012,150,Offense Name,Liquor Law Violations,0
+2012,150,Offense Name,Counterfeiting/Forgery,0
+2012,150,Offense Name,Drug Sale/Manufacturing,0
+2012,150,Offense Name,Drive Under the Influence,0
+2012,150,Offense Name,Manslaughter by Negligence,0
+2012,150,Offense Name,Murder and Nonnegligent Homicide,0
+2012,150,Offense Name,Curfew and Loitering Law Violations,0
+2012,150,Offense Name,Prostitution and Commercialized Vice,0
+2012,150,Offense Name,Offenses Against the Family and Children,0
+2012,150,Male Arrests By Age,15,15363
+2012,150,Male Arrests By Age,16,25138
+2012,150,Male Arrests By Age,17,38700
+2012,150,Male Arrests By Age,18,58704
+2012,150,Male Arrests By Age,19,61277
+2012,150,Male Arrests By Age,20,58332
+2012,150,Male Arrests By Age,21,54686
+2012,150,Male Arrests By Age,22,50088
+2012,150,Male Arrests By Age,23,44866
+2012,150,Male Arrests By Age,24,40629
+2012,150,Male Arrests By Age,10-12,1991
+2012,150,Male Arrests By Age,11-12,0
+2012,150,Male Arrests By Age,13-14,13086
+2012,150,Male Arrests By Age,25-29,166014
+2012,150,Male Arrests By Age,30-34,121690
+2012,150,Male Arrests By Age,35-39,76354
+2012,150,Male Arrests By Age,40-44,62970
+2012,150,Male Arrests By Age,45-49,52701
+2012,150,Male Arrests By Age,50-54,38991
+2012,150,Male Arrests By Age,55-59,19945
+2012,150,Male Arrests By Age,60-64,7810
+2012,150,Male Arrests By Age,Under 10,105
+2012,150,Male Arrests By Age,Under 11,0
+2012,150,Male Arrests By Age,65 and over,3358
+2012,150,Male Arrests By Age,Adult Other,0
+2012,150,Male Arrests By Age,Juvenile Other,0
+2012,150,Female Arrests By Age,15,3513
+2012,150,Female Arrests By Age,16,4792
+2012,150,Female Arrests By Age,17,6889
+2012,150,Female Arrests By Age,18,11134
+2012,150,Female Arrests By Age,19,12718
+2012,150,Female Arrests By Age,20,12505
+2012,150,Female Arrests By Age,21,12648
+2012,150,Female Arrests By Age,22,12150
+2012,150,Female Arrests By Age,23,11249
+2012,150,Female Arrests By Age,24,10598
+2012,150,Female Arrests By Age,10-12,547
+2012,150,Female Arrests By Age,11-12,0
+2012,150,Female Arrests By Age,13-14,3753
+2012,150,Female Arrests By Age,25-29,45218
+2012,150,Female Arrests By Age,30-34,34323
+2012,150,Female Arrests By Age,35-39,22913
+2012,150,Female Arrests By Age,40-44,20464
+2012,150,Female Arrests By Age,45-49,16444
+2012,150,Female Arrests By Age,50-54,10634
+2012,150,Female Arrests By Age,55-59,4298
+2012,150,Female Arrests By Age,60-64,1281
+2012,150,Female Arrests By Age,Under 10,19
+2012,150,Female Arrests By Age,Under 11,0
+2012,150,Female Arrests By Age,65 and over,499
+2012,150,Female Arrests By Age,Adult Other,0
+2012,150,Female Arrests By Age,Juvenile Other,0
+2013,150,Arrestee Sex,Male,1162172
+2013,150,Arrestee Sex,Female,301264
+2013,150,Arrestee Race,Asian,15243
+2013,150,Arrestee Race,White,994168
+2013,150,Arrestee Race,Unknown,0
+2013,150,Arrestee Race,Multiple,0
+2013,150,Arrestee Race,Not Specified,0
+2013,150,Arrestee Race,Black or African American,407910
+2013,150,Arrestee Race,American Indian or Alaska Native,9811
+2013,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,0
+2013,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",0
+2013,150,Offense Name,Rape,0
+2013,150,Offense Name,Arson,0
+2013,150,Offense Name,Fraud,0
+2013,150,Offense Name,Larceny,0
+2013,150,Offense Name,Robbery,0
+2013,150,Offense Name,Runaway,0
+2013,150,Offense Name,Weapons,0
+2013,150,Offense Name,Burglary,0
+2013,150,Offense Name,Gambling,0
+2013,150,Offense Name,Vagrancy,0
+2013,150,Offense Name,Suspicion,0
+2013,150,Offense Name,Vandalism,0
+2013,150,Offense Name,Drunkenness,0
+2013,150,Offense Name,Embezzlement,0
+2013,150,Offense Name,Sex Offenses,0
+2013,150,Offense Name,Rape (Legacy),0
+2013,150,Offense Name,Simple Assault,0
+2013,150,Offense Name,Drug Possession,0
+2013,150,Offense Name,Stolen Property,0
+2013,150,Offense Name,Human Trafficking,0
+2013,150,Offense Name,Aggravated Assault,0
+2013,150,Offense Name,All Other Offenses,0
+2013,150,Offense Name,Disorderly Conduct,0
+2013,150,Offense Name,Motor Vehicle Theft,0
+2013,150,Offense Name,Drug Abuse Violations,1463436
+2013,150,Offense Name,Liquor Law Violations,0
+2013,150,Offense Name,Counterfeiting/Forgery,0
+2013,150,Offense Name,Drug Sale/Manufacturing,0
+2013,150,Offense Name,Drive Under the Influence,0
+2013,150,Offense Name,Manslaughter by Negligence,0
+2013,150,Offense Name,Murder and Nonnegligent Homicide,0
+2013,150,Offense Name,Curfew and Loitering Law Violations,0
+2013,150,Offense Name,Prostitution and Commercialized Vice,0
+2013,150,Offense Name,Offenses Against the Family and Children,0
+2013,150,Male Arrests By Age,15,13399
+2013,150,Male Arrests By Age,16,21597
+2013,150,Male Arrests By Age,17,33914
+2013,150,Male Arrests By Age,18,64229
+2013,150,Male Arrests By Age,19,57797
+2013,150,Male Arrests By Age,20,75640
+2013,150,Male Arrests By Age,21,52630
+2013,150,Male Arrests By Age,22,49773
+2013,150,Male Arrests By Age,23,56618
+2013,150,Male Arrests By Age,24,72672
+2013,150,Male Arrests By Age,10-12,1895
+2013,150,Male Arrests By Age,11-12,0
+2013,150,Male Arrests By Age,13-14,11384
+2013,150,Male Arrests By Age,25-29,179718
+2013,150,Male Arrests By Age,30-34,168797
+2013,150,Male Arrests By Age,35-39,81299
+2013,150,Male Arrests By Age,40-44,73401
+2013,150,Male Arrests By Age,45-49,72441
+2013,150,Male Arrests By Age,50-54,40565
+2013,150,Male Arrests By Age,55-59,21867
+2013,150,Male Arrests By Age,60-64,8699
+2013,150,Male Arrests By Age,Under 10,82
+2013,150,Male Arrests By Age,Under 11,0
+2013,150,Male Arrests By Age,65 and over,3755
+2013,150,Male Arrests By Age,Adult Other,0
+2013,150,Male Arrests By Age,Juvenile Other,0
+2013,150,Female Arrests By Age,15,3320
+2013,150,Female Arrests By Age,16,4528
+2013,150,Female Arrests By Age,17,6510
+2013,150,Female Arrests By Age,18,21212
+2013,150,Female Arrests By Age,19,12610
+2013,150,Female Arrests By Age,20,12844
+2013,150,Female Arrests By Age,21,12750
+2013,150,Female Arrests By Age,22,12877
+2013,150,Female Arrests By Age,23,12312
+2013,150,Female Arrests By Age,24,11664
+2013,150,Female Arrests By Age,10-12,529
+2013,150,Female Arrests By Age,11-12,0
+2013,150,Female Arrests By Age,13-14,3466
+2013,150,Female Arrests By Age,25-29,48605
+2013,150,Female Arrests By Age,30-34,48158
+2013,150,Female Arrests By Age,35-39,34663
+2013,150,Female Arrests By Age,40-44,20626
+2013,150,Female Arrests By Age,45-49,16491
+2013,150,Female Arrests By Age,50-54,11281
+2013,150,Female Arrests By Age,55-59,4753
+2013,150,Female Arrests By Age,60-64,1474
+2013,150,Female Arrests By Age,Under 10,14
+2013,150,Female Arrests By Age,Under 11,0
+2013,150,Female Arrests By Age,65 and over,577
+2013,150,Female Arrests By Age,Adult Other,0
+2013,150,Female Arrests By Age,Juvenile Other,0
+2014,150,Arrestee Sex,Male,1034395
+2014,150,Arrestee Sex,Female,281300
+2014,150,Arrestee Race,Asian,15746
+2014,150,Arrestee Race,White,877750
+2014,150,Arrestee Race,Unknown,0
+2014,150,Arrestee Race,Multiple,0
+2014,150,Arrestee Race,Not Specified,0
+2014,150,Arrestee Race,Black or African American,373417
+2014,150,Arrestee Race,American Indian or Alaska Native,10523
+2014,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,0
+2014,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",0
+2014,150,Offense Name,Rape,0
+2014,150,Offense Name,Arson,0
+2014,150,Offense Name,Fraud,0
+2014,150,Offense Name,Larceny,0
+2014,150,Offense Name,Robbery,0
+2014,150,Offense Name,Runaway,0
+2014,150,Offense Name,Weapons,0
+2014,150,Offense Name,Burglary,0
+2014,150,Offense Name,Gambling,0
+2014,150,Offense Name,Vagrancy,0
+2014,150,Offense Name,Suspicion,0
+2014,150,Offense Name,Vandalism,0
+2014,150,Offense Name,Drunkenness,0
+2014,150,Offense Name,Embezzlement,0
+2014,150,Offense Name,Sex Offenses,0
+2014,150,Offense Name,Rape (Legacy),0
+2014,150,Offense Name,Simple Assault,0
+2014,150,Offense Name,Drug Possession,0
+2014,150,Offense Name,Stolen Property,0
+2014,150,Offense Name,Human Trafficking,0
+2014,150,Offense Name,Aggravated Assault,0
+2014,150,Offense Name,All Other Offenses,0
+2014,150,Offense Name,Disorderly Conduct,0
+2014,150,Offense Name,Motor Vehicle Theft,0
+2014,150,Offense Name,Drug Abuse Violations,1315695
+2014,150,Offense Name,Liquor Law Violations,0
+2014,150,Offense Name,Counterfeiting/Forgery,0
+2014,150,Offense Name,Drug Sale/Manufacturing,0
+2014,150,Offense Name,Drive Under the Influence,0
+2014,150,Offense Name,Manslaughter by Negligence,0
+2014,150,Offense Name,Murder and Nonnegligent Homicide,0
+2014,150,Offense Name,Curfew and Loitering Law Violations,0
+2014,150,Offense Name,Prostitution and Commercialized Vice,0
+2014,150,Offense Name,Offenses Against the Family and Children,0
+2014,150,Male Arrests By Age,15,12192
+2014,150,Male Arrests By Age,16,19912
+2014,150,Male Arrests By Age,17,31158
+2014,150,Male Arrests By Age,18,60344
+2014,150,Male Arrests By Age,19,54469
+2014,150,Male Arrests By Age,20,52737
+2014,150,Male Arrests By Age,21,49793
+2014,150,Male Arrests By Age,22,48540
+2014,150,Male Arrests By Age,23,46634
+2014,150,Male Arrests By Age,24,43472
+2014,150,Male Arrests By Age,10-12,1613
+2014,150,Male Arrests By Age,11-12,0
+2014,150,Male Arrests By Age,13-14,10150
+2014,150,Male Arrests By Age,25-29,172793
+2014,150,Male Arrests By Age,30-34,140375
+2014,150,Male Arrests By Age,35-39,95891
+2014,150,Male Arrests By Age,40-44,62639
+2014,150,Male Arrests By Age,45-49,51906
+2014,150,Male Arrests By Age,50-54,42311
+2014,150,Male Arrests By Age,55-59,23545
+2014,150,Male Arrests By Age,60-64,9369
+2014,150,Male Arrests By Age,Under 10,115
+2014,150,Male Arrests By Age,Under 11,0
+2014,150,Male Arrests By Age,65 and over,4437
+2014,150,Male Arrests By Age,Adult Other,0
+2014,150,Male Arrests By Age,Juvenile Other,0
+2014,150,Female Arrests By Age,15,3286
+2014,150,Female Arrests By Age,16,4562
+2014,150,Female Arrests By Age,17,6857
+2014,150,Female Arrests By Age,18,11110
+2014,150,Female Arrests By Age,19,12338
+2014,150,Female Arrests By Age,20,12726
+2014,150,Female Arrests By Age,21,12635
+2014,150,Female Arrests By Age,22,12754
+2014,150,Female Arrests By Age,23,12748
+2014,150,Female Arrests By Age,24,12383
+2014,150,Female Arrests By Age,10-12,508
+2014,150,Female Arrests By Age,11-12,0
+2014,150,Female Arrests By Age,13-14,3332
+2014,150,Female Arrests By Age,25-29,51834
+2014,150,Female Arrests By Age,30-34,40850
+2014,150,Female Arrests By Age,35-39,27103
+2014,150,Female Arrests By Age,40-44,20700
+2014,150,Female Arrests By Age,45-49,16539
+2014,150,Female Arrests By Age,50-54,11458
+2014,150,Female Arrests By Age,55-59,5183
+2014,150,Female Arrests By Age,60-64,1744
+2014,150,Female Arrests By Age,Under 10,23
+2014,150,Female Arrests By Age,Under 11,0
+2014,150,Female Arrests By Age,65 and over,627
+2014,150,Female Arrests By Age,Adult Other,0
+2014,150,Female Arrests By Age,Juvenile Other,0
+2015,150,Arrestee Sex,Male,954043
+2015,150,Arrestee Sex,Female,279103
+2015,150,Arrestee Race,Asian,15592
+2015,150,Arrestee Race,White,857240
+2015,150,Arrestee Race,Unknown,0
+2015,150,Arrestee Race,Multiple,0
+2015,150,Arrestee Race,Not Specified,0
+2015,150,Arrestee Race,Black or African American,338207
+2015,150,Arrestee Race,American Indian or Alaska Native,13936
+2015,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,0
+2015,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",0
+2015,150,Offense Name,Rape,0
+2015,150,Offense Name,Arson,0
+2015,150,Offense Name,Fraud,0
+2015,150,Offense Name,Larceny,0
+2015,150,Offense Name,Robbery,0
+2015,150,Offense Name,Runaway,0
+2015,150,Offense Name,Weapons,0
+2015,150,Offense Name,Burglary,0
+2015,150,Offense Name,Gambling,0
+2015,150,Offense Name,Vagrancy,0
+2015,150,Offense Name,Suspicion,0
+2015,150,Offense Name,Vandalism,0
+2015,150,Offense Name,Drunkenness,0
+2015,150,Offense Name,Embezzlement,0
+2015,150,Offense Name,Sex Offenses,0
+2015,150,Offense Name,Rape (Legacy),0
+2015,150,Offense Name,Simple Assault,0
+2015,150,Offense Name,Drug Possession,0
+2015,150,Offense Name,Stolen Property,0
+2015,150,Offense Name,Human Trafficking,0
+2015,150,Offense Name,Aggravated Assault,0
+2015,150,Offense Name,All Other Offenses,0
+2015,150,Offense Name,Disorderly Conduct,0
+2015,150,Offense Name,Motor Vehicle Theft,0
+2015,150,Offense Name,Drug Abuse Violations,1233146
+2015,150,Offense Name,Liquor Law Violations,0
+2015,150,Offense Name,Counterfeiting/Forgery,0
+2015,150,Offense Name,Drug Sale/Manufacturing,0
+2015,150,Offense Name,Drive Under the Influence,0
+2015,150,Offense Name,Manslaughter by Negligence,0
+2015,150,Offense Name,Murder and Nonnegligent Homicide,0
+2015,150,Offense Name,Curfew and Loitering Law Violations,0
+2015,150,Offense Name,Prostitution and Commercialized Vice,0
+2015,150,Offense Name,Offenses Against the Family and Children,0
+2015,150,Male Arrests By Age,15,10015
+2015,150,Male Arrests By Age,16,16977
+2015,150,Male Arrests By Age,17,28056
+2015,150,Male Arrests By Age,18,46693
+2015,150,Male Arrests By Age,19,50017
+2015,150,Male Arrests By Age,20,47388
+2015,150,Male Arrests By Age,21,45367
+2015,150,Male Arrests By Age,22,44669
+2015,150,Male Arrests By Age,23,43632
+2015,150,Male Arrests By Age,24,41405
+2015,150,Male Arrests By Age,10-12,1334
+2015,150,Male Arrests By Age,11-12,0
+2015,150,Male Arrests By Age,13-14,8301
+2015,150,Male Arrests By Age,25-29,169400
+2015,150,Male Arrests By Age,30-34,127234
+2015,150,Male Arrests By Age,35-39,88631
+2015,150,Male Arrests By Age,40-44,59513
+2015,150,Male Arrests By Age,45-49,49158
+2015,150,Male Arrests By Age,50-54,39254
+2015,150,Male Arrests By Age,55-59,23222
+2015,150,Male Arrests By Age,60-64,9595
+2015,150,Male Arrests By Age,Under 10,70
+2015,150,Male Arrests By Age,Under 11,0
+2015,150,Male Arrests By Age,65 and over,4112
+2015,150,Male Arrests By Age,Adult Other,0
+2015,150,Male Arrests By Age,Juvenile Other,0
+2015,150,Female Arrests By Age,15,2919
+2015,150,Female Arrests By Age,16,4371
+2015,150,Female Arrests By Age,17,6572
+2015,150,Female Arrests By Age,18,11469
+2015,150,Female Arrests By Age,19,12366
+2015,150,Female Arrests By Age,20,12246
+2015,150,Female Arrests By Age,21,12054
+2015,150,Female Arrests By Age,22,12215
+2015,150,Female Arrests By Age,23,12318
+2015,150,Female Arrests By Age,24,12503
+2015,150,Female Arrests By Age,10-12,454
+2015,150,Female Arrests By Age,11-12,0
+2015,150,Female Arrests By Age,13-14,2995
+2015,150,Female Arrests By Age,25-29,52553
+2015,150,Female Arrests By Age,30-34,41862
+2015,150,Female Arrests By Age,35-39,29175
+2015,150,Female Arrests By Age,40-44,19510
+2015,150,Female Arrests By Age,45-49,15282
+2015,150,Female Arrests By Age,50-54,10908
+2015,150,Female Arrests By Age,55-59,4971
+2015,150,Female Arrests By Age,60-64,1708
+2015,150,Female Arrests By Age,Under 10,18
+2015,150,Female Arrests By Age,Under 11,0
+2015,150,Female Arrests By Age,65 and over,634
+2015,150,Female Arrests By Age,Adult Other,0
+2015,150,Female Arrests By Age,Juvenile Other,0
+2016,150,Arrestee Sex,Male,1007500
+2016,150,Arrestee Sex,Female,311729
+2016,150,Arrestee Race,Asian,16187
+2016,150,Arrestee Race,White,926709
+2016,150,Arrestee Race,Unknown,0
+2016,150,Arrestee Race,Multiple,0
+2016,150,Arrestee Race,Not Specified,-427
+2016,150,Arrestee Race,Black or African American,352027
+2016,150,Arrestee Race,American Indian or Alaska Native,15580
+2016,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,1
+2016,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",0
+2016,150,Offense Name,Rape,0
+2016,150,Offense Name,Arson,0
+2016,150,Offense Name,Fraud,0
+2016,150,Offense Name,Larceny,0
+2016,150,Offense Name,Robbery,0
+2016,150,Offense Name,Runaway,0
+2016,150,Offense Name,Weapons,0
+2016,150,Offense Name,Burglary,0
+2016,150,Offense Name,Gambling,0
+2016,150,Offense Name,Vagrancy,0
+2016,150,Offense Name,Suspicion,0
+2016,150,Offense Name,Vandalism,0
+2016,150,Offense Name,Drunkenness,0
+2016,150,Offense Name,Embezzlement,0
+2016,150,Offense Name,Sex Offenses,0
+2016,150,Offense Name,Rape (Legacy),0
+2016,150,Offense Name,Simple Assault,0
+2016,150,Offense Name,Drug Possession,0
+2016,150,Offense Name,Stolen Property,0
+2016,150,Offense Name,Human Trafficking,0
+2016,150,Offense Name,Aggravated Assault,0
+2016,150,Offense Name,All Other Offenses,0
+2016,150,Offense Name,Disorderly Conduct,0
+2016,150,Offense Name,Motor Vehicle Theft,0
+2016,150,Offense Name,Drug Abuse Violations,1319229
+2016,150,Offense Name,Liquor Law Violations,0
+2016,150,Offense Name,Counterfeiting/Forgery,0
+2016,150,Offense Name,Drug Sale/Manufacturing,0
+2016,150,Offense Name,Drive Under the Influence,0
+2016,150,Offense Name,Manslaughter by Negligence,0
+2016,150,Offense Name,Murder and Nonnegligent Homicide,0
+2016,150,Offense Name,Curfew and Loitering Law Violations,0
+2016,150,Offense Name,Prostitution and Commercialized Vice,0
+2016,150,Offense Name,Offenses Against the Family and Children,0
+2016,150,Male Arrests By Age,15,9574
+2016,150,Male Arrests By Age,16,16953
+2016,150,Male Arrests By Age,17,27921
+2016,150,Male Arrests By Age,18,48158
+2016,150,Male Arrests By Age,19,51356
+2016,150,Male Arrests By Age,20,48388
+2016,150,Male Arrests By Age,21,45835
+2016,150,Male Arrests By Age,22,44737
+2016,150,Male Arrests By Age,23,43974
+2016,150,Male Arrests By Age,24,43222
+2016,150,Male Arrests By Age,10-12,1364
+2016,150,Male Arrests By Age,11-12,0
+2016,150,Male Arrests By Age,13-14,7720
+2016,150,Male Arrests By Age,25-29,183866
+2016,150,Male Arrests By Age,30-34,136934
+2016,150,Male Arrests By Age,35-39,99916
+2016,150,Male Arrests By Age,40-44,63023
+2016,150,Male Arrests By Age,45-49,52032
+2016,150,Male Arrests By Age,50-54,41446
+2016,150,Male Arrests By Age,55-59,25442
+2016,150,Male Arrests By Age,60-64,10780
+2016,150,Male Arrests By Age,Under 10,77
+2016,150,Male Arrests By Age,Under 11,0
+2016,150,Male Arrests By Age,65 and over,4782
+2016,150,Male Arrests By Age,Adult Other,0
+2016,150,Male Arrests By Age,Juvenile Other,0
+2016,150,Female Arrests By Age,15,3180
+2016,150,Female Arrests By Age,16,4852
+2016,150,Female Arrests By Age,17,7435
+2016,150,Female Arrests By Age,18,12897
+2016,150,Female Arrests By Age,19,14201
+2016,150,Female Arrests By Age,20,13424
+2016,150,Female Arrests By Age,21,12813
+2016,150,Female Arrests By Age,22,13059
+2016,150,Female Arrests By Age,23,13047
+2016,150,Female Arrests By Age,24,13458
+2016,150,Female Arrests By Age,10-12,455
+2016,150,Female Arrests By Age,11-12,0
+2016,150,Female Arrests By Age,13-14,3088
+2016,150,Female Arrests By Age,25-29,60407
+2016,150,Female Arrests By Age,30-34,47156
+2016,150,Female Arrests By Age,35-39,34191
+2016,150,Female Arrests By Age,40-44,21421
+2016,150,Female Arrests By Age,45-49,16774
+2016,150,Female Arrests By Age,50-54,11357
+2016,150,Female Arrests By Age,55-59,5781
+2016,150,Female Arrests By Age,60-64,1893
+2016,150,Female Arrests By Age,Under 10,26
+2016,150,Female Arrests By Age,Under 11,0
+2016,150,Female Arrests By Age,65 and over,814
+2016,150,Female Arrests By Age,Adult Other,0
+2016,150,Female Arrests By Age,Juvenile Other,0
+2017,150,Arrestee Sex,Male,799438
+2017,150,Arrestee Sex,Female,246444
+2017,150,Arrestee Race,Asian,10991
+2017,150,Arrestee Race,White,645119
+2017,150,Arrestee Race,Unknown,157
+2017,150,Arrestee Race,Multiple,0
+2017,150,Arrestee Race,Not Specified,92048
+2017,150,Arrestee Race,Black or African American,250485
+2017,150,Arrestee Race,American Indian or Alaska Native,11400
+2017,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,2319
+2017,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",0
+2017,150,Offense Name,Rape,0
+2017,150,Offense Name,Arson,0
+2017,150,Offense Name,Fraud,0
+2017,150,Offense Name,Larceny,0
+2017,150,Offense Name,Robbery,0
+2017,150,Offense Name,Runaway,0
+2017,150,Offense Name,Weapons,0
+2017,150,Offense Name,Burglary,0
+2017,150,Offense Name,Gambling,0
+2017,150,Offense Name,Vagrancy,0
+2017,150,Offense Name,Suspicion,0
+2017,150,Offense Name,Vandalism,0
+2017,150,Offense Name,Drunkenness,0
+2017,150,Offense Name,Embezzlement,0
+2017,150,Offense Name,Sex Offenses,0
+2017,150,Offense Name,Rape (Legacy),0
+2017,150,Offense Name,Simple Assault,0
+2017,150,Offense Name,Drug Possession,0
+2017,150,Offense Name,Stolen Property,0
+2017,150,Offense Name,Human Trafficking,0
+2017,150,Offense Name,Aggravated Assault,0
+2017,150,Offense Name,All Other Offenses,0
+2017,150,Offense Name,Disorderly Conduct,0
+2017,150,Offense Name,Motor Vehicle Theft,0
+2017,150,Offense Name,Drug Abuse Violations,1045882
+2017,150,Offense Name,Liquor Law Violations,0
+2017,150,Offense Name,Counterfeiting/Forgery,0
+2017,150,Offense Name,Drug Sale/Manufacturing,0
+2017,150,Offense Name,Drive Under the Influence,0
+2017,150,Offense Name,Manslaughter by Negligence,0
+2017,150,Offense Name,Murder and Nonnegligent Homicide,0
+2017,150,Offense Name,Curfew and Loitering Law Violations,0
+2017,150,Offense Name,Prostitution and Commercialized Vice,0
+2017,150,Offense Name,Offenses Against the Family and Children,0
+2017,150,Male Arrests By Age,15,5395
+2017,150,Male Arrests By Age,16,10087
+2017,150,Male Arrests By Age,17,17282
+2017,150,Male Arrests By Age,18,43445
+2017,150,Male Arrests By Age,19,32606
+2017,150,Male Arrests By Age,20,30906
+2017,150,Male Arrests By Age,21,29401
+2017,150,Male Arrests By Age,22,29335
+2017,150,Male Arrests By Age,23,29331
+2017,150,Male Arrests By Age,24,28902
+2017,150,Male Arrests By Age,10-12,781
+2017,150,Male Arrests By Age,11-12,0
+2017,150,Male Arrests By Age,13-14,4314
+2017,150,Male Arrests By Age,25-29,131700
+2017,150,Male Arrests By Age,30-34,99465
+2017,150,Male Arrests By Age,35-39,75398
+2017,150,Male Arrests By Age,40-44,47731
+2017,150,Male Arrests By Age,45-49,38764
+2017,150,Male Arrests By Age,50-54,30399
+2017,150,Male Arrests By Age,55-59,19700
+2017,150,Male Arrests By Age,60-64,8670
+2017,150,Male Arrests By Age,Under 10,54
+2017,150,Male Arrests By Age,Under 11,0
+2017,150,Male Arrests By Age,65 and over,3965
+2017,150,Male Arrests By Age,Adult Other,77577
+2017,150,Male Arrests By Age,Juvenile Other,4230
+2017,150,Female Arrests By Age,15,1679
+2017,150,Female Arrests By Age,16,2720
+2017,150,Female Arrests By Age,17,4650
+2017,150,Female Arrests By Age,18,8281
+2017,150,Female Arrests By Age,19,9355
+2017,150,Female Arrests By Age,20,9088
+2017,150,Female Arrests By Age,21,8643
+2017,150,Female Arrests By Age,22,8624
+2017,150,Female Arrests By Age,23,8872
+2017,150,Female Arrests By Age,24,8866
+2017,150,Female Arrests By Age,10-12,331
+2017,150,Female Arrests By Age,11-12,0
+2017,150,Female Arrests By Age,13-14,1680
+2017,150,Female Arrests By Age,25-29,42639
+2017,150,Female Arrests By Age,30-34,33833
+2017,150,Female Arrests By Age,35-39,25753
+2017,150,Female Arrests By Age,40-44,15579
+2017,150,Female Arrests By Age,45-49,12112
+2017,150,Female Arrests By Age,50-54,8309
+2017,150,Female Arrests By Age,55-59,4543
+2017,150,Female Arrests By Age,60-64,1497
+2017,150,Female Arrests By Age,Under 10,15
+2017,150,Female Arrests By Age,Under 11,0
+2017,150,Female Arrests By Age,65 and over,561
+2017,150,Female Arrests By Age,Adult Other,27805
+2017,150,Female Arrests By Age,Juvenile Other,1009
+2018,150,Arrestee Sex,Male,688979
+2018,150,Arrestee Sex,Female,218518
+2018,150,Arrestee Race,Asian,10389
+2018,150,Arrestee Race,White,633397
+2018,150,Arrestee Race,Unknown,312
+2018,150,Arrestee Race,Multiple,0
+2018,150,Arrestee Race,Not Specified,242
+2018,150,Arrestee Race,Black or African American,244325
+2018,150,Arrestee Race,American Indian or Alaska Native,10818
+2018,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,1816
+2018,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",0
+2018,150,Offense Name,Rape,0
+2018,150,Offense Name,Arson,0
+2018,150,Offense Name,Fraud,0
+2018,150,Offense Name,Larceny,0
+2018,150,Offense Name,Robbery,0
+2018,150,Offense Name,Runaway,0
+2018,150,Offense Name,Weapons,0
+2018,150,Offense Name,Burglary,0
+2018,150,Offense Name,Gambling,0
+2018,150,Offense Name,Vagrancy,0
+2018,150,Offense Name,Suspicion,0
+2018,150,Offense Name,Vandalism,0
+2018,150,Offense Name,Drunkenness,0
+2018,150,Offense Name,Embezzlement,0
+2018,150,Offense Name,Sex Offenses,0
+2018,150,Offense Name,Rape (Legacy),0
+2018,150,Offense Name,Simple Assault,0
+2018,150,Offense Name,Drug Possession,0
+2018,150,Offense Name,Stolen Property,0
+2018,150,Offense Name,Human Trafficking,0
+2018,150,Offense Name,Aggravated Assault,0
+2018,150,Offense Name,All Other Offenses,0
+2018,150,Offense Name,Disorderly Conduct,0
+2018,150,Offense Name,Motor Vehicle Theft,0
+2018,150,Offense Name,Drug Abuse Violations,907497
+2018,150,Offense Name,Liquor Law Violations,0
+2018,150,Offense Name,Counterfeiting/Forgery,0
+2018,150,Offense Name,Drug Sale/Manufacturing,0
+2018,150,Offense Name,Drive Under the Influence,0
+2018,150,Offense Name,Manslaughter by Negligence,0
+2018,150,Offense Name,Murder and Nonnegligent Homicide,0
+2018,150,Offense Name,Curfew and Loitering Law Violations,0
+2018,150,Offense Name,Prostitution and Commercialized Vice,0
+2018,150,Offense Name,Offenses Against the Family and Children,0
+2018,150,Male Arrests By Age,15,4992
+2018,150,Male Arrests By Age,16,8531
+2018,150,Male Arrests By Age,17,14953
+2018,150,Male Arrests By Age,18,27152
+2018,150,Male Arrests By Age,19,28270
+2018,150,Male Arrests By Age,20,27021
+2018,150,Male Arrests By Age,21,26026
+2018,150,Male Arrests By Age,22,26079
+2018,150,Male Arrests By Age,23,26064
+2018,150,Male Arrests By Age,24,30282
+2018,150,Male Arrests By Age,10-12,732
+2018,150,Male Arrests By Age,11-12,0
+2018,150,Male Arrests By Age,13-14,4020
+2018,150,Male Arrests By Age,25-29,127884
+2018,150,Male Arrests By Age,30-34,100120
+2018,150,Male Arrests By Age,35-39,78494
+2018,150,Male Arrests By Age,40-44,49842
+2018,150,Male Arrests By Age,45-49,39293
+2018,150,Male Arrests By Age,50-54,30586
+2018,150,Male Arrests By Age,55-59,21451
+2018,150,Male Arrests By Age,60-64,9882
+2018,150,Male Arrests By Age,Under 10,59
+2018,150,Male Arrests By Age,Under 11,0
+2018,150,Male Arrests By Age,65 and over,4289
+2018,150,Male Arrests By Age,Adult Other,2788
+2018,150,Male Arrests By Age,Juvenile Other,169
+2018,150,Female Arrests By Age,15,1674
+2018,150,Female Arrests By Age,16,2413
+2018,150,Female Arrests By Age,17,4340
+2018,150,Female Arrests By Age,18,8048
+2018,150,Female Arrests By Age,19,8630
+2018,150,Female Arrests By Age,20,8634
+2018,150,Female Arrests By Age,21,8102
+2018,150,Female Arrests By Age,22,7979
+2018,150,Female Arrests By Age,23,8059
+2018,150,Female Arrests By Age,24,8761
+2018,150,Female Arrests By Age,10-12,380
+2018,150,Female Arrests By Age,11-12,0
+2018,150,Female Arrests By Age,13-14,1787
+2018,150,Female Arrests By Age,25-29,41660
+2018,150,Female Arrests By Age,30-34,34560
+2018,150,Female Arrests By Age,35-39,27060
+2018,150,Female Arrests By Age,40-44,16972
+2018,150,Female Arrests By Age,45-49,12612
+2018,150,Female Arrests By Age,50-54,8352
+2018,150,Female Arrests By Age,55-59,4923
+2018,150,Female Arrests By Age,60-64,1786
+2018,150,Female Arrests By Age,Under 10,19
+2018,150,Female Arrests By Age,Under 11,0
+2018,150,Female Arrests By Age,65 and over,678
+2018,150,Female Arrests By Age,Adult Other,1050
+2018,150,Female Arrests By Age,Juvenile Other,39
+2019,150,Arrestee Sex,Male,623912
+2019,150,Arrestee Sex,Female,200952
+2019,150,Arrestee Race,Asian,9263
+2019,150,Arrestee Race,White,509846
+2019,150,Arrestee Race,Unknown,248
+2019,150,Arrestee Race,Multiple,0
+2019,150,Arrestee Race,Not Specified,110088
+2019,150,Arrestee Race,Black or African American,182854
+2019,150,Arrestee Race,American Indian or Alaska Native,9561
+2019,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,1900
+2019,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",0
+2019,150,Offense Name,Rape,0
+2019,150,Offense Name,Arson,0
+2019,150,Offense Name,Fraud,0
+2019,150,Offense Name,Larceny,0
+2019,150,Offense Name,Robbery,0
+2019,150,Offense Name,Runaway,0
+2019,150,Offense Name,Weapons,0
+2019,150,Offense Name,Burglary,0
+2019,150,Offense Name,Gambling,0
+2019,150,Offense Name,Vagrancy,0
+2019,150,Offense Name,Suspicion,0
+2019,150,Offense Name,Vandalism,0
+2019,150,Offense Name,Drunkenness,0
+2019,150,Offense Name,Embezzlement,0
+2019,150,Offense Name,Sex Offenses,0
+2019,150,Offense Name,Rape (Legacy),0
+2019,150,Offense Name,Simple Assault,0
+2019,150,Offense Name,Drug Possession,0
+2019,150,Offense Name,Stolen Property,0
+2019,150,Offense Name,Human Trafficking,0
+2019,150,Offense Name,Aggravated Assault,0
+2019,150,Offense Name,All Other Offenses,0
+2019,150,Offense Name,Disorderly Conduct,0
+2019,150,Offense Name,Motor Vehicle Theft,0
+2019,150,Offense Name,Drug Abuse Violations,824864
+2019,150,Offense Name,Liquor Law Violations,0
+2019,150,Offense Name,Counterfeiting/Forgery,0
+2019,150,Offense Name,Drug Sale/Manufacturing,0
+2019,150,Offense Name,Drive Under the Influence,0
+2019,150,Offense Name,Manslaughter by Negligence,0
+2019,150,Offense Name,Murder and Nonnegligent Homicide,0
+2019,150,Offense Name,Curfew and Loitering Law Violations,0
+2019,150,Offense Name,Prostitution and Commercialized Vice,0
+2019,150,Offense Name,Offenses Against the Family and Children,0
+2019,150,Male Arrests By Age,15,4156
+2019,150,Male Arrests By Age,16,6077
+2019,150,Male Arrests By Age,17,9586
+2019,150,Male Arrests By Age,18,16778
+2019,150,Male Arrests By Age,19,19717
+2019,150,Male Arrests By Age,20,18202
+2019,150,Male Arrests By Age,21,18280
+2019,150,Male Arrests By Age,22,17957
+2019,150,Male Arrests By Age,23,18463
+2019,150,Male Arrests By Age,24,19013
+2019,150,Male Arrests By Age,10-12,649
+2019,150,Male Arrests By Age,11-12,0
+2019,150,Male Arrests By Age,13-14,3555
+2019,150,Male Arrests By Age,25-29,98381
+2019,150,Male Arrests By Age,30-34,84084
+2019,150,Male Arrests By Age,35-39,67865
+2019,150,Male Arrests By Age,40-44,45756
+2019,150,Male Arrests By Age,45-49,33025
+2019,150,Male Arrests By Age,50-54,26505
+2019,150,Male Arrests By Age,55-59,19347
+2019,150,Male Arrests By Age,60-64,9244
+2019,150,Male Arrests By Age,Under 10,43
+2019,150,Male Arrests By Age,Under 11,0
+2019,150,Male Arrests By Age,65 and over,4134
+2019,150,Male Arrests By Age,Adult Other,80069
+2019,150,Male Arrests By Age,Juvenile Other,3026
+2019,150,Female Arrests By Age,15,1444
+2019,150,Female Arrests By Age,16,1881
+2019,150,Female Arrests By Age,17,2846
+2019,150,Female Arrests By Age,18,5129
+2019,150,Female Arrests By Age,19,6232
+2019,150,Female Arrests By Age,20,5996
+2019,150,Female Arrests By Age,21,6033
+2019,150,Female Arrests By Age,22,5908
+2019,150,Female Arrests By Age,23,5955
+2019,150,Female Arrests By Age,24,6035
+2019,150,Female Arrests By Age,10-12,348
+2019,150,Female Arrests By Age,11-12,0
+2019,150,Female Arrests By Age,13-14,1694
+2019,150,Female Arrests By Age,25-29,32215
+2019,150,Female Arrests By Age,30-34,29043
+2019,150,Female Arrests By Age,35-39,23589
+2019,150,Female Arrests By Age,40-44,15054
+2019,150,Female Arrests By Age,45-49,10437
+2019,150,Female Arrests By Age,50-54,7274
+2019,150,Female Arrests By Age,55-59,4446
+2019,150,Female Arrests By Age,60-64,1895
+2019,150,Female Arrests By Age,Under 10,18
+2019,150,Female Arrests By Age,Under 11,0
+2019,150,Female Arrests By Age,65 and over,611
+2019,150,Female Arrests By Age,Adult Other,26018
+2019,150,Female Arrests By Age,Juvenile Other,851
+2020,150,Arrestee Sex,Male,397456
+2020,150,Arrestee Sex,Female,122863
+2020,150,Arrestee Race,Asian,6846
+2020,150,Arrestee Race,White,329857
+2020,150,Arrestee Race,Unknown,102
+2020,150,Arrestee Race,Multiple,0
+2020,150,Arrestee Race,Not Specified,68780
+2020,150,Arrestee Race,Black or African American,105287
+2020,150,Arrestee Race,American Indian or Alaska Native,7190
+2020,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,1717
+2020,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",0
+2020,150,Offense Name,Rape,0
+2020,150,Offense Name,Arson,0
+2020,150,Offense Name,Fraud,0
+2020,150,Offense Name,Larceny,0
+2020,150,Offense Name,Robbery,0
+2020,150,Offense Name,Runaway,0
+2020,150,Offense Name,Weapons,0
+2020,150,Offense Name,Burglary,0
+2020,150,Offense Name,Gambling,0
+2020,150,Offense Name,Vagrancy,0
+2020,150,Offense Name,Suspicion,0
+2020,150,Offense Name,Vandalism,0
+2020,150,Offense Name,Drunkenness,0
+2020,150,Offense Name,Embezzlement,0
+2020,150,Offense Name,Sex Offenses,0
+2020,150,Offense Name,Rape (Legacy),0
+2020,150,Offense Name,Simple Assault,0
+2020,150,Offense Name,Drug Possession,0
+2020,150,Offense Name,Stolen Property,0
+2020,150,Offense Name,Human Trafficking,0
+2020,150,Offense Name,Aggravated Assault,0
+2020,150,Offense Name,All Other Offenses,0
+2020,150,Offense Name,Disorderly Conduct,0
+2020,150,Offense Name,Motor Vehicle Theft,0
+2020,150,Offense Name,Drug Abuse Violations,520319
+2020,150,Offense Name,Liquor Law Violations,0
+2020,150,Offense Name,Counterfeiting/Forgery,0
+2020,150,Offense Name,Drug Sale/Manufacturing,0
+2020,150,Offense Name,Drive Under the Influence,0
+2020,150,Offense Name,Manslaughter by Negligence,0
+2020,150,Offense Name,Murder and Nonnegligent Homicide,0
+2020,150,Offense Name,Curfew and Loitering Law Violations,0
+2020,150,Offense Name,Prostitution and Commercialized Vice,0
+2020,150,Offense Name,Offenses Against the Family and Children,0
+2020,150,Male Arrests By Age,15,1553
+2020,150,Male Arrests By Age,16,2593
+2020,150,Male Arrests By Age,17,4387
+2020,150,Male Arrests By Age,18,8525
+2020,150,Male Arrests By Age,19,10008
+2020,150,Male Arrests By Age,20,11072
+2020,150,Male Arrests By Age,21,10563
+2020,150,Male Arrests By Age,22,10565
+2020,150,Male Arrests By Age,23,10708
+2020,150,Male Arrests By Age,24,11249
+2020,150,Male Arrests By Age,10-12,203
+2020,150,Male Arrests By Age,11-12,0
+2020,150,Male Arrests By Age,13-14,1294
+2020,150,Male Arrests By Age,25-29,64284
+2020,150,Male Arrests By Age,30-34,58591
+2020,150,Male Arrests By Age,35-39,47089
+2020,150,Male Arrests By Age,40-44,32749
+2020,150,Male Arrests By Age,45-49,21563
+2020,150,Male Arrests By Age,50-54,17407
+2020,150,Male Arrests By Age,55-59,12651
+2020,150,Male Arrests By Age,60-64,6194
+2020,150,Male Arrests By Age,Under 10,22
+2020,150,Male Arrests By Age,Under 11,0
+2020,150,Male Arrests By Age,65 and over,2618
+2020,150,Male Arrests By Age,Adult Other,50326
+2020,150,Male Arrests By Age,Juvenile Other,1242
+2020,150,Female Arrests By Age,15,544
+2020,150,Female Arrests By Age,16,774
+2020,150,Female Arrests By Age,17,1233
+2020,150,Female Arrests By Age,18,2547
+2020,150,Female Arrests By Age,19,3085
+2020,150,Female Arrests By Age,20,3605
+2020,150,Female Arrests By Age,21,3403
+2020,150,Female Arrests By Age,22,3209
+2020,150,Female Arrests By Age,23,3516
+2020,150,Female Arrests By Age,24,3581
+2020,150,Female Arrests By Age,10-12,105
+2020,150,Female Arrests By Age,11-12,0
+2020,150,Female Arrests By Age,13-14,568
+2020,150,Female Arrests By Age,25-29,20098
+2020,150,Female Arrests By Age,30-34,18961
+2020,150,Female Arrests By Age,35-39,15278
+2020,150,Female Arrests By Age,40-44,10313
+2020,150,Female Arrests By Age,45-49,6180
+2020,150,Female Arrests By Age,50-54,4387
+2020,150,Female Arrests By Age,55-59,2697
+2020,150,Female Arrests By Age,60-64,1157
+2020,150,Female Arrests By Age,Under 10,6
+2020,150,Female Arrests By Age,Under 11,0
+2020,150,Female Arrests By Age,65 and over,423
+2020,150,Female Arrests By Age,Adult Other,16894
+2020,150,Female Arrests By Age,Juvenile Other,299
+2021,150,Arrestee Sex,Male,12309
+2021,150,Arrestee Sex,Female,4028
+2021,150,Arrestee Race,Asian,106
+2021,150,Arrestee Race,White,9209
+2021,150,Arrestee Race,Unknown,105
+2021,150,Arrestee Race,Multiple,0
+2021,150,Arrestee Race,Not Specified,0
+2021,150,Arrestee Race,Black or African American,6654
+2021,150,Arrestee Race,American Indian or Alaska Native,227
+2021,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,36
+2021,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",0
+2021,150,Offense Name,Rape,0
+2021,150,Offense Name,Arson,0
+2021,150,Offense Name,Fraud,0
+2021,150,Offense Name,Larceny,0
+2021,150,Offense Name,Robbery,0
+2021,150,Offense Name,Runaway,0
+2021,150,Offense Name,Weapons,0
+2021,150,Offense Name,Burglary,0
+2021,150,Offense Name,Gambling,0
+2021,150,Offense Name,Vagrancy,0
+2021,150,Offense Name,Suspicion,0
+2021,150,Offense Name,Vandalism,0
+2021,150,Offense Name,Drunkenness,0
+2021,150,Offense Name,Embezzlement,0
+2021,150,Offense Name,Sex Offenses,0
+2021,150,Offense Name,Rape (Legacy),0
+2021,150,Offense Name,Simple Assault,0
+2021,150,Offense Name,Drug Possession,0
+2021,150,Offense Name,Stolen Property,0
+2021,150,Offense Name,Human Trafficking,0
+2021,150,Offense Name,Aggravated Assault,0
+2021,150,Offense Name,All Other Offenses,0
+2021,150,Offense Name,Disorderly Conduct,0
+2021,150,Offense Name,Motor Vehicle Theft,0
+2021,150,Offense Name,Drug Abuse Violations,16337
+2021,150,Offense Name,Liquor Law Violations,0
+2021,150,Offense Name,Counterfeiting/Forgery,0
+2021,150,Offense Name,Drug Sale/Manufacturing,0
+2021,150,Offense Name,Drive Under the Influence,0
+2021,150,Offense Name,Manslaughter by Negligence,0
+2021,150,Offense Name,Murder and Nonnegligent Homicide,0
+2021,150,Offense Name,Curfew and Loitering Law Violations,0
+2021,150,Offense Name,Prostitution and Commercialized Vice,0
+2021,150,Offense Name,Offenses Against the Family and Children,0
+2021,150,Male Arrests By Age,15,86
+2021,150,Male Arrests By Age,16,126
+2021,150,Male Arrests By Age,17,155
+2021,150,Male Arrests By Age,18,316
+2021,150,Male Arrests By Age,19,299
+2021,150,Male Arrests By Age,20,334
+2021,150,Male Arrests By Age,21,341
+2021,150,Male Arrests By Age,22,346
+2021,150,Male Arrests By Age,23,345
+2021,150,Male Arrests By Age,24,378
+2021,150,Male Arrests By Age,10-12,14
+2021,150,Male Arrests By Age,11-12,0
+2021,150,Male Arrests By Age,13-14,68
+2021,150,Male Arrests By Age,25-29,2214
+2021,150,Male Arrests By Age,30-34,2107
+2021,150,Male Arrests By Age,35-39,1665
+2021,150,Male Arrests By Age,40-44,1251
+2021,150,Male Arrests By Age,45-49,761
+2021,150,Male Arrests By Age,50-54,708
+2021,150,Male Arrests By Age,55-59,436
+2021,150,Male Arrests By Age,60-64,225
+2021,150,Male Arrests By Age,Under 10,0
+2021,150,Male Arrests By Age,Under 11,0
+2021,150,Male Arrests By Age,65 and over,134
+2021,150,Male Arrests By Age,Adult Other,0
+2021,150,Male Arrests By Age,Juvenile Other,0
+2021,150,Female Arrests By Age,15,18
+2021,150,Female Arrests By Age,16,24
+2021,150,Female Arrests By Age,17,39
+2021,150,Female Arrests By Age,18,79
+2021,150,Female Arrests By Age,19,102
+2021,150,Female Arrests By Age,20,101
+2021,150,Female Arrests By Age,21,125
+2021,150,Female Arrests By Age,22,122
+2021,150,Female Arrests By Age,23,100
+2021,150,Female Arrests By Age,24,131
+2021,150,Female Arrests By Age,10-12,3
+2021,150,Female Arrests By Age,11-12,0
+2021,150,Female Arrests By Age,13-14,29
+2021,150,Female Arrests By Age,25-29,696
+2021,150,Female Arrests By Age,30-34,766
+2021,150,Female Arrests By Age,35-39,657
+2021,150,Female Arrests By Age,40-44,404
+2021,150,Female Arrests By Age,45-49,222
+2021,150,Female Arrests By Age,50-54,196
+2021,150,Female Arrests By Age,55-59,132
+2021,150,Female Arrests By Age,60-64,60
+2021,150,Female Arrests By Age,Under 10,0
+2021,150,Female Arrests By Age,Under 11,0
+2021,150,Female Arrests By Age,65 and over,22
+2021,150,Female Arrests By Age,Adult Other,0
+2021,150,Female Arrests By Age,Juvenile Other,0
+2022,150,Arrestee Sex,Male,103704
+2022,150,Arrestee Sex,Female,28745
+2022,150,Arrestee Race,Asian,2078
+2022,150,Arrestee Race,White,103094
+2022,150,Arrestee Race,Unknown,102
+2022,150,Arrestee Race,Multiple,0
+2022,150,Arrestee Race,Not Specified,0
+2022,150,Arrestee Race,Black or African American,25354
+2022,150,Arrestee Race,American Indian or Alaska Native,1376
+2022,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,360
+2022,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",0
+2022,150,Offense Name,Rape,0
+2022,150,Offense Name,Arson,0
+2022,150,Offense Name,Fraud,0
+2022,150,Offense Name,Larceny,0
+2022,150,Offense Name,Robbery,0
+2022,150,Offense Name,Runaway,0
+2022,150,Offense Name,Weapons,0
+2022,150,Offense Name,Burglary,0
+2022,150,Offense Name,Gambling,0
+2022,150,Offense Name,Vagrancy,0
+2022,150,Offense Name,Suspicion,0
+2022,150,Offense Name,Vandalism,0
+2022,150,Offense Name,Drunkenness,0
+2022,150,Offense Name,Embezzlement,0
+2022,150,Offense Name,Sex Offenses,0
+2022,150,Offense Name,Rape (Legacy),0
+2022,150,Offense Name,Simple Assault,0
+2022,150,Offense Name,Drug Possession,0
+2022,150,Offense Name,Stolen Property,0
+2022,150,Offense Name,Human Trafficking,0
+2022,150,Offense Name,Aggravated Assault,0
+2022,150,Offense Name,All Other Offenses,0
+2022,150,Offense Name,Disorderly Conduct,0
+2022,150,Offense Name,Motor Vehicle Theft,0
+2022,150,Offense Name,Drug Abuse Violations,132449
+2022,150,Offense Name,Liquor Law Violations,0
+2022,150,Offense Name,Counterfeiting/Forgery,0
+2022,150,Offense Name,Drug Sale/Manufacturing,0
+2022,150,Offense Name,Drive Under the Influence,0
+2022,150,Offense Name,Manslaughter by Negligence,0
+2022,150,Offense Name,Murder and Nonnegligent Homicide,0
+2022,150,Offense Name,Curfew and Loitering Law Violations,0
+2022,150,Offense Name,Prostitution and Commercialized Vice,0
+2022,150,Offense Name,Offenses Against the Family and Children,0
+2022,150,Male Arrests By Age,15,424
+2022,150,Male Arrests By Age,16,542
+2022,150,Male Arrests By Age,17,728
+2022,150,Male Arrests By Age,18,1250
+2022,150,Male Arrests By Age,19,1578
+2022,150,Male Arrests By Age,20,1651
+2022,150,Male Arrests By Age,21,1873
+2022,150,Male Arrests By Age,22,2063
+2022,150,Male Arrests By Age,23,2232
+2022,150,Male Arrests By Age,24,2471
+2022,150,Male Arrests By Age,10-12,40
+2022,150,Male Arrests By Age,11-12,0
+2022,150,Male Arrests By Age,13-14,351
+2022,150,Male Arrests By Age,25-29,16852
+2022,150,Male Arrests By Age,30-34,19519
+2022,150,Male Arrests By Age,35-39,16512
+2022,150,Male Arrests By Age,40-44,13095
+2022,150,Male Arrests By Age,45-49,7978
+2022,150,Male Arrests By Age,50-54,6312
+2022,150,Male Arrests By Age,55-59,4560
+2022,150,Male Arrests By Age,60-64,2553
+2022,150,Male Arrests By Age,Under 10,3
+2022,150,Male Arrests By Age,Under 11,0
+2022,150,Male Arrests By Age,65 and over,1117
+2022,150,Male Arrests By Age,Adult Other,0
+2022,150,Male Arrests By Age,Juvenile Other,0
+2022,150,Female Arrests By Age,15,185
+2022,150,Female Arrests By Age,16,173
+2022,150,Female Arrests By Age,17,203
+2022,150,Female Arrests By Age,18,291
+2022,150,Female Arrests By Age,19,404
+2022,150,Female Arrests By Age,20,484
+2022,150,Female Arrests By Age,21,573
+2022,150,Female Arrests By Age,22,641
+2022,150,Female Arrests By Age,23,708
+2022,150,Female Arrests By Age,24,708
+2022,150,Female Arrests By Age,10-12,28
+2022,150,Female Arrests By Age,11-12,0
+2022,150,Female Arrests By Age,13-14,197
+2022,150,Female Arrests By Age,25-29,4983
+2022,150,Female Arrests By Age,30-34,5930
+2022,150,Female Arrests By Age,35-39,4774
+2022,150,Female Arrests By Age,40-44,3566
+2022,150,Female Arrests By Age,45-49,1984
+2022,150,Female Arrests By Age,50-54,1425
+2022,150,Female Arrests By Age,55-59,915
+2022,150,Female Arrests By Age,60-64,433
+2022,150,Female Arrests By Age,Under 10,2
+2022,150,Female Arrests By Age,Under 11,0
+2022,150,Female Arrests By Age,65 and over,138
+2022,150,Female Arrests By Age,Adult Other,0
+2022,150,Female Arrests By Age,Juvenile Other,0
+2023,150,Arrestee Sex,Male,41000
+2023,150,Arrestee Sex,Female,14323
+2023,150,Arrestee Race,Asian,521
+2023,150,Arrestee Race,White,37187
+2023,150,Arrestee Race,Unknown,326
+2023,150,Arrestee Race,Multiple,0
+2023,150,Arrestee Race,Not Specified,0
+2023,150,Arrestee Race,Black or African American,16086
+2023,150,Arrestee Race,American Indian or Alaska Native,1097
+2023,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,44
+2023,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",0
+2023,150,Offense Name,Rape,0
+2023,150,Offense Name,Arson,0
+2023,150,Offense Name,Fraud,0
+2023,150,Offense Name,Larceny,0
+2023,150,Offense Name,Robbery,0
+2023,150,Offense Name,Runaway,0
+2023,150,Offense Name,Weapons,0
+2023,150,Offense Name,Burglary,0
+2023,150,Offense Name,Gambling,0
+2023,150,Offense Name,Vagrancy,0
+2023,150,Offense Name,Suspicion,0
+2023,150,Offense Name,Vandalism,0
+2023,150,Offense Name,Drunkenness,0
+2023,150,Offense Name,Embezzlement,0
+2023,150,Offense Name,Sex Offenses,0
+2023,150,Offense Name,Rape (Legacy),0
+2023,150,Offense Name,Simple Assault,0
+2023,150,Offense Name,Drug Possession,0
+2023,150,Offense Name,Stolen Property,0
+2023,150,Offense Name,Human Trafficking,0
+2023,150,Offense Name,Aggravated Assault,0
+2023,150,Offense Name,All Other Offenses,0
+2023,150,Offense Name,Disorderly Conduct,0
+2023,150,Offense Name,Motor Vehicle Theft,0
+2023,150,Offense Name,Drug Abuse Violations,55323
+2023,150,Offense Name,Liquor Law Violations,0
+2023,150,Offense Name,Counterfeiting/Forgery,0
+2023,150,Offense Name,Drug Sale/Manufacturing,0
+2023,150,Offense Name,Drive Under the Influence,0
+2023,150,Offense Name,Manslaughter by Negligence,0
+2023,150,Offense Name,Murder and Nonnegligent Homicide,0
+2023,150,Offense Name,Curfew and Loitering Law Violations,0
+2023,150,Offense Name,Prostitution and Commercialized Vice,0
+2023,150,Offense Name,Offenses Against the Family and Children,0
+2023,150,Male Arrests By Age,15,356
+2023,150,Male Arrests By Age,16,454
+2023,150,Male Arrests By Age,17,571
+2023,150,Male Arrests By Age,18,785
+2023,150,Male Arrests By Age,19,870
+2023,150,Male Arrests By Age,20,955
+2023,150,Male Arrests By Age,21,961
+2023,150,Male Arrests By Age,22,1002
+2023,150,Male Arrests By Age,23,1032
+2023,150,Male Arrests By Age,24,1098
+2023,150,Male Arrests By Age,10-12,41
+2023,150,Male Arrests By Age,11-12,0
+2023,150,Male Arrests By Age,13-14,288
+2023,150,Male Arrests By Age,25-29,6178
+2023,150,Male Arrests By Age,30-34,7053
+2023,150,Male Arrests By Age,35-39,6040
+2023,150,Male Arrests By Age,40-44,4845
+2023,150,Male Arrests By Age,45-49,2901
+2023,150,Male Arrests By Age,50-54,2338
+2023,150,Male Arrests By Age,55-59,1616
+2023,150,Male Arrests By Age,60-64,1048
+2023,150,Male Arrests By Age,Under 10,6
+2023,150,Male Arrests By Age,Under 11,0
+2023,150,Male Arrests By Age,65 and over,562
+2023,150,Male Arrests By Age,Adult Other,0
+2023,150,Male Arrests By Age,Juvenile Other,0
+2023,150,Female Arrests By Age,15,138
+2023,150,Female Arrests By Age,16,147
+2023,150,Female Arrests By Age,17,163
+2023,150,Female Arrests By Age,18,199
+2023,150,Female Arrests By Age,19,246
+2023,150,Female Arrests By Age,20,271
+2023,150,Female Arrests By Age,21,327
+2023,150,Female Arrests By Age,22,357
+2023,150,Female Arrests By Age,23,333
+2023,150,Female Arrests By Age,24,381
+2023,150,Female Arrests By Age,10-12,39
+2023,150,Female Arrests By Age,11-12,0
+2023,150,Female Arrests By Age,13-14,174
+2023,150,Female Arrests By Age,25-29,2173
+2023,150,Female Arrests By Age,30-34,2726
+2023,150,Female Arrests By Age,35-39,2440
+2023,150,Female Arrests By Age,40-44,1843
+2023,150,Female Arrests By Age,45-49,1001
+2023,150,Female Arrests By Age,50-54,659
+2023,150,Female Arrests By Age,55-59,416
+2023,150,Female Arrests By Age,60-64,226
+2023,150,Female Arrests By Age,Under 10,1
+2023,150,Female Arrests By Age,Under 11,0
+2023,150,Female Arrests By Age,65 and over,63
+2023,150,Female Arrests By Age,Adult Other,0
+2023,150,Female Arrests By Age,Juvenile Other,0
+2024,150,Arrestee Sex,Male,29841
+2024,150,Arrestee Sex,Female,11237
+2024,150,Arrestee Race,Asian,434
+2024,150,Arrestee Race,White,27232
+2024,150,Arrestee Race,Unknown,186
+2024,150,Arrestee Race,Multiple,0
+2024,150,Arrestee Race,Not Specified,0
+2024,150,Arrestee Race,Black or African American,12234
+2024,150,Arrestee Race,American Indian or Alaska Native,926
+2024,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,34
+2024,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",0
+2024,150,Offense Name,Rape,0
+2024,150,Offense Name,Arson,0
+2024,150,Offense Name,Fraud,0
+2024,150,Offense Name,Larceny,0
+2024,150,Offense Name,Robbery,0
+2024,150,Offense Name,Runaway,0
+2024,150,Offense Name,Weapons,0
+2024,150,Offense Name,Burglary,0
+2024,150,Offense Name,Gambling,0
+2024,150,Offense Name,Vagrancy,0
+2024,150,Offense Name,Suspicion,0
+2024,150,Offense Name,Vandalism,0
+2024,150,Offense Name,Drunkenness,0
+2024,150,Offense Name,Embezzlement,0
+2024,150,Offense Name,Sex Offenses,0
+2024,150,Offense Name,Rape (Legacy),0
+2024,150,Offense Name,Simple Assault,0
+2024,150,Offense Name,Drug Possession,0
+2024,150,Offense Name,Stolen Property,0
+2024,150,Offense Name,Human Trafficking,0
+2024,150,Offense Name,Aggravated Assault,0
+2024,150,Offense Name,All Other Offenses,0
+2024,150,Offense Name,Disorderly Conduct,0
+2024,150,Offense Name,Motor Vehicle Theft,0
+2024,150,Offense Name,Drug Abuse Violations,41078
+2024,150,Offense Name,Liquor Law Violations,0
+2024,150,Offense Name,Counterfeiting/Forgery,0
+2024,150,Offense Name,Drug Sale/Manufacturing,0
+2024,150,Offense Name,Drive Under the Influence,0
+2024,150,Offense Name,Manslaughter by Negligence,0
+2024,150,Offense Name,Murder and Nonnegligent Homicide,0
+2024,150,Offense Name,Curfew and Loitering Law Violations,0
+2024,150,Offense Name,Prostitution and Commercialized Vice,0
+2024,150,Offense Name,Offenses Against the Family and Children,0
+2024,150,Male Arrests By Age,15,282
+2024,150,Male Arrests By Age,16,342
+2024,150,Male Arrests By Age,17,403
+2024,150,Male Arrests By Age,18,525
+2024,150,Male Arrests By Age,19,585
+2024,150,Male Arrests By Age,20,649
+2024,150,Male Arrests By Age,21,657
+2024,150,Male Arrests By Age,22,688
+2024,150,Male Arrests By Age,23,709
+2024,150,Male Arrests By Age,24,723
+2024,150,Male Arrests By Age,10-12,36
+2024,150,Male Arrests By Age,11-12,0
+2024,150,Male Arrests By Age,13-14,231
+2024,150,Male Arrests By Age,25-29,4246
+2024,150,Male Arrests By Age,30-34,5187
+2024,150,Male Arrests By Age,35-39,4529
+2024,150,Male Arrests By Age,40-44,3535
+2024,150,Male Arrests By Age,45-49,2365
+2024,150,Male Arrests By Age,50-54,1660
+2024,150,Male Arrests By Age,55-59,1244
+2024,150,Male Arrests By Age,60-64,827
+2024,150,Male Arrests By Age,Under 10,3
+2024,150,Male Arrests By Age,Under 11,0
+2024,150,Male Arrests By Age,65 and over,415
+2024,150,Male Arrests By Age,Adult Other,0
+2024,150,Male Arrests By Age,Juvenile Other,0
+2024,150,Female Arrests By Age,15,140
+2024,150,Female Arrests By Age,16,123
+2024,150,Female Arrests By Age,17,130
+2024,150,Female Arrests By Age,18,141
+2024,150,Female Arrests By Age,19,200
+2024,150,Female Arrests By Age,20,185
+2024,150,Female Arrests By Age,21,219
+2024,150,Female Arrests By Age,22,236
+2024,150,Female Arrests By Age,23,260
+2024,150,Female Arrests By Age,24,264
+2024,150,Female Arrests By Age,10-12,20
+2024,150,Female Arrests By Age,11-12,0
+2024,150,Female Arrests By Age,13-14,135
+2024,150,Female Arrests By Age,25-29,1653
+2024,150,Female Arrests By Age,30-34,2054
+2024,150,Female Arrests By Age,35-39,1965
+2024,150,Female Arrests By Age,40-44,1482
+2024,150,Female Arrests By Age,45-49,844
+2024,150,Female Arrests By Age,50-54,525
+2024,150,Female Arrests By Age,55-59,383
+2024,150,Female Arrests By Age,60-64,188
+2024,150,Female Arrests By Age,Under 10,0
+2024,150,Female Arrests By Age,Under 11,0
+2024,150,Female Arrests By Age,65 and over,90
+2024,150,Female Arrests By Age,Adult Other,0
+2024,150,Female Arrests By Age,Juvenile Other,0
+2025,150,Arrestee Sex,Male,25582
+2025,150,Arrestee Sex,Female,9442
+2025,150,Arrestee Race,Asian,395
+2025,150,Arrestee Race,White,22662
+2025,150,Arrestee Race,Unknown,133
+2025,150,Arrestee Race,Multiple,0
+2025,150,Arrestee Race,Not Specified,0
+2025,150,Arrestee Race,Black or African American,11193
+2025,150,Arrestee Race,American Indian or Alaska Native,562
+2025,150,Arrestee Race,Native Hawaiian or Other Pacific Islander,42
+2025,150,Arrestee Race,"Asian, Native Hawaiian, or Other Pacific Islander",0
+2025,150,Offense Name,Rape,0
+2025,150,Offense Name,Arson,0
+2025,150,Offense Name,Fraud,0
+2025,150,Offense Name,Larceny,0
+2025,150,Offense Name,Robbery,0
+2025,150,Offense Name,Runaway,0
+2025,150,Offense Name,Weapons,0
+2025,150,Offense Name,Burglary,0
+2025,150,Offense Name,Gambling,0
+2025,150,Offense Name,Vagrancy,0
+2025,150,Offense Name,Suspicion,0
+2025,150,Offense Name,Vandalism,0
+2025,150,Offense Name,Drunkenness,0
+2025,150,Offense Name,Embezzlement,0
+2025,150,Offense Name,Sex Offenses,0
+2025,150,Offense Name,Rape (Legacy),0
+2025,150,Offense Name,Simple Assault,0
+2025,150,Offense Name,Drug Possession,0
+2025,150,Offense Name,Stolen Property,0
+2025,150,Offense Name,Human Trafficking,0
+2025,150,Offense Name,Aggravated Assault,0
+2025,150,Offense Name,All Other Offenses,0
+2025,150,Offense Name,Disorderly Conduct,0
+2025,150,Offense Name,Motor Vehicle Theft,0
+2025,150,Offense Name,Drug Abuse Violations,35024
+2025,150,Offense Name,Liquor Law Violations,0
+2025,150,Offense Name,Counterfeiting/Forgery,0
+2025,150,Offense Name,Drug Sale/Manufacturing,0
+2025,150,Offense Name,Drive Under the Influence,0
+2025,150,Offense Name,Manslaughter by Negligence,0
+2025,150,Offense Name,Murder and Nonnegligent Homicide,0
+2025,150,Offense Name,Curfew and Loitering Law Violations,0
+2025,150,Offense Name,Prostitution and Commercialized Vice,0
+2025,150,Offense Name,Offenses Against the Family and Children,0
+2025,150,Male Arrests By Age,15,222
+2025,150,Male Arrests By Age,16,269
+2025,150,Male Arrests By Age,17,326
+2025,150,Male Arrests By Age,18,399
+2025,150,Male Arrests By Age,19,486
+2025,150,Male Arrests By Age,20,540
+2025,150,Male Arrests By Age,21,536
+2025,150,Male Arrests By Age,22,506
+2025,150,Male Arrests By Age,23,517
+2025,150,Male Arrests By Age,24,565
+2025,150,Male Arrests By Age,10-12,40
+2025,150,Male Arrests By Age,11-12,0
+2025,150,Male Arrests By Age,13-14,186
+2025,150,Male Arrests By Age,25-29,3222
+2025,150,Male Arrests By Age,30-34,4206
+2025,150,Male Arrests By Age,35-39,3929
+2025,150,Male Arrests By Age,40-44,3347
+2025,150,Male Arrests By Age,45-49,2269
+2025,150,Male Arrests By Age,50-54,1470
+2025,150,Male Arrests By Age,55-59,1236
+2025,150,Male Arrests By Age,60-64,823
+2025,150,Male Arrests By Age,Under 10,0
+2025,150,Male Arrests By Age,Under 11,0
+2025,150,Male Arrests By Age,65 and over,488
+2025,150,Male Arrests By Age,Adult Other,0
+2025,150,Male Arrests By Age,Juvenile Other,0
+2025,150,Female Arrests By Age,15,100
+2025,150,Female Arrests By Age,16,101
+2025,150,Female Arrests By Age,17,107
+2025,150,Female Arrests By Age,18,120
+2025,150,Female Arrests By Age,19,119
+2025,150,Female Arrests By Age,20,139
+2025,150,Female Arrests By Age,21,166
+2025,150,Female Arrests By Age,22,169
+2025,150,Female Arrests By Age,23,179
+2025,150,Female Arrests By Age,24,217
+2025,150,Female Arrests By Age,10-12,16
+2025,150,Female Arrests By Age,11-12,0
+2025,150,Female Arrests By Age,13-14,113
+2025,150,Female Arrests By Age,25-29,1205
+2025,150,Female Arrests By Age,30-34,1625
+2025,150,Female Arrests By Age,35-39,1765
+2025,150,Female Arrests By Age,40-44,1335
+2025,150,Female Arrests By Age,45-49,839
+2025,150,Female Arrests By Age,50-54,499
+2025,150,Female Arrests By Age,55-59,346
+2025,150,Female Arrests By Age,60-64,194
+2025,150,Female Arrests By Age,Under 10,0
+2025,150,Female Arrests By Age,Under 11,0
+2025,150,Female Arrests By Age,65 and over,88
+2025,150,Female Arrests By Age,Adult Other,0
+2025,150,Female Arrests By Age,Juvenile Other,0

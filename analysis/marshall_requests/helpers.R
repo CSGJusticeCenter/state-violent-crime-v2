@@ -147,7 +147,7 @@ end_value_labels <- function(df, label_fn = compact_label, size = 3.4) {
 ### from_zero is TRUE (every panel starts at zero), FALSE (each panel's y axis
 ### fits its own range, to show change) or the names of the panels that start at zero
 trend_panels <- function(df, colors, label_fn = count_or_rate, ncol = NULL, years = range(df$year),
-                         from_zero = TRUE) {
+                         from_zero = TRUE, first_below = character()) {
   zero_panels <- if (isTRUE(from_zero)) names(colors) else if (isFALSE(from_zero)) character() else from_zero
   df <- mutate(df, panel = factor(panel, levels = names(colors)))
   points <- filter(df, !is.na(value))
@@ -160,11 +160,11 @@ trend_panels <- function(df, colors, label_fn = count_or_rate, ncol = NULL, year
               year = years[1], .groups = "drop")
   ### first value sits above its point, last value to the right of its point,
   ### so neither lands on the line. on a tight axis, a first value goes below
-  ### its point when the line rises from it
+  ### its point when the line rises from it, or when its panel is in first_below
   firsts <- points |>
     group_by(panel) |>
     arrange(year, .by_group = TRUE) |>
-    mutate(below = !panel %in% zero_panels & lead(value) > value,
+    mutate(below = (!panel %in% zero_panels & lead(value) > value) | panel %in% first_below,
            vjust = if_else(below, 2, -1.2),
            ### shifted right when below, clear of the y axis labels
            hjust = if_else(below, 0.2, 0.5)) |>
@@ -270,6 +270,7 @@ us_crime_rates <- function(from = first_year) {
 
 ### cde arrest offense ids; rape arrests sit under the legacy definition
 cde_violent_ids <- c(Homicide = 11, Rape = 20, Robbery = 30, `Aggravated assault` = 50)
+cde_drug_id <- 150
 
 ### ages the fbi counts as juvenile (under 18)
 juvenile_ages <- c("Under 10", "Under 11", "10-12", "11-12", "13-14", "15", "16", "17", "Juvenile Other")
@@ -279,21 +280,24 @@ juvenile_ages <- c("Under 10", "Under 11", "10-12", "11-12", "13-14", "15", "16"
 ### about 250 calls
 cde_cache_path <- file.path(marshall_data_dir, "cde-arrests-national.csv")
 
+### only the offense-years missing from the cache are pulled, then added to it
 read_cde_arrests <- function(years, offenses = c("all", cde_violent_ids), refresh = FALSE) {
-  if (file.exists(cde_cache_path) && !refresh) {
-    cached <- read_csv(cde_cache_path, show_col_types = FALSE, col_types = cols(offense = "c"))
-    have <- distinct(cached, year, offense)
-    want <- expand_grid(year = years, offense = as.character(offenses))
-    if (nrow(anti_join(want, have, by = c("year", "offense"))) == 0) {
-      return(semi_join(cached, want, by = c("year", "offense")))
-    }
+  want <- expand_grid(year = years, offense = as.character(offenses))
+  cached <- if (file.exists(cde_cache_path) && !refresh) {
+    read_csv(cde_cache_path, show_col_types = FALSE, col_types = cols(offense = "c"))
+  } else {
+    tibble(year = numeric(), offense = character(), field = character(), category = character(), value = numeric())
   }
-  rows <- expand_grid(year = years, offense = as.character(offenses)) |>
-    pmap(\(year, offense) cde_arrest_rows(offense, year)) |>
-    list_rbind()
-  dir.create(marshall_data_dir, showWarnings = FALSE)
-  write_csv(rows, cde_cache_path)
-  rows
+  missing <- anti_join(want, distinct(cached, year, offense), by = c("year", "offense"))
+  if (nrow(missing) > 0) {
+    new_rows <- missing |>
+      pmap(\(year, offense) cde_arrest_rows(offense, year)) |>
+      list_rbind()
+    cached <- bind_rows(cached, new_rows)
+    dir.create(marshall_data_dir, showWarnings = FALSE)
+    write_csv(cached, cde_cache_path)
+  }
+  semi_join(cached, want, by = c("year", "offense"))
 }
 
 ### one offense-year from the api, flattened; "all" also brings the share of
@@ -345,17 +349,16 @@ read_fbi_arrest_estimates <- function() {
 }
 
 ### black-to-white relative rate index: (black arrests / non-hispanic black
-### residents) over (white arrests / non-hispanic white residents), with the acs
-### 5-year estimates ending in each year, as in the data snapshot. years before
-### the first 5-year release use the first one, and years past the latest use the
-### latest. coverage hits both groups alike, so it uses reported counts as they are
-arrest_rate_ratio <- function(arrests, acs) {
+### residents) over (white arrests / non-hispanic white residents), with census
+### annual estimates. coverage hits both groups alike, so it uses reported counts
+### as they are
+arrest_rate_ratio <- function(arrests, race_pop, offense_id = "all") {
   arrests |>
-    filter(offense == "all", field == "Arrestee Race", category %in% c("Black or African American", "White")) |>
+    filter(offense == offense_id, field == "Arrestee Race",
+           category %in% c("Black or African American", "White")) |>
     select(year, category, value) |>
     pivot_wider(names_from = category, values_from = value) |>
-    mutate(acs_year = pmin(pmax(year, min(acs$acs_year)), max(acs$acs_year))) |>
-    left_join(acs, by = "acs_year") |>
+    inner_join(race_pop, by = "year") |>
     mutate(
       black_rate = 1e5 * `Black or African American` / pop_black_nh,
       white_rate = 1e5 * White / pop_white_nh,
@@ -377,6 +380,26 @@ read_us_youth_population <- function() {
   }) |>
     list_rbind() |>
     distinct(year, .keep_all = TRUE)
+}
+
+### u.s. non-hispanic white and black residents (race alone), all ages, by year,
+### from the same census files
+read_us_race_population <- function() {
+  files <- c("sc-est2009-alldata6-all.csv", "sc-est2019-alldata6.csv", "sc-est2025-alldata6.csv")
+  map(files, \(f) {
+    read_csv(jr_data_path("raw", "census", "pep", f), show_col_types = FALSE,
+             col_select = c(SEX, ORIGIN, RACE, starts_with("POPESTIMATE"))) |>
+      filter(SEX == 0, ORIGIN == 1, RACE %in% 1:2) |>
+      group_by(RACE) |>
+      summarise(across(starts_with("POPESTIMATE"), sum)) |>
+      pivot_longer(-RACE, names_to = "year", values_to = "pop",
+                   names_transform = \(x) as.numeric(sub("POPESTIMATE", "", x)))
+  }) |>
+    list_rbind() |>
+    distinct(year, RACE, .keep_all = TRUE) |>
+    mutate(group = if_else(RACE == 1, "pop_white_nh", "pop_black_nh")) |>
+    select(-RACE) |>
+    pivot_wider(names_from = group, values_from = pop)
 }
 
 youth_series <- "Youth (ages 10–17)"
@@ -478,11 +501,7 @@ read_recidivism <- function() {
 ### reporting that cohort and for a fixed set that reports every cohort in
 ### panel_years, so changes in which states report don't drive the trend
 recidivism_trend <- function(recid, panel_years = 2010:2020) {
-  panel_states <- recid |>
-    filter(year %in% panel_years) |>
-    count(state_name) |>
-    filter(n == length(panel_years)) |>
-    pull(state_name)
+  panel_states <- recidivism_panel_states(recid, panel_years)
   pooled <- function(df, label) {
     df |>
       group_by(year) |>
@@ -494,6 +513,25 @@ recidivism_trend <- function(recid, panel_years = 2010:2020) {
     pooled(filter(recid, state_name %in% panel_states, year %in% panel_years),
            paste0("Same ", length(panel_states), " states each year"))
   )
+}
+
+### states with a rate for every cohort in panel_years
+recidivism_panel_states <- function(recid, panel_years = 2010:2020) {
+  recid |>
+    filter(year %in% panel_years) |>
+    count(state_name) |>
+    filter(n == length(panel_years)) |>
+    pull(state_name)
+}
+
+### each state's rate (percent) in two cohorts, and the change between them
+recidivism_state_change <- function(recid, states, from = 2010, to = 2020) {
+  recid |>
+    filter(state_name %in% states, year %in% c(from, to)) |>
+    transmute(state_name, period = if_else(year == from, "from_rate", "to_rate"),
+              rate = 100 * recid / releases) |>
+    pivot_wider(names_from = period, values_from = rate) |>
+    mutate(change = to_rate - from_rate)
 }
 
 ### the 50 states, 1 goal comparison: each state's 2016 rate (2017 when 2016 is
@@ -611,10 +649,10 @@ read_hex_states <- function() {
 ### split states into thirds; low values are leading for every measure here
 tercile_status <- function(x) {
   cut(x, quantile(x, c(0, 1 / 3, 2 / 3, 1), na.rm = TRUE), include.lowest = TRUE,
-      labels = c("Leading", "Middle", "Lagging"))
+      labels = c("Leading", "Middle", "Trailing"))
 }
 
 status_colors <- c(
   Leading = site_colors[["blue"]], Middle = site_colors[["gray_light"]],
-  Lagging = site_colors[["orange"]], `No data` = "white"
+  Trailing = site_colors[["orange"]], `No data` = "white"
 )
