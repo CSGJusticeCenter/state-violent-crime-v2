@@ -70,6 +70,10 @@ theme_slide <- function(base_size = 10) {
     )
 }
 
+### every line chart's y axis: not from zero, padded above and below so the
+### change shows with room for labels. bar and area charts keep a zero baseline
+line_y_expand <- expansion(mult = c(0.4, 0.4))
+
 ### labels like 1.31M, 563K, 25.3K or 840, same as the site
 compact_label <- function(x) {
   case_when(
@@ -141,40 +145,29 @@ end_value_labels <- function(df, label_fn = compact_label, size = 3.4) {
 }
 
 ### small multiples of single trend lines, one panel per measure, each on its own
-### y axis from zero, with the first and last values labeled. df needs year,
-### panel and value; colors is a named vector by panel. an NA value (like 2021)
-### leaves a gap in the line
-### from_zero is TRUE (every panel starts at zero), FALSE (each panel's y axis
-### fits its own range, to show change) or the names of the panels that start at zero
+### y axis padded by line_y_expand, with the first and last values labeled.
+### df needs year, panel and value; colors is a named vector by panel. an NA
+### value (like 2021) leaves a gap in the line
 trend_panels <- function(df, colors, label_fn = count_or_rate, ncol = NULL, years = range(df$year),
-                         from_zero = TRUE, first_below = character()) {
-  zero_panels <- if (isTRUE(from_zero)) names(colors) else if (isFALSE(from_zero)) character() else from_zero
+                         first_below = character()) {
   df <- mutate(df, panel = factor(panel, levels = names(colors)))
   points <- filter(df, !is.na(value))
-  ### invisible points set each panel's y range: zero, or the line's full range
-  ### below its lowest value (never below zero), so change shows without exaggerating it
-  y_floor <- points |>
-    group_by(panel) |>
-    summarise(value = if_else(first(panel) %in% zero_panels, 0,
-                              max(0, min(value) - 1 * (max(value) - min(value)))),
-              year = years[1], .groups = "drop")
   ### first value sits above its point, last value to the right of its point,
-  ### so neither lands on the line. on a tight axis, a first value goes below
-  ### its point when the line rises from it, or when its panel is in first_below
+  ### so neither lands on the line. a first value goes below its point when the
+  ### line rises from it, or when its panel is in first_below
   firsts <- points |>
     group_by(panel) |>
     arrange(year, .by_group = TRUE) |>
-    mutate(below = (!panel %in% zero_panels & lead(value) > value) | panel %in% first_below,
+    mutate(below = lead(value) > value | panel %in% first_below,
            vjust = if_else(below, 2, -1.2),
-           ### shifted right when below, clear of the y axis labels
-           hjust = if_else(below, 0.2, 0.5)) |>
+           ### shifted right, clear of the y axis labels
+           hjust = 0.2) |>
     slice_min(year, n = 1) |>
     ungroup()
   lasts <- points |> group_by(panel) |> slice_max(year, n = 1) |> ungroup()
   ggplot(df, aes(year, value, color = panel)) +
     geom_line(linewidth = 1.1, na.rm = TRUE) +
     geom_point(aes(fill = panel), shape = 21, size = 2, stroke = 0.6, color = "white", na.rm = TRUE) +
-    geom_blank(data = y_floor) +
     geom_text(data = firsts, aes(label = label_fn(value), vjust = vjust, hjust = hjust), family = chart_font, size = 3.4,
               fontface = "bold") +
     geom_text(data = lasts, aes(label = label_fn(value)), hjust = 0, nudge_x = 0.5, family = chart_font,
@@ -184,7 +177,7 @@ trend_panels <- function(df, colors, label_fn = count_or_rate, ncol = NULL, year
     scale_fill_manual(values = colors) +
     scale_x_continuous(breaks = seq(5 * ceiling(years[1] / 5), years[2], 5),
                        expand = expansion(add = c(1, 0.12 * diff(years) + 1))) +
-    scale_y_continuous(labels = label_fn, expand = expansion(mult = c(0, 0.3))) +
+    scale_y_continuous(labels = label_fn, expand = line_y_expand) +
     coord_cartesian(clip = "off") +
     labs(x = NULL, y = NULL) +
     theme_slide() +
@@ -628,22 +621,48 @@ us_oews_pay <- function(groups = c("Correctional Officers and Jailers",
               jobs = sum(`Total employment`), states = n(), .groups = "drop")
 }
 
-### nasbo state corrections spending (operating, all fund sources, millions),
-### by state fiscal year
-read_nasbo_corrections <- function() {
-  readxl::read_excel(jr_data_path("raw", "nasbo", "se", "1991-2022 State Expenditure Report Data.xlsm"),
-                     sheet = "STATE EXP REPORT DATA") |>
-    select(year = YEAR, state_name = 2, corrections = CORR_TOT) |>
-    mutate(corrections = as.numeric(corrections) * 1e6) |>
-    filter(!is.na(year))
+### u.s. state government direct spending on corrections (operations and
+### capital, in dollars) by state fiscal year, from the census annual survey of
+### state and local government finances. 2017 on comes from the census time
+### series; earlier years from each year's static table (table 1, u.s. total,
+### "state government amount"). both are in thousands
+read_census_state_corrections <- function() {
+  series <- read_csv(
+    jr_data_path("raw", "census", "asslgf", "GOVTIMESERIES", "GS00LOCALFIN-2017_2024-20260928-Data.csv"),
+    show_col_types = FALSE, col_types = cols(.default = "c"), name_repair = "unique_quiet"
+  ) |>
+    filter(NAME == "United States", GOVTYPE == "002",
+           AGG_DESC_LABEL == "Expenditure - Direct Expenditure - General Expenditure - Correction - Total Expenditure") |>
+    transmute(year = as.numeric(time), corrections = 1e3 * as.numeric(AMOUNT))
+
+  static_dir <- jr_data_path("raw", "census", "asslgf", "static_tables")
+  static <- map(2010:(min(series$year) - 1), \(y) {
+    file <- list.files(static_dir, pattern = sprintf("^%02dslsstab1a", y %% 100), full.names = TRUE)
+    if (length(file) != 1) stop("no single ASSLGF static table for ", y, call. = FALSE)
+    sheet <- suppressMessages(readxl::read_excel(file, col_names = FALSE, col_types = "text"))
+    ### columns move between years (2012 has no CV columns), so find the u.s.
+    ### state amount by the "State" header under "Description", first match
+    desc_col <- which(apply(sheet, 2, \(x) any(x %in% "Description")))[1]
+    label_row <- which(sheet[[desc_col]] == "Description")[1] + 1
+    state_col <- which(unlist(sheet[label_row, ]) == "State")[1]
+    row <- which(sheet[[desc_col]] == "Correction")
+    if (length(row) != 1 || is.na(state_col)) stop("can't find state corrections in ", basename(file), call. = FALSE)
+    tibble(year = y, corrections = 1e3 * as.numeric(sheet[[state_col]][row]))
+  }) |>
+    list_rbind()
+
+  bind_rows(static, series) |>
+    arrange(year)
 }
 
 ### slide 16: map -----------------------------------------------------------------
 
-### hex grid shared with the site's maps
+### hex grid shared with the site's maps, in web mercator as on the site; in
+### longitude and latitude the hexes stretch from north to south
 read_hex_states <- function() {
   sf::read_sf("data/us_states_hexgrid.geojson") |>
-    select(state_abbr = iso3166_2)
+    select(state_abbr = iso3166_2) |>
+    sf::st_transform(3857)
 }
 
 ### split states into thirds; low values are leading for every measure here
