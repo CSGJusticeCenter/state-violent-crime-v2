@@ -54,20 +54,28 @@ hex_gj <- sf::read_sf("data/us_states_hexgrid.geojson") |>
   jsonlite::fromJSON(simplifyVector = FALSE)
 
 no_data_tooltip <- function(name) paste0("<b>", name, "</b><br>No reliable clearance data")
+
+### each visual is also saved as a standalone HTML file here
+widget_dir <- "exports/html_widgets"
+dir.create(widget_dir, recursive = TRUE, showWarnings = FALSE)
 ```
 
 ## Page 1
 
 ```{r}
 #| fig-height: 5.5
-us_backlog_charts$trend |>
+chart_1 <- us_backlog_charts$trend |>
   hc_chart_title("Violent Crime Reported, Solved, and Unsolved in the U.S., 2020–2025")
+saveWidget(chart_1, file.path(widget_dir, "chart-1.html"), selfcontained = TRUE)
+chart_1
 ```
 
 ```{r}
 #| fig-height: 5.5
-us_backlog_charts$backlog |>
+chart_2 <- us_backlog_charts$backlog |>
   hc_chart_title("Backlog of Unsolved Violent Crime, 2020–2025")
+saveWidget(chart_2, file.path(widget_dir, "chart-2.html"), selfcontained = TRUE)
+chart_2
 ```
 
 ## Page 2
@@ -79,7 +87,7 @@ solved_map_colors <- setNames(
   solved_share_classes
 )
 
-states |>
+chart_3 <- states |>
   transmute(
     state_abbr, state_name,
     class = solved_share_class(pct),
@@ -100,13 +108,15 @@ states |>
     ),
     dark_classes = c("40% or less", "41–49%")
   )
+saveWidget(chart_3, file.path(widget_dir, "chart-3.html"), selfcontained = TRUE)
+chart_3
 ```
 
 ```{r}
 #| fig-height: 6
 unsolved_map_colors <- setNames(site_colors[c("text", "white", "gray_light")], unsolved_share_classes)
 
-states |>
+chart_4 <- states |>
   transmute(
     state_abbr, state_name,
     class = unsolved_share_class(pct),
@@ -128,6 +138,8 @@ states |>
     ),
     dark_classes = "More than half unsolved"
   )
+saveWidget(chart_4, file.path(widget_dir, "chart-4.html"), selfcontained = TRUE)
+chart_4
 ```
 
 ```{r}
@@ -160,6 +172,9 @@ table <- state_table |>
       homicide_unsolved = colDef(name = "Unsolved homicides, 2020–2025", cell = at_least_cell(state_table$homicide_flag))
     )
   )
+### the saved file has the table alone, without the note below it
+chart_5 <- table
+saveWidget(chart_5, file.path(widget_dir, "chart-5.html"), selfcontained = TRUE)
 
 htmltools::tagList(
   table,
@@ -177,7 +192,7 @@ htmltools::tagList(
 
 ```{r}
 #| fig-height: 5.5
-periods(filter(national, year >= 1966), 5) |>
+chart_6 <- periods(filter(national, year >= 1966), 5) |>
   period_stacked_chart(
     title = "Violent Crime Solved and Unsolved in the U.S., 1966–2025",
     subtitle = "Average violent crimes reported per year, by 5-year period",
@@ -187,6 +202,8 @@ periods(filter(national, year >= 1966), 5) |>
       "5-year period from 1966 to 2025, split into solved and unsolved, with each period's solve rate."
     )
   )
+saveWidget(chart_6, file.path(widget_dir, "chart-6.html"), selfcontained = TRUE)
+chart_6
 ```
 
 ## Page 4
@@ -196,7 +213,7 @@ periods(filter(national, year >= 1966), 5) |>
 us_crime_rate <- pooled_crime_rate(states)
 us_solve_pct <- 100 * pooled_solve_rate(recent)
 
-states |>
+chart_7 <- states |>
   filter(!no_data) |>
   transmute(
     reported_per_100k, unsolved,
@@ -224,6 +241,8 @@ states |>
       " violent crimes per 100,000 residents and the U.S. solve rate of ", round(us_solve_pct), "%."
     )
   )
+saveWidget(chart_7, file.path(widget_dir, "chart-7.html"), selfcontained = TRUE)
+chart_7
 ```
 
 ## Page 5
@@ -235,10 +254,16 @@ clearance_periods <- periods(filter(national, year >= 1971), 5) |>
   mutate(rate = 100 * pct_solved)
 crime_index_years <- range(filter(national, year >= 1971, count_source == "Crime Index")$year)
 
-period_rate_chart(
+chart_8 <- period_rate_chart(
   clearance_periods,
   title = "Average Violent Crime Solve Rate by Five-Year Period, 1971–2025",
   caption = paste0(handout_source, "<br>Figures for ", crime_index_years[1], "–", crime_index_years[2], " compiled by Crime Index."),
   description = "Column chart of the share of violent crimes solved in each 5-year period from 1971 to 2025."
 )
+saveWidget(chart_8, file.path(widget_dir, "chart-8.html"), selfcontained = TRUE)
+
+### saveWidget leaves each file's library folder behind when saving outside the
+### working directory; the files are self-contained, so they don't need them
+unlink(file.path(widget_dir, paste0("chart-", 1:8, "_files")), recursive = TRUE)
+chart_8
 ```

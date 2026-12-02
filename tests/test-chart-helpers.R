@@ -639,3 +639,26 @@ test_that("subtitles are in title case only on charts with an empty title", {
   emptied <- titled |> hc_chart_title("")
   expect_equal(emptied$x$hc_opts$subtitle$text, "Rate per 100,000 Residents")
 })
+
+test_that("sentence case keeps chart titles and subtitles as written", {
+  chart <- highchart() |>
+    hc_chart_title("", case = "sentence") |>
+    hc_chart_subtitle("rate per 100,000 residents", case = "sentence")
+  expect_equal(chart$x$hc_opts$subtitle$text, "rate per 100,000 residents")
+
+  titled <- highchart() |> hc_chart_title("Violent crime rate, 2025", case = "sentence")
+  expect_equal(titled$x$hc_opts$title$text, "Violent crime rate, 2025")
+
+  spec <- list(value = "rate", title = "Solved violent crime", subtitle = "", caption = "",
+               colors = c("white", "blue"), label_format = "{value}", legend_width = 250,
+               accessibility = "", case = "sentence")
+  data <- tibble(state_abbr = "AA", rate = 5, url = "a", tooltip = "a")
+  map <- state_map_chart(data, list(type = "FeatureCollection", features = list()), spec)
+  expect_equal(map$x$hc_opts$title$text, "Solved violent crime")
+
+  prep <- function(category) function_shr_grouping_for_national_plot(shr_weapons(), category, 2022)
+  panel <- shr_panel_chart(shr_panels$weapon, prep, "2022-2024", case = "sentence")
+  expect_equal(panel$x$hc_opts$title$text, "Homicide solve rates by weapon")
+  expect_equal(shr_panel_chart(shr_panels$weapon, prep, "2022-2024")$x$hc_opts$title$text,
+               "Homicide Solve Rates by Weapon")
+})

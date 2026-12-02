@@ -187,7 +187,7 @@ us_backlog_charts <- backlog_charts(
 )
 ```
 
-### Violent crime reported, solved, and unsolved in the U.S.
+### Even as violent crime has declined—most new crimes still go unsolved.
 
 ```{r}
 #| fig-height: 5.5
@@ -196,7 +196,7 @@ us_backlog_charts$trend |>
   hc_chart_subtitle("")
 ```
 
-### Backlog of unsolved violent crime in the U.S.
+### The backlog of unsolved violent crime has grown by 4.3 million since 2020.
 
 ```{r}
 #| fig-height: 5.5
@@ -222,7 +222,7 @@ state_map_specs <- list(
     caption = "FBI UCR Program, state crime estimates",
     colors = change_colors, label_format = "{value}%", legend_width = 250,
     accessibility = "state: {point.state_name}, % change: {point.value:.1f}",
-    symmetric = TRUE
+    symmetric = TRUE, case = "sentence"
   ),
   crime_rate = list(
     value = "viol_crime_rate_100k_latest", tooltip = "tooltip_crime_rate",
@@ -230,7 +230,8 @@ state_map_specs <- list(
     subtitle = "Crime reported to police per 100,000 residents",
     caption = "FBI UCR Program, state crime estimates",
     colors = rate_colors, label_format = "{value:,.0f}", legend_width = 250,
-    accessibility = "state: {point.state_name}, violent crime rate: {point.rate_label}"
+    accessibility = "state: {point.state_name}, violent crime rate: {point.rate_label}",
+    case = "sentence"
   ),
   solve_change = list(
     value = "solved_rate_percent_point_change", tooltip = "tooltip_solve_change",
@@ -239,7 +240,7 @@ state_map_specs <- list(
     caption = "FBI UCR Program, state crime estimates and clearances",
     colors = rev(change_colors), label_format = "{value}", legend_width = 300,
     accessibility = "state: {point.state_name}, percentage point change: {point.value:.1f}",
-    symmetric = TRUE, null_interaction = TRUE
+    symmetric = TRUE, null_interaction = TRUE, case = "sentence"
   ),
   solve_rate = list(
     value = "solved_rate_latest", tooltip = "tooltip_solve_rate",
@@ -248,7 +249,7 @@ state_map_specs <- list(
     caption = "FBI UCR Program, state crime estimates and clearances",
     colors = rate_colors, label_format = "{value}%", legend_width = 400,
     accessibility = "state: {point.state_name}, solve rate: {point.value:.1f}%",
-    null_interaction = TRUE
+    null_interaction = TRUE, case = "sentence"
   )
 )
 
@@ -312,7 +313,7 @@ Between `r base_year` and `r latest_year`, the percentage of violent crimes solv
 ### Race and ethnicity
 
 ```{r}
-shr_panel_chart(shr_panels$race, shr_us, shr_years)
+shr_panel_chart(shr_panels$race, shr_us, shr_years, case = "sentence")
 ```
 
 
@@ -320,7 +321,7 @@ shr_panel_chart(shr_panels$race, shr_us, shr_years)
 ### Gender
 
 ```{r}
-shr_panel_chart(shr_panels$gender, shr_us, shr_years)
+shr_panel_chart(shr_panels$gender, shr_us, shr_years, case = "sentence")
 ```
 
 
@@ -329,21 +330,21 @@ shr_panel_chart(shr_panels$gender, shr_us, shr_years)
 
 
 ```{r}
-shr_panel_chart(shr_panels$age, shr_us, shr_years)
+shr_panel_chart(shr_panels$age, shr_us, shr_years, case = "sentence")
 ```
 
 
 ### Weapon
 
 ```{r}
-shr_panel_chart(shr_panels$weapon, shr_us, shr_years)
+shr_panel_chart(shr_panels$weapon, shr_us, shr_years, case = "sentence")
 ```
 
 
 ### Number of victims
 
 ```{r}
-shr_panel_chart(shr_panels$victims, shr_us, shr_years)
+shr_panel_chart(shr_panels$victims, shr_us, shr_years, case = "sentence")
 ```
 
 :::
