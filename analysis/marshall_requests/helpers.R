@@ -201,13 +201,17 @@ compare_panels <- function(df, colors, label_fn = count_or_rate, ncol = NULL, ye
                            breaks = seq(5 * ceiling(years[1] / 5), years[2], 5),
                            change = c("percent", "points"), label_gap = 0.2) {
   change <- match.arg(change)
+  ### a change that rounds to zero reads "No change", not "0 pts" or "0%"
   change_label <- if (change == "points") {
     \(from, to) {
       d <- round(to - from)
-      paste0(if_else(d > 0, "+", ""), d, if_else(abs(d) == 1, " pt", " pts"))
+      if_else(d == 0, "No change", paste0(if_else(d > 0, "+", ""), d, if_else(abs(d) == 1, " pt", " pts")))
     }
   } else {
-    \(from, to) pct_label(pct_change(from, to))
+    \(from, to) {
+      p <- pct_change(from, to)
+      if_else(round(p) == 0, "No change", pct_label(p))
+    }
   }
   df <- mutate(df, geo = factor(geo, levels = names(colors)))
   ends <- df |>

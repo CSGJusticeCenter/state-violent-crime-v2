@@ -175,6 +175,39 @@ nibrs_top_offense <- function(codes) {
   NA_character_
 }
 
+### path to one state's NIBRS incident zip for a year, in Public_Data_Library,
+### downloaded from the Crime Data Explorer if it isn't there yet. the downloads
+### page links each file through an endpoint that answers with a short-lived
+### link; no API key needed
+nibrs_zip <- function(state, year) {
+  dir <- jr_data_path("raw", "fbi", "nibrs", "incident", year)
+  path <- file.path(dir, sprintf("%s-%d.zip", state, year))
+  if (file.exists(path)) return(path)
+
+  key <- sprintf("nibrs/incident/%d/%s-%d.zip", year, state, year)
+  link <- jsonlite::fromJSON(paste0("https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=", key))[[key]]
+  if (is.null(link)) stop("The Crime Data Explorer has no file for ", key)
+  dir.create(dir, recursive = TRUE, showWarnings = FALSE)
+  ### a temporary name, so an interrupted download is not kept
+  partial <- paste0(path, ".part")
+  download.file(link, partial, mode = "wb", quiet = TRUE)
+  file.rename(partial, path)
+  path
+}
+
+### the given columns of one table in a state's NIBRS zip, as text; table and
+### column names differ in case between states, so both match without case
+read_nibrs_table <- function(zip, table, columns) {
+  files <- unzip(zip, list = TRUE)$Name
+  file <- files[tolower(basename(files)) == tolower(paste0(table, ".csv"))]
+  if (length(file) != 1) stop(basename(zip), " has no ", table, ".csv")
+  exdir <- file.path(tempdir(), basename(zip))
+  path <- unzip(zip, files = file, exdir = exdir)
+  on.exit(unlink(path))
+  readr::read_csv(path, col_types = readr::cols(.default = "c"), col_select = dplyr::all_of(columns),
+                  name_repair = tolower, progress = FALSE)
+}
+
 ### one row per state, year and offense with reported, unsolved and cleared counts
 ### raw is fbi_srs_estimated_crimes_state.rds from Public_Data_Library
 ### pop_total in raw is Census PEP state population, not an FBI figure

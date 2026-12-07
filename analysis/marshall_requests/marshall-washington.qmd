@@ -138,6 +138,7 @@ crime <- bind_rows(
 crime_chart <- compare_panels(crime, geo_colors) +
   labs(
     title = paste0("Index Crimes per 100,000 Residents, Washington and the U.S., ", first_year, "–", latest_year),
+    subtitle = paste0("Long-term trend since ", first_year),
     caption = slide_caption(
       "Index crimes are the eight offenses the FBI tracks nationally: violent crime (homicide, rape, robbery,",
       "aggravated assault) and property crime (burglary, larceny, motor vehicle theft, arson; arson isn't in the state",
@@ -271,19 +272,46 @@ rri <- bind_rows(
 ### "2.2x": black residents are arrested at that many times the white rate
 rri_label <- \(x) paste0(number(x, accuracy = 0.1), "x")
 
-rri_chart <- compare_panels(rri, geo_colors, label_fn = rri_label) +
-  theme(strip.text = element_blank()) +
+### the latest year both washington and the u.s. have, one bar each
+rri_latest <- max(rri$year)
+rri_bars <- rri |>
+  filter(year == rri_latest) |>
+  ### horizontal bars, washington on top
+  mutate(geo = factor(geo, levels = rev(names(geo_colors))))
+if (nrow(rri_bars) != length(geo_colors)) stop("Arrest RRI is missing a geography in ", rri_latest, call. = FALSE)
+rri_breaks <- pretty(c(0, max(rri_bars$value)))
+
+rri_chart <- ggplot(rri_bars, aes(value, geo, fill = geo)) +
+  geom_col(width = 0.5) +
+  ### 1.0 is parity: black residents arrested at the same rate as white residents.
+  ### its label sits in the gap between the bars
+  geom_vline(xintercept = 1, color = site_colors[["text"]], linetype = "22", linewidth = 0.8) +
+  annotate("text", x = 1, y = 1.5, label = "White residents = 1.0", hjust = -0.05,
+           family = chart_font, fontface = "bold", size = 4, color = site_colors[["text"]]) +
+  slide_text(aes(label = rri_label(value), color = geo), hjust = -0.2, fontface = "bold", size = 5) +
+  scale_fill_manual(values = geo_colors, guide = "none") +
+  scale_color_manual(values = geo_colors, guide = "none") +
+  scale_x_continuous(labels = rri_label, breaks = rri_breaks, limits = c(0, max(rri_breaks)),
+                     expand = expansion(mult = c(0, 0.08))) +
   labs(
-    title = paste0("Black-to-White Arrest Relative Rate Index, Washington and the U.S., ", first_year, "–", latest_year),
+    title = paste0("Black-to-White Arrest Relative Rate Index, Washington and the U.S., ", rri_latest),
     subtitle = "Black residents' arrest rate divided by White residents' arrest rate",
+    x = NULL, y = NULL,
     caption = slide_caption(
       "Rates use non-Hispanic Black and non-Hispanic White residents from the Census Bureau's annual population estimates.",
       "Arrest race categories include people of any ethnicity, and many Latino people may be counted as White.",
-      paste0("The FBI's switch to NIBRS changed how arrests are recorded. The U.S. line skips ", arrest_gap_year, "."),
+      "Arrests include all ages, so the comparison is with all White residents.",
       source = "FBI Crime Data Explorer, arrest data; U.S. Census Bureau, population estimates by race and Hispanic origin.",
       width = 155
     )
-  )
+  ) +
+  theme_slide() +
+  ### vertical gridlines and a baseline at zero, for bars that run sideways
+  theme(axis.text.y = element_text(color = site_colors[["text"]], size = 13, face = "bold"),
+        panel.grid.major.y = element_blank(),
+        panel.grid.major.x = element_line(color = site_colors[["grid"]], linewidth = 0.4),
+        axis.line.x = element_blank(), axis.ticks.x = element_blank(),
+        axis.line.y = element_line(color = site_colors[["baseline"]], linewidth = 0.4))
 save_wa(rri_chart, "wa-us-arrest-rate-ratio")
 rri_chart
 
@@ -292,9 +320,10 @@ wa_rri <- filter(rri_ends, geo == wa_name)
 us_rri <- filter(rri_ends, geo == "U.S.")
 ```
 
-- **Washington:** Black residents were arrested at `r rri_label(wa_rri$first)` the rate of White
-  residents in `r wa_rri$first_year` and `r rri_label(wa_rri$last)` in `r wa_rri$last_year`.
-- **U.S.:** `r rri_label(us_rri$first)` in `r us_rri$first_year` and `r rri_label(us_rri$last)` in `r us_rri$last_year`.
+- **`r rri_latest`:** Black residents were arrested at `r rri_label(wa_rri$last)` the rate of White
+  residents in Washington and `r rri_label(us_rri$last)` in the U.S.
+- **For context:** `r rri_label(wa_rri$first)` in Washington and `r rri_label(us_rri$first)` in the U.S. in
+  `r wa_rri$first_year`.
 
 ## Prison admissions
 
@@ -614,8 +643,9 @@ if (any(abs(backlog_check$backlog - backlog_check$total) > 0.005 * backlog_check
 
 ```{r}
 #| label: wa-crime-reported-solved
-### every year's totals; the backlog totals above start in backlog_first_year
-reported_solved <- violent_totals(srs, backlog_from, wa_name)
+### every year's totals from backlog_first_year, the same years as the backlog
+### chart that follows, which adds up this chart's unsolved gap
+reported_solved <- violent_totals(srs, backlog_first_year, wa_name)
 gap_year <- mean(range(reported_solved$year))
 gap_mid <- reported_solved |>
   filter(year == round(gap_year)) |>
@@ -643,11 +673,11 @@ reported_chart <- ggplot(reported_solved, aes(year)) +
   annotate("text", x = latest_year + 0.4, y = last(reported_solved$incidents_solved),
            label = rs_end_label("Solved", last(reported_solved$incidents_solved)),
            hjust = 0, lineheight = 0.95, family = chart_font, fontface = "bold", size = 4, color = site_colors[["blue"]]) +
-  scale_x_continuous(breaks = seq(backlog_from, latest_year, 2), expand = expansion(add = 0.5)) +
+  scale_x_continuous(breaks = backlog_first_year:latest_year, expand = expansion(add = 0.3)) +
   scale_y_continuous(labels = comma, expand = line_y_expand) +
   coord_cartesian(clip = "off") +
   labs(
-    title = paste0("Violent Crimes Reported and Solved in Washington, ", backlog_from, "–", latest_year),
+    title = paste0("Violent Crimes Reported and Solved in Washington, ", backlog_first_year, "–", latest_year),
     x = NULL, y = NULL,
     caption = slide_caption(
       "Violent crime is homicide, rape, robbery, and aggravated assault. Solved means cleared by arrest or",
@@ -665,7 +695,7 @@ rs_first <- first(reported_solved)
 rs_last <- last(reported_solved)
 ```
 
-- **`r backlog_from`:** `r fmt_n(rs_first$incidents_reported)` violent crimes reported and
+- **`r backlog_first_year`:** `r fmt_n(rs_first$incidents_reported)` violent crimes reported and
   `r fmt_n(rs_first$incidents_solved)` solved (`r pct_fmt(100 * rs_first$pct_solved)`).
 - **`r latest_year`:** `r fmt_n(rs_last$incidents_reported)` reported and
   `r fmt_n(rs_last$incidents_solved)` solved (`r pct_fmt(100 * rs_last$pct_solved)`), leaving
@@ -726,39 +756,37 @@ agg_share <- filter(backlog_labels, group == "Aggravated assault")$backlog / bac
 ## Solve rates by offense
 
 ```{r}
-#| label: wa-us-solve-rate-by-offense
-#| fig-height: 6.4
-offense_solve <- bind_rows(
-  violent_by_offense(srs, first_year, wa_name) |> transmute(year, panel = group, value = 100 * pct_solved, geo = wa_name),
-  us_solve_trend(srs, first_year, by_offense = TRUE) |> transmute(year, panel = group, value = 100 * pct_solved, geo = "U.S.")
-) |>
-  mutate(panel = factor(panel, levels = violent_offenses))
+#| label: wa-solve-rate-by-offense
+### washington's latest year only, highest solve rate first
+offense_solve <- violent_by_offense(srs, latest_year, wa_name) |>
+  filter(year == latest_year, group %in% violent_offenses) |>
+  transmute(offense = fct_reorder(group, -pct_solved), value = 100 * pct_solved)
 
-offense_chart <- compare_panels(offense_solve, geo_colors, label_fn = pct_fmt, ncol = 2, change = "points",
-                                label_gap = 0.5) +
+offense_chart <- ggplot(offense_solve, aes(offense, value)) +
+  geom_col(width = 0.6, fill = site_colors[["navy"]]) +
+  slide_text(aes(label = pct_fmt(value)), vjust = -0.6, fontface = "bold", size = 5, color = site_colors[["navy"]]) +
+  zero_y_scale(max(offense_solve$value), labels = \(x) paste0(x, "%"), top = 0.1) +
   labs(
-    title = paste0("Share of Violent Crimes Solved by Offense, Washington and the U.S., ", first_year, "–", latest_year),
+    title = paste0("Share of Violent Crimes Solved by Offense, Washington, ", latest_year),
+    x = NULL, y = NULL,
     caption = slide_caption(
       "Solved means cleared by arrest or exceptional means. A crime can be solved in a later year than it was reported,",
-      paste0("so small offenses like homicide move a lot from year to year. The U.S. rates leave out ",
-             knitr::combine_words(states_to_exclude_from_solved_rate_viz), "."),
+      "so small offenses like homicide move a lot from year to year.",
       source = "FBI Uniform Crime Reporting Program, state crime estimates and clearances."
     )
-  )
-save_wa(offense_chart, "wa-us-solve-rate-by-offense", height = 6.4)
+  ) +
+  theme_slide() +
+  theme(axis.text.x = element_text(color = site_colors[["text"]], size = 13, face = "bold"))
+save_wa(offense_chart, "wa-solve-rate-by-offense")
 offense_chart
-
-offense_ends <- ends_of(offense_solve)
 ```
 
 ```{r}
-#| label: wa-us-solve-rate-by-offense-key-numbers
+#| label: wa-solve-rate-by-offense-key-numbers
 #| results: asis
-for (off in violent_offenses) {
-  w <- filter(offense_ends, panel == off, geo == wa_name)
-  u <- filter(offense_ends, panel == off, geo == "U.S.")
-  cat("- **", off, ":** Washington ", pct_fmt(w$first), " in ", w$first_year, " and ", pct_fmt(w$last),
-      " in ", w$last_year, "; U.S. ", pct_fmt(u$first), " and ", pct_fmt(u$last), ".\n", sep = "")
+for (i in seq_len(nrow(offense_solve))) {
+  cat("- **", as.character(offense_solve$offense[i]), ":** ", pct_fmt(offense_solve$value[i]), " solved in ",
+      latest_year, ".\n", sep = "")
 }
 ```
 
@@ -899,35 +927,59 @@ biggest_rise <- slice_max(agency_change, solved_rate_change, n = 1)
 ```{r}
 #| label: wa-agency-solve-rates-by-offense
 #| fig-height: 6.4
-offense_cols <- c(Homicide = "homicide", Rape = "rape", Robbery = "robbery", `Aggravated assault` = "aggravated_assault")
+### homicide is left out: many of these agencies have too few for a stable
+### rate. panels run from the highest statewide rate to the lowest
+offense_cols <- c(Rape = "rape", Robbery = "robbery", `Aggravated assault` = "aggravated_assault")
 top10 <- slice_max(top_agencies, population, n = 10)
+agency_offense_table <- read_rds("data/agency_offense_table.rds")
+few_homicide <- sum(filter(agency_offense_table, ori %in% top10$ori)$n_reported_homicide < min_rate_reported, na.rm = TRUE)
 
-agency_offense <- read_rds("data/agency_offense_table.rds") |>
+state_offense <- violent_by_offense(srs, agency_year, wa_name) |>
+  filter(year == agency_year, group %in% names(offense_cols)) |>
+  transmute(offense = group, state_rate = 100 * pct_solved) |>
+  arrange(desc(state_rate)) |>
+  ### the strip names each offense with its statewide rate
+  mutate(strip = paste0(offense, "\nState: ", pct_fmt(state_rate)))
+
+agency_offense <- agency_offense_table |>
   filter(ori %in% top10$ori) |>
   select(ori, starts_with("solved_rate_"), starts_with("n_reported_")) |>
   select(-starts_with("n_reported_rate")) |>
   pivot_longer(-ori, names_to = c(".value", "offense"), names_pattern = "(solved_rate|n_reported)_(.*)") |>
-  mutate(offense = factor(names(offense_cols)[match(offense, offense_cols)], levels = violent_offenses),
+  filter(offense %in% offense_cols) |>
+  mutate(offense = names(offense_cols)[match(offense, offense_cols)],
          rate = 100 * solved_rate, few = n_reported < min_rate_reported) |>
-  left_join(select(top10, ori, label), by = "ori") |>
-  mutate(label = fct_reorder(label, top10$population[match(ori, top10$ori)]))
+  left_join(state_offense, by = "offense") |>
+  ### same colors as the 15-agency chart, gray for too few incidents
+  mutate(side = case_when(few ~ "few", round(rate) >= round(state_rate) ~ "above", .default = "below"),
+         strip = factor(strip, levels = state_offense$strip)) |>
+  left_join(select(top10, ori, label, overall = rate), by = "ori") |>
+  ### highest overall violent solve rate at the top
+  mutate(label = fct_reorder(label, overall))
+any_few <- any(agency_offense$few, na.rm = TRUE)
 
 offense_grid <- ggplot(filter(agency_offense, !is.na(rate)), aes(rate, label)) +
-  geom_point(aes(color = few), size = 3.2) +
-  slide_text(aes(label = pct_fmt(rate), color = few), hjust = -0.4, size = 3.2, fontface = "bold", show.legend = FALSE) +
-  facet_wrap(~offense, nrow = 1) +
-  scale_color_manual(values = c(`FALSE` = site_colors[["navy"]], `TRUE` = site_colors[["baseline"]]), guide = "none") +
+  geom_vline(data = state_offense |> mutate(strip = factor(strip, levels = strip)), aes(xintercept = state_rate),
+             color = site_colors[["text"]], linetype = "22", linewidth = 0.7) +
+  geom_point(aes(color = side), size = 3.4) +
+  ### rates below the state line sit left of their dot, so no label crosses it
+  slide_text(aes(x = rate + if_else(side == "below", -4, 4), label = pct_fmt(rate), color = side,
+                 hjust = if_else(side == "below", 1, 0)), size = 3.6, fontface = "bold", show.legend = FALSE) +
+  facet_wrap(~strip, nrow = 1) +
+  scale_color_manual(values = c(pill_text, few = site_colors[["baseline"]]), guide = "none") +
   scale_x_continuous(labels = \(x) paste0(x, "%"), limits = c(0, 100), breaks = c(0, 50, 100),
-                     expand = expansion(mult = c(0.02, 0.15))) +
+                     expand = expansion(mult = c(0.12, 0.12))) +
   coord_cartesian(clip = "off") +
   labs(
     title = paste0("Solve Rates by Offense, Washington's 10 Largest Agencies, ", agency_year),
-    subtitle = paste0("Agencies with fewer than ", min_rate_reported, " incidents reported for a given offense are in gray. ",
-                      "Please interpret rates with caution."),
+    subtitle = paste0(color_word("Dark blue", pill_text[["above"]]), ": at or above the statewide rate for that offense. ",
+                      color_word("Orange", pill_text[["below"]]), ": below it."),
     x = NULL, y = NULL,
     caption = slide_caption(
-      "Agencies are the 10 serving the most residents, largest at the top. A rate can include cases from earlier years.",
-      "Agencies with no incidents of an offense show no dot.",
+      "Agencies are the 10 serving the most residents, sorted by their overall violent crime solve rate, highest at the top.",
+      "Dashed lines are statewide rates from the FBI's state estimates. A rate can include cases from earlier years.",
+      paste0("Homicide is left out because ", few_homicide, " of these agencies reported fewer than ", min_rate_reported, " homicides.",
+             if (any_few) paste0(" Gray rates come from fewer than ", min_rate_reported, " incidents.") else ""),
       source = paste0("FBI Uniform Crime Reporting Program, agency crime and clearance data, ", agency_year, ".")
     )
   ) +
@@ -937,16 +989,28 @@ offense_grid <- ggplot(filter(agency_offense, !is.na(rate)), aes(rate, label)) +
         panel.grid.major.x = element_blank(),
         axis.line.x = element_blank(), axis.ticks.x = element_blank(),
         axis.text.y = element_text(color = site_colors[["text"]], size = wa_name_size),
-        panel.spacing.x = unit(1.2, "lines"),
+        plot.subtitle = ggtext::element_markdown(color = site_colors[["muted"]], size = 12.5, margin = margin(b = 12)),
+        panel.spacing.x = unit(1.6, "lines"),
         plot.margin = margin(14, 20, 10, 14))
 save_wa(offense_grid, "wa-agency-solve-rates-by-offense", height = 6.4)
 offense_grid
 
-homicide_rows <- filter(agency_offense, offense == "Homicide", !few, !is.na(rate))
+offense_below <- agency_offense |>
+  filter(!is.na(rate)) |>
+  group_by(offense, state_rate) |>
+  summarise(n_below = sum(side == "below"), n = n(), low = min(rate), high = max(rate), .groups = "drop") |>
+  arrange(desc(state_rate))
 ```
 
-- **Homicide, agencies with `r min_rate_reported` or more:**
-  `r if (nrow(homicide_rows)) knitr::combine_words(paste0(homicide_rows$label, " ", pct_fmt(homicide_rows$rate))) else "none"`.
+```{r}
+#| label: wa-agency-solve-rates-by-offense-key-numbers
+#| results: asis
+for (i in seq_len(nrow(offense_below))) {
+  r <- offense_below[i, ]
+  cat("- **", r$offense, ":** statewide ", pct_fmt(r$state_rate), "; the 10 largest agencies range from ",
+      pct_fmt(r$low), " to ", pct_fmt(r$high), ", and ", r$n_below, " of ", r$n, " are below the state rate.\n", sep = "")
+}
+```
 
 ## Solve rates by county
 
@@ -991,6 +1055,26 @@ county_points <- county_map_data |>
 inside_labels <- filter(county_points, is.na(label_x))
 callout_labels <- filter(county_points, !is.na(label_x))
 
+### major cities to orient readers, projected into the map's units with its
+### highcharts transform; dx, dy and hjust place each name clear of the rates
+cities <- tribble(
+  ~city,         ~county,     ~lon,      ~lat,    ~dx,  ~dy, ~hjust,
+  "Seattle",     "King",      -122.3321, 47.6062,    0,  190,    0.5,
+  "Tacoma",      "Pierce",    -122.4443, 47.2529, -110,    0,      1,
+  "Olympia",     "Thurston",  -122.9007, 47.0379, -110,    0,      1,
+  "Vancouver",   "Clark",     -122.6615, 45.6387, -110,    0,      1,
+  "Yakima",      "Yakima",    -120.5059, 46.6021,  110,    0,      0,
+  "Tri-Cities",  "Benton",    -119.1372, 46.2112,    0,  190,    0.5,
+  "Spokane",     "Spokane",   -117.4260, 47.6588,    0,  190,    0.5
+)
+map_transform <- wa_map[["hc-transform"]]$default
+city_xy <- sf::sf_project("EPSG:4326", map_transform$crs, cbind(cities$lon, cities$lat))
+cities <- mutate(cities,
+  x = (city_xy[, 1] - map_transform$xoffset) * map_transform$scale * map_transform$jsonres + map_transform$jsonmarginX,
+  y = (city_xy[, 2] - map_transform$yoffset) * map_transform$scale * map_transform$jsonres + map_transform$jsonmarginY)
+city_county <- counties_sf$name[unlist(sf::st_intersects(sf::st_as_sf(cities, coords = c("x", "y")), counties_sf))]
+if (!identical(city_county, cities$county)) stop("A city marker falls outside its county on the Washington map", call. = FALSE)
+
 county_chart <- ggplot(county_map_data) +
   geom_sf(aes(fill = class), color = site_colors[["text"]], linewidth = 0.2) +
   geom_text(data = inside_labels, aes(x, y, label = paste0(rate, "%"), color = dark),
@@ -1001,6 +1085,10 @@ county_chart <- ggplot(county_map_data) +
   geom_text(data = callout_labels, aes(label_x, label_y, label = paste0(rate, "%"), hjust = hjust),
             vjust = if_else(callout_labels$hjust == 0.5, -0.4, 0.5), nudge_x = if_else(callout_labels$hjust == 1, -80, 0),
             family = chart_font, fontface = "bold", size = 2.6, color = site_colors[["text"]]) +
+  geom_point(data = cities, aes(x, y), shape = 21, size = 1.8, stroke = 0.6, fill = site_colors[["text"]], color = "white") +
+  geom_label(data = cities, aes(x + dx, y + dy, label = city, hjust = hjust), family = chart_font, size = 2.6,
+             color = site_colors[["text"]], fill = "white", linewidth = 0, label.padding = unit(0.08, "lines"),
+             label.r = unit(0.05, "lines")) +
   scale_fill_manual(values = county_fill, drop = FALSE, name = NULL,
                     guide = guide_legend(nrow = 1, override.aes = list(color = site_colors[["border"]]))) +
   scale_color_manual(values = c(`TRUE` = "white", `FALSE` = site_colors[["text"]]), guide = "none") +
@@ -1012,6 +1100,7 @@ county_chart <- ggplot(county_map_data) +
     caption = slide_caption(
       "Each county's rate pools the agencies in it; agencies spanning counties count in the county with most of their residents.",
       "Counties with fewer than 25 violent crimes reported show no rate. Agencies with incomplete data are left out.",
+      "Dots mark major cities.",
       source = paste0("FBI Uniform Crime Reporting Program, agency crime and clearance data, ", agency_year, "."),
       ### the fixed-shape map leaves the caption narrower than the slide
       width = 130

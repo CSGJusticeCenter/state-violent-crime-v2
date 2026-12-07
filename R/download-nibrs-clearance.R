@@ -5,21 +5,16 @@
 # Writes one row per agency and offense, plus a total_label row for all
 # violent crime. Each incident counts once, under its most serious offense
 # (nibrs_top_offense() in R/page-data.R), so the offense rows sum to the total.
-# Downloads each state's file to Public_Data_Library on first run, which takes a
-# while; later runs read the saved files. Needs data/agency_table.rds and
-# data/agency_offense_table.rds from R/01-prep-agency-county-data.R.
+# Downloads each state's file to Public_Data_Library on first run, through
+# nibrs_zip() in R/page-data.R, which takes a while; later runs read the saved files.
+# Needs data/agency_table.rds and data/agency_offense_table.rds from
+# R/01-prep-agency-county-data.R.
 
 library(tidyverse)
 source("R/page-data.R")
 
 nibrs_year <- 2025
 destination <- sprintf("data/nibrs_clearance_%d.csv", nibrs_year)
-
-# the Crime Data Explorer's downloads page links each file through this
-# endpoint, which answers with a short-lived link; no API key needed
-signed_url_endpoint <- "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key="
-
-nibrs_dir <- jr_data_path("raw", "fbi", "nibrs", "incident", nibrs_year)
 
 # large agencies from the site's agency tables, as on the agency-level page,
 # of any agency type, leaving out the states without reliable clearance data
@@ -33,42 +28,13 @@ large_agencies <- agency_table |>
   select(ori, agency_name, state_abbr, agency_type, population)
 nibrs_states <- sort(unique(large_agencies$state_abbr))
 
-# path to one state's zip, downloaded if it isn't there yet
-nibrs_zip <- function(state) {
-  path <- file.path(nibrs_dir, sprintf("%s-%d.zip", state, nibrs_year))
-  if (file.exists(path)) return(path)
-
-  key <- sprintf("nibrs/incident/%d/%s-%d.zip", nibrs_year, state, nibrs_year)
-  link <- jsonlite::fromJSON(paste0(signed_url_endpoint, key))[[key]]
-  if (is.null(link)) stop("The Crime Data Explorer has no file for ", key)
-  dir.create(nibrs_dir, recursive = TRUE, showWarnings = FALSE)
-  # download to a temporary name so an interrupted download is not kept
-  partial <- paste0(path, ".part")
-  download.file(link, partial, mode = "wb", quiet = TRUE)
-  file.rename(partial, path)
-  path
-}
-
-# the given columns of one table from a state's zip, as text; table and
-# column names can differ in case between states, so both match without case
-read_nibrs_table <- function(zip, table, columns) {
-  files <- unzip(zip, list = TRUE)$Name
-  file <- files[tolower(basename(files)) == tolower(paste0(table, ".csv"))]
-  if (length(file) != 1) stop(basename(zip), " has no ", table, ".csv")
-  exdir <- file.path(tempdir(), basename(zip))
-  path <- unzip(zip, files = file, exdir = exdir)
-  on.exit(unlink(path))
-  read_csv(path, col_types = cols(.default = "c"), col_select = all_of(columns),
-           name_repair = tolower, progress = FALSE)
-}
-
 # one row per violent incident of the large agencies in a state, with its
 # offense, outcome and exceptional clearance reason; an incident with an
 # arrest counts as cleared by arrest, since NIBRS allows an exceptional
 # clearance only without one
 violent_incidents <- function(state) {
   message(state, ": reading")
-  zip <- nibrs_zip(state)
+  zip <- nibrs_zip(state, nibrs_year)
   agencies <- read_nibrs_table(zip, "agencies", c("agency_id", "ori")) |>
     filter(ori %in% large_agencies$ori)
   incidents <- read_nibrs_table(zip, "NIBRS_incident",

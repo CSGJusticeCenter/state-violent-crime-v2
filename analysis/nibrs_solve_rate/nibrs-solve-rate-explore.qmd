@@ -1,0 +1,508 @@
+---
+title: "Solve rates by victim–offender relationship, NIBRS 2025"
+format:
+  html:
+    embed-resources: true
+    toc: true
+    toc-depth: 2
+execute:
+  echo: false
+  warning: false
+  message: false
+fig-width: 10
+fig-height: 5.6
+---
+
+<!--
+how to use this file
+
+- build the data first, from the project root:
+  Rscript analysis/nibrs_solve_rate/01-prep-nibrs-relationship.R
+- then render from the project root:
+  quarto::quarto_render("analysis/nibrs_solve_rate/nibrs-solve-rate-explore.qmd")
+- each chart is also saved to analysis/nibrs_solve_rate/png/, with a -no-caption copy
+-->
+
+Are crimes solved more often when the victim knows the offender? This exploration uses the FBI's
+2025 incident-level NIBRS files, which record how each victim was related to each offender. It
+starts with the nation and then looks at how states differ.
+
+```{r}
+#| label: setup
+### quarto runs chunks from this file's folder, so point them at the project root
+knitr::opts_knit$set(root.dir = normalizePath("../.."))
+```
+
+```{r}
+#| label: shared-data
+library(tidyverse)
+library(scales)
+
+source("R/page-data.R")
+source("analysis/marshall_requests/helpers.R")
+source("analysis/nibrs_solve_rate/helpers.R")
+
+save_nibrs <- \(plot, name, ...) save_slide(plot, name, ..., dir = nibrs_png_dir)
+nibrs_source <- paste0("FBI National Incident-Based Reporting System (NIBRS), ", nibrs_year, ".")
+pct <- \(x, accuracy = 1) percent(x, accuracy = accuracy)
+fmt_n <- \(x) comma(round(x))
+
+### known offenders in blues, strangers in teal, the unknowns in grays
+relationship_colors <- c(
+  `Intimate partner` = site_colors[["navy"]],
+  Family = site_colors[["blue"]],
+  `Other known` = site_colors[["slate"]],
+  Stranger = site_colors[["dark_teal"]],
+  Unknown = site_colors[["gray_mid"]],
+  `Victim was offender` = site_colors[["light_orange"]],
+  `Not recorded` = site_colors[["gray_light"]]
+)
+outcome_colors <- c(Arrest = site_colors[["navy"]], `Exceptional means` = site_colors[["slate"]])
+
+victims <- read_csv(relationship_path, show_col_types = FALSE) |>
+  mutate(offense = factor(offense, index_offenses),
+         relationship = factor(relationship, relationship_levels),
+         crime_cat = factor(if_else(offense %in% violent_offenses, "Violent", "Property"), c("Violent", "Property")))
+coverage <- read_csv(coverage_path, show_col_types = FALSE)
+victim_types <- read_csv(victim_type_path, show_col_types = FALSE)
+
+### solve rates leave out states without reliable clearance data, as on the site
+excluded_abbr <- csgjcr::csg_state_convert(states_to_exclude_from_solved_rate_viz, from = "name", "abbr")
+solve_victims <- filter(victims, !state_abbr %in% excluded_abbr)
+
+### victims, solved victims and rates for any grouping
+solve_summary <- function(df, ...) {
+  df |>
+    summarize(victims = sum(n_victims),
+              arrest = sum(n_victims[outcome == "arrest"]),
+              exceptional = sum(n_victims[outcome == "exceptional"]),
+              .by = c(...)) |>
+    mutate(solved = arrest + exceptional, rate = solved / victims,
+           arrest_rate = arrest / victims, exceptional_rate = exceptional / victims)
+}
+```
+
+## Data and coverage
+
+```{r}
+#| label: coverage-numbers
+us_pop <- sum(coverage$state_population)
+us_covered <- sum(coverage$full_year_population)
+no_file <- filter(coverage, !nibrs_file)
+low_cover <- filter(coverage, nibrs_file, coverage < 0.5)
+```
+
+- **Source:** each state's 2025 NIBRS incident file from the FBI Crime Data Explorer, read by
+  `01-prep-nibrs-relationship.R` into `data/nibrs_relationship_2025.csv`.
+- **Agencies:** those reporting all 12 months of 2025, which serve `r pct(us_covered / us_pop)` of
+  the U.S. population (`r fmt_n(us_covered)` of `r fmt_n(us_pop)`). National figures pool these
+  agencies. They are not national estimates.
+- **Unit:** victims who are people (individuals and law enforcement officers), each under the most
+  serious index crime against them. One incident can have several victims.
+- **Relationship:** the closest of a victim's relationships to the offenders: intimate partner,
+  then family, other known, stranger and unknown. "Victim was offender" marks mutual fights and
+  counts only when it's the only relationship.
+- **Solved:** the incident was cleared by an arrest or by exceptional means, as on the site, as
+  of the FBI's data freeze. Exceptional means include a victim who declines to cooperate, which is
+  more common when the offender is known, so the charts split the two.
+- **Property crimes:** NIBRS requires a relationship only for crimes against persons and robbery.
+  Some agencies also report it for property crimes, so many property victims show "Not recorded".
+  Property relationships likely lean toward cases where an offender was identified.
+- **Left out of solve rates:** `r knitr::combine_words(states_to_exclude_from_solved_rate_viz)`,
+  as on the site.
+`r if (nrow(no_file)) paste0("- **No NIBRS file:** ", knitr::combine_words(no_file$state_name), ".") else ""`
+`r if (nrow(low_cover)) paste0("- **Under half the population covered:** ", knitr::combine_words(paste0(low_cover$state_name, " (", pct(low_cover$coverage), ")")), ".") else ""`
+
+```{r}
+#| label: victim-types
+person_share <- victim_types |>
+  summarize(people = sum(n_victims[person]), all = sum(n_victims), .by = offense) |>
+  mutate(share = people / all, offense = factor(offense, index_offenses)) |>
+  arrange(offense)
+```
+
+**Victims who are people**, as a share of all index crime victims (the rest are businesses,
+governments and the like, with no relationship):
+`r paste0(person_share$offense, " ", pct(person_share$share), collapse = "; ")`.
+
+## Who victims knew
+
+```{r}
+#| label: us-relationship-mix
+#| fig-height: 6
+mix <- victims |>
+  summarize(n = sum(n_victims), .by = c(crime_cat, offense, relationship)) |>
+  mutate(share = n / sum(n), .by = offense) |>
+  ### most serious offense at the top
+  mutate(offense = fct_rev(offense))
+
+mix_chart <- ggplot(mix, aes(share, offense, fill = relationship, group = relationship)) +
+  geom_col(width = 0.7, position = position_stack(reverse = TRUE)) +
+  ### every segment gets a label, blank under 7%, so labels stack like the bars
+  geom_text(aes(label = if_else(share >= 0.07, pct(share), ""),
+                color = relationship %in% c("Intimate partner", "Family")),
+            position = position_stack(vjust = 0.5, reverse = TRUE),
+            family = chart_font, fontface = "bold", size = 3.3) +
+  facet_grid(crime_cat ~ ., scales = "free_y", space = "free_y") +
+  scale_fill_manual(values = relationship_colors, name = NULL,
+                    guide = guide_legend(nrow = 1, reverse = FALSE)) +
+  scale_color_manual(values = c(`TRUE` = "white", `FALSE` = site_colors[["text"]]), guide = "none") +
+  scale_x_continuous(labels = percent, expand = expansion(0)) +
+  labs(
+    title = paste0("Victims' Relationship to the Offender, by Index Crime, ", nibrs_year),
+    x = NULL, y = NULL,
+    caption = slide_caption(
+      "Share of victims who are people, by their closest relationship to any offender. Agencies reporting all 12 months to NIBRS.",
+      "NIBRS requires a relationship only for violent crimes, so many property victims have none recorded.",
+      source = nibrs_source
+    )
+  ) +
+  theme_slide() +
+  theme(legend.position = "top", legend.justification = "left",
+        legend.text = element_text(size = 10.5, color = site_colors[["text"]]),
+        axis.text.y = element_text(color = site_colors[["text"]], size = 11.5),
+        panel.grid.major.y = element_blank(),
+        strip.text.y = element_text(angle = 0, hjust = 0),
+        axis.line.x = element_blank(), axis.ticks.x = element_blank())
+save_nibrs(mix_chart, "us-relationship-mix", height = 6)
+mix_chart
+
+known_share <- mix |>
+  summarize(known = sum(share[relationship %in% known_groups]),
+            stranger = sum(share[relationship == "Stranger"]),
+            unknown = sum(share[relationship %in% c("Unknown", "Not recorded")]), .by = offense) |>
+  mutate(offense = factor(offense, index_offenses)) |>
+  arrange(offense)
+```
+
+```{r}
+#| label: us-relationship-mix-key-numbers
+#| results: asis
+for (i in seq_len(nrow(known_share))) {
+  r <- known_share[i, ]
+  cat("- **", as.character(r$offense), ":** ", pct(r$known), " knew the offender, ", pct(r$stranger),
+      " a stranger, ", pct(r$unknown), " unknown or not recorded.\n", sep = "")
+}
+```
+
+## Solve rates by relationship
+
+```{r}
+#| label: us-solve-by-relationship
+#| fig-height: 7
+### the mutual-fight group is too small to read here. violent victims with no
+### relationship recorded are mostly in incidents with no offender information,
+### and none were solved, so their 0% says more about recording than solving
+violent_not_recorded <- solve_victims |>
+  filter(offense %in% violent_offenses) |>
+  summarize(share = sum(n_victims[relationship == not_recorded]) / sum(n_victims),
+            solved = sum(n_victims[relationship == not_recorded & outcome != "not_cleared"]))
+solve_rel <- solve_victims |>
+  filter(relationship != "Victim was offender",
+         !(offense %in% violent_offenses & relationship == not_recorded)) |>
+  solve_summary(offense, relationship) |>
+  mutate(relationship = fct_rev(fct_drop(relationship)))
+solve_long <- solve_rel |>
+  select(offense, relationship, Arrest = arrest_rate, `Exceptional means` = exceptional_rate) |>
+  pivot_longer(c(Arrest, `Exceptional means`), names_to = "outcome", values_to = "rate") |>
+  mutate(outcome = factor(outcome, rev(names(outcome_colors))))
+violent_note <- tibble(offense = factor(violent_offenses, levels(solve_rel$offense)),
+                       relationship = factor(not_recorded, levels(solve_rel$relationship)))
+
+solve_chart <- ggplot(solve_long, aes(rate, relationship, fill = outcome)) +
+  geom_col(width = 0.7) +
+  slide_text(data = solve_rel, aes(rate, relationship, label = pct(rate)), inherit.aes = FALSE,
+             hjust = -0.15, size = 3.2, fontface = "bold", color = site_colors[["text"]]) +
+  ### violent panels keep the not-recorded row, saying why it has no bar
+  slide_text(data = violent_note, aes(0, relationship, label = "None solved; see note"), inherit.aes = FALSE,
+             hjust = 0, size = 3, fontface = "italic", color = site_colors[["muted"]]) +
+  facet_wrap(~offense, ncol = 4) +
+  scale_fill_manual(values = outcome_colors, breaks = names(outcome_colors), name = NULL) +
+  scale_x_continuous(labels = percent, breaks = c(0, 0.5, 1), limits = c(0, 1.12), expand = expansion(0)) +
+  labs(
+    title = paste0("Share of Victims Whose Case Was Solved, by Relationship to the Offender, ", nibrs_year),
+    x = NULL, y = NULL,
+    caption = slide_caption(
+      "Solved means the incident was cleared by an arrest or by exceptional means (for example, the victim declined to cooperate or the offender died).",
+      paste0("Agencies reporting all 12 months to NIBRS, leaving out ", knitr::combine_words(states_to_exclude_from_solved_rate_viz), "."),
+      "Mutual fights (victim was also an offender) are left out.",
+      paste0("So are the ", pct(violent_not_recorded$share), " of violent crime victims with no relationship recorded, mostly in incidents with no offender information,",
+             if (violent_not_recorded$solved == 0) " none of them solved." else "."),
+      source = nibrs_source
+    )
+  ) +
+  theme_slide() +
+  theme(legend.position = "top", legend.justification = "left",
+        legend.text = element_text(size = 10.5, color = site_colors[["text"]]),
+        axis.text.y = element_text(color = site_colors[["text"]], size = 10),
+        panel.grid.major.y = element_blank(),
+        panel.grid.major.x = element_line(color = site_colors[["grid"]], linewidth = 0.3),
+        axis.line.x = element_blank(), axis.ticks.x = element_blank(),
+        panel.spacing.x = unit(1.2, "lines"), panel.spacing.y = unit(1, "lines"))
+save_nibrs(solve_chart, "us-solve-by-relationship", height = 7)
+solve_chart
+```
+
+```{r}
+#| label: us-solve-by-relationship-key-numbers
+#| results: asis
+rel_wide <- solve_rel |>
+  select(offense, relationship, rate) |>
+  pivot_wider(names_from = relationship, values_from = rate)
+for (i in seq_len(nrow(rel_wide))) {
+  r <- rel_wide[i, ]
+  cat("- **", as.character(r$offense), ":** intimate partner ", pct(r$`Intimate partner`), ", family ",
+      pct(r$Family), ", other known ", pct(r$`Other known`), ", stranger ", pct(r$Stranger),
+      ", unknown ", pct(r$Unknown), ".\n", sep = "")
+}
+```
+
+## Known offender vs. stranger
+
+```{r}
+#| label: us-known-vs-stranger
+#| fig-height: 5.8
+### known pools intimate partners, family and other known offenders
+known_stranger <- solve_victims |>
+  filter(relationship %in% c(known_groups, "Stranger")) |>
+  mutate(group = if_else(relationship == "Stranger", "Stranger", "Known offender")) |>
+  solve_summary(offense, group) |>
+  select(offense, group, `Any clearance` = rate, `Arrest only` = arrest_rate) |>
+  pivot_longer(c(`Any clearance`, `Arrest only`), names_to = "measure", values_to = "rate") |>
+  mutate(offense = fct_rev(offense))
+gap_colors <- c(`Known offender` = site_colors[["navy"]], Stranger = site_colors[["dark_teal"]])
+
+gap_chart <- ggplot(known_stranger, aes(rate, offense)) +
+  geom_line(aes(group = offense), color = site_colors[["border"]], linewidth = 2) +
+  geom_point(aes(color = group), size = 3.6) +
+  slide_text(aes(label = pct(rate), color = group,
+                 hjust = if_else(rate == ave(rate, offense, measure, FUN = max), -0.35, 1.35)),
+             size = 3.3, fontface = "bold") +
+  facet_wrap(~measure) +
+  scale_color_manual(values = gap_colors, name = NULL) +
+  scale_x_continuous(labels = percent, limits = c(0, 1), breaks = c(0, 0.5, 1),
+                     expand = expansion(mult = 0.08)) +
+  labs(
+    title = paste0("Solve Rates When Victims Knew the Offender vs. Strangers, ", nibrs_year),
+    x = NULL, y = NULL,
+    caption = slide_caption(
+      "Known offenders are intimate partners, family members and other people the victim knew. Any clearance is by arrest or exceptional means.",
+      paste0("Agencies reporting all 12 months to NIBRS, leaving out ", knitr::combine_words(states_to_exclude_from_solved_rate_viz), "."),
+      source = nibrs_source
+    )
+  ) +
+  theme_slide() +
+  theme(legend.position = "top", legend.justification = "left",
+        legend.text = element_text(size = 11, color = site_colors[["text"]]),
+        axis.text.y = element_text(color = site_colors[["text"]], size = 11.5),
+        panel.grid.major.y = element_line(color = site_colors[["grid"]], linewidth = 0.3),
+        axis.line.x = element_blank(), axis.ticks.x = element_blank(),
+        panel.spacing.x = unit(2, "lines"))
+save_nibrs(gap_chart, "us-known-vs-stranger", height = 5.8)
+gap_chart
+```
+
+```{r}
+#| label: us-known-vs-stranger-key-numbers
+#| results: asis
+gap_wide <- known_stranger |>
+  pivot_wider(names_from = c(measure, group), values_from = rate) |>
+  mutate(offense = factor(offense, index_offenses)) |>
+  arrange(offense)
+for (i in seq_len(nrow(gap_wide))) {
+  r <- gap_wide[i, ]
+  cat("- **", as.character(r$offense), ":** ", pct(r$`Any clearance_Known offender`), " solved with a known offender vs. ",
+      pct(r$`Any clearance_Stranger`), " with a stranger; by arrest, ", pct(r$`Arrest only_Known offender`),
+      " vs. ", pct(r$`Arrest only_Stranger`), ".\n", sep = "")
+}
+```
+
+## When the relationship is unknown
+
+A relationship is often unknown because no one has identified the offender, which is also why the
+case is unsolved. So low solve rates among "unknown" victims are partly a result of the case going
+unsolved, not a cause. For violent crimes this is starkest among victims with no relationship
+recorded at all: they are mostly in incidents whose only offender record is "unknown", and none of
+them were solved.
+
+```{r}
+#| label: us-unknown
+#| fig-height: 5.4
+unknown <- solve_victims |>
+  mutate(group = if_else(relationship %in% c("Unknown", "Not recorded"), "Unknown or not recorded", "Relationship known")) |>
+  solve_summary(offense, group) |>
+  mutate(share = victims / sum(victims), .by = offense) |>
+  filter(group == "Unknown or not recorded") |>
+  select(offense, `Share of victims` = share, `Solve rate` = rate) |>
+  pivot_longer(-offense, names_to = "measure", values_to = "value") |>
+  mutate(offense = fct_rev(offense))
+
+unknown_chart <- ggplot(unknown, aes(value, offense)) +
+  geom_col(width = 0.6, fill = site_colors[["gray_mid"]]) +
+  slide_text(aes(label = pct(value)), hjust = -0.15, size = 3.4, fontface = "bold", color = site_colors[["text"]]) +
+  facet_wrap(~measure) +
+  scale_x_continuous(labels = percent, limits = c(0, 1.1), breaks = c(0, 0.5, 1), expand = expansion(0)) +
+  labs(
+    title = paste0("Victims Whose Relationship to the Offender Is Unknown or Not Recorded, ", nibrs_year),
+    x = NULL, y = NULL,
+    caption = slide_caption(
+      "Unknown includes victims whose relationship the agency reported as unknown and those with none recorded.",
+      paste0("Agencies reporting all 12 months to NIBRS, leaving out ", knitr::combine_words(states_to_exclude_from_solved_rate_viz), "."),
+      source = nibrs_source
+    )
+  ) +
+  theme_slide() +
+  theme(axis.text.y = element_text(color = site_colors[["text"]], size = 11.5),
+        panel.grid.major.y = element_blank(),
+        panel.grid.major.x = element_line(color = site_colors[["grid"]], linewidth = 0.3),
+        axis.line.x = element_blank(), axis.ticks.x = element_blank(),
+        panel.spacing.x = unit(2, "lines"))
+save_nibrs(unknown_chart, "us-unknown", height = 5.4)
+unknown_chart
+```
+
+## States: a first look
+
+```{r}
+#| label: state-settings
+state_min_coverage <- 0.5
+state_min_victims <- 100
+state_offense <- "Aggravated assault"
+```
+
+State figures pool each state's full-year NIBRS agencies, so they speak for those agencies, not
+the whole state. The charts use aggravated assault, the most common violent crime, and show
+states where full-year agencies serve at least `r pct(state_min_coverage)` of residents and
+each group has at least `r state_min_victims` victims.
+
+```{r}
+#| label: state-coverage
+#| fig-height: 9
+coverage_chart <- coverage |>
+  mutate(state_name = fct_reorder(state_name, coverage),
+         shown = coverage >= state_min_coverage) |>
+  ggplot(aes(coverage, state_name, color = shown)) +
+  geom_vline(xintercept = state_min_coverage, color = site_colors[["text"]], linetype = "22") +
+  geom_segment(aes(x = 0, xend = coverage), linewidth = 0.6) +
+  geom_point(size = 2.2) +
+  scale_color_manual(values = c(`TRUE` = site_colors[["navy"]], `FALSE` = site_colors[["baseline"]]), guide = "none") +
+  scale_x_continuous(labels = percent, limits = c(0, NA), expand = expansion(mult = c(0, 0.05))) +
+  labs(
+    title = paste0("Share of Residents Served by Agencies Reporting All of ", nibrs_year, " to NIBRS"),
+    x = NULL, y = NULL,
+    caption = slide_caption(
+      paste0("Agency populations as the FBI reports them, against Census state population estimates. States below ",
+             pct(state_min_coverage), " are gray and left out of the state charts."),
+      source = paste(nibrs_source, "U.S. Census Bureau, population estimates.")
+    )
+  ) +
+  theme_slide() +
+  theme(axis.text.y = element_text(color = site_colors[["text"]], size = 8.5),
+        panel.grid.major.y = element_blank(),
+        panel.grid.major.x = element_line(color = site_colors[["grid"]], linewidth = 0.3),
+        axis.line.x = element_blank(), axis.ticks.x = element_blank())
+save_nibrs(coverage_chart, "state-coverage", height = 9)
+coverage_chart
+```
+
+```{r}
+#| label: state-known-vs-stranger
+#| fig-height: 9
+state_gap <- solve_victims |>
+  filter(offense == state_offense, relationship %in% c(known_groups, "Stranger")) |>
+  mutate(group = if_else(relationship == "Stranger", "Stranger", "Known offender")) |>
+  solve_summary(state_abbr, group) |>
+  left_join(select(coverage, state_abbr, state_name, coverage), by = "state_abbr") |>
+  filter(coverage >= state_min_coverage) |>
+  filter(all(victims >= state_min_victims) && n() == 2, .by = state_abbr) |>
+  mutate(gap = rate[group == "Known offender"] - rate[group == "Stranger"], .by = state_abbr) |>
+  mutate(state_name = fct_reorder(state_name, gap))
+us_gap <- solve_victims |>
+  filter(offense == state_offense, relationship %in% c(known_groups, "Stranger")) |>
+  mutate(group = if_else(relationship == "Stranger", "Stranger", "Known offender")) |>
+  solve_summary(group)
+
+state_gap_chart <- ggplot(state_gap, aes(rate, state_name)) +
+  geom_line(aes(group = state_name), color = site_colors[["border"]], linewidth = 1.6) +
+  geom_point(aes(color = group), size = 2.6) +
+  scale_color_manual(values = gap_colors, name = NULL) +
+  scale_x_continuous(labels = percent, limits = c(0, 1), breaks = seq(0, 1, 0.25)) +
+  labs(
+    title = paste0("Aggravated Assault Solve Rates, Known Offender vs. Stranger, by State, ", nibrs_year),
+    subtitle = paste0("Sorted by the gap, largest at the top. U.S.: ",
+                      pct(us_gap$rate[us_gap$group == "Known offender"]), " known vs. ",
+                      pct(us_gap$rate[us_gap$group == "Stranger"]), " stranger"),
+    x = NULL, y = NULL,
+    caption = slide_caption(
+      paste0("States where agencies reporting all 12 months to NIBRS serve at least ", pct(state_min_coverage),
+             " of residents and each group has at least ", state_min_victims, " victims."),
+      "Solved means cleared by arrest or exceptional means.",
+      source = nibrs_source
+    )
+  ) +
+  theme_slide() +
+  theme(legend.position = "top", legend.justification = "left",
+        legend.text = element_text(size = 11, color = site_colors[["text"]]),
+        axis.text.y = element_text(color = site_colors[["text"]], size = 9),
+        panel.grid.major.y = element_line(color = site_colors[["grid"]], linewidth = 0.3),
+        axis.line.x = element_blank(), axis.ticks.x = element_blank())
+save_nibrs(state_gap_chart, "state-known-vs-stranger", height = 9)
+state_gap_chart
+
+gap_range <- state_gap |>
+  distinct(state_name, gap) |>
+  arrange(desc(gap))
+```
+
+- **States shown:** `r nrow(gap_range)`.
+- **Largest gap:** `r gap_range$state_name[1]`, `r number(100 * gap_range$gap[1], accuracy = 1)` points.
+- **Smallest gap:** `r last(gap_range$state_name)`, `r number(100 * last(gap_range$gap), accuracy = 1)` points.
+
+```{r}
+#| label: state-unknown
+#| fig-height: 9
+### a high unknown share can be a reporting habit as much as a real difference
+state_unknown <- victims |>
+  filter(offense == state_offense) |>
+  summarize(victims = sum(n_victims),
+            unknown = sum(n_victims[relationship %in% c("Unknown", "Not recorded")]), .by = state_abbr) |>
+  mutate(share = unknown / victims) |>
+  left_join(select(coverage, state_abbr, state_name, coverage), by = "state_abbr") |>
+  filter(coverage >= state_min_coverage) |>
+  mutate(state_name = fct_reorder(state_name, share))
+us_unknown <- with(filter(victims, offense == state_offense),
+                   sum(n_victims[relationship %in% c("Unknown", "Not recorded")]) / sum(n_victims))
+
+state_unknown_chart <- ggplot(state_unknown, aes(share, state_name)) +
+  geom_col(width = 0.65, fill = site_colors[["gray_mid"]]) +
+  geom_vline(xintercept = us_unknown, color = site_colors[["text"]], linetype = "22") +
+  slide_text(aes(label = pct(share)), hjust = -0.2, size = 2.8, color = site_colors[["text"]]) +
+  scale_x_continuous(labels = percent, limits = c(0, NA), expand = expansion(mult = c(0, 0.08))) +
+  labs(
+    title = paste0("Aggravated Assault Victims With an Unknown Relationship, by State, ", nibrs_year),
+    subtitle = paste0("Dashed line: all states, ", pct(us_unknown)),
+    x = NULL, y = NULL,
+    caption = slide_caption(
+      paste0("Unknown includes relationships reported as unknown and none recorded. States where agencies reporting all 12 months to NIBRS serve at least ",
+             pct(state_min_coverage), " of residents."),
+      source = nibrs_source
+    )
+  ) +
+  theme_slide() +
+  theme(axis.text.y = element_text(color = site_colors[["text"]], size = 9),
+        panel.grid.major.y = element_blank(),
+        panel.grid.major.x = element_line(color = site_colors[["grid"]], linewidth = 0.3),
+        axis.line.x = element_blank(), axis.ticks.x = element_blank())
+save_nibrs(state_unknown_chart, "state-unknown", height = 9)
+state_unknown_chart
+```
+
+## Ideas for the state section
+
+- **Small multiples of the main chart** for a handful of states chosen for contrast, such as the
+  largest and smallest gaps above, or states of interest to a project.
+- **The exceptional clearance share** of known-offender cases by state. Where exceptional
+  clearances carry the known-offender advantage, the gap reflects victims declining to cooperate
+  more than investigative success.
+- **Agency-level views** within one state, since the data keep each agency's ORI.
+- **Pooling 2023–2025** to steady homicide and rape by state, if a later pass needs them.
