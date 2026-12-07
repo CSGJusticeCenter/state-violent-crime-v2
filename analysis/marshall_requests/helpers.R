@@ -74,6 +74,14 @@ theme_slide <- function(base_size = 10) {
 ### change shows with room for labels. bar and area charts keep a zero baseline
 line_y_expand <- expansion(mult = c(0.4, 0.4))
 
+### bar and area charts' y axis: from zero to the first gridline at or above
+### max_value, so the axis never ends below the data
+zero_y_scale <- function(max_value, labels = comma, top = 0.04) {
+  breaks <- pretty(c(0, max_value))
+  scale_y_continuous(labels = labels, breaks = breaks, limits = c(0, max(breaks)),
+                     expand = expansion(mult = c(0, top)))
+}
+
 ### labels like 1.31M, 563K, 25.3K or 840, same as the site
 compact_label <- function(x) {
   case_when(
@@ -184,12 +192,65 @@ trend_panels <- function(df, colors, label_fn = count_or_rate, ncol = NULL, year
     theme(plot.margin = margin(14, 24, 10, 14), panel.spacing.x = unit(2.2, "lines"))
 }
 
+### one place against another: a line per geo in each panel, each ending in a
+### label with its last value and change since its first year. df needs year,
+### value, geo and panel; colors is a named vector by geo. end labels in a panel
+### are pushed apart when their values are close. change = "points" labels the
+### change in percentage points, for values that are themselves percents
+compare_panels <- function(df, colors, label_fn = count_or_rate, ncol = NULL, years = range(df$year),
+                           breaks = seq(5 * ceiling(years[1] / 5), years[2], 5),
+                           change = c("percent", "points"), label_gap = 0.2) {
+  change <- match.arg(change)
+  change_label <- if (change == "points") {
+    \(from, to) {
+      d <- round(to - from)
+      paste0(if_else(d > 0, "+", ""), d, if_else(abs(d) == 1, " pt", " pts"))
+    }
+  } else {
+    \(from, to) pct_label(pct_change(from, to))
+  }
+  df <- mutate(df, geo = factor(geo, levels = names(colors)))
+  ends <- df |>
+    filter(!is.na(value)) |>
+    arrange(year) |>
+    group_by(panel, geo) |>
+    summarise(year = last(year), change = change_label(first(value), last(value)), value = last(value),
+              .groups = "drop_last") |>
+    mutate(label = paste0(geo, ": ", label_fn(value), "\n", change),
+           label_y = value)
+  ### two labels closer than label_gap of the panel's range move apart around
+  ### their middle; short panels need a larger share
+  spread <- df |>
+    filter(!is.na(value)) |>
+    group_by(panel) |>
+    summarise(gap = label_gap * diff(range(value)), .groups = "drop")
+  ends <- ends |>
+    left_join(spread, by = "panel") |>
+    arrange(value, .by_group = TRUE) |>
+    mutate(label_y = if (n() == 2 && diff(value) < first(gap)) mean(value) + c(-1, 1) * first(gap) / 2 else value) |>
+    ungroup()
+  ggplot(df, aes(year, value, color = geo)) +
+    geom_line(linewidth = 1.1, na.rm = TRUE) +
+    geom_point(aes(fill = geo), shape = 21, size = 2, stroke = 0.6, color = "white", na.rm = TRUE) +
+    geom_text(data = ends, aes(y = label_y, label = label), hjust = 0, nudge_x = 0.6, lineheight = 0.95,
+              family = chart_font, fontface = "bold", size = 3.3) +
+    facet_wrap(~panel, scales = "free_y", ncol = ncol) +
+    scale_color_manual(values = colors) +
+    scale_fill_manual(values = colors) +
+    scale_x_continuous(breaks = breaks, expand = expansion(add = c(1, 0.25 * diff(years) + 1))) +
+    scale_y_continuous(labels = label_fn, expand = line_y_expand) +
+    coord_cartesian(clip = "off") +
+    labs(x = NULL, y = NULL) +
+    theme_slide() +
+    theme(plot.margin = margin(14, 24, 10, 14), panel.spacing.x = unit(2.2, "lines"))
+}
+
 ### save the pngs for the deck, sized for a 16:9 slide: one with the caption and
 ### one without (name-no-caption.png), for slides that put the notes elsewhere
-save_slide <- function(plot, name, width = 10, height = 5.6) {
-  dir.create(marshall_png_dir, showWarnings = FALSE)
+save_slide <- function(plot, name, width = 10, height = 5.6, dir = marshall_png_dir) {
+  dir.create(dir, recursive = TRUE, showWarnings = FALSE)
   save_png <- function(p, file) {
-    ggsave(file.path(marshall_png_dir, file), p,
+    ggsave(file.path(dir, file), p,
            width = width, height = height, dpi = 300, bg = "transparent", device = ragg::agg_png)
   }
   save_png(plot, paste0(name, ".png"))
@@ -205,6 +266,13 @@ read_us_population <- function() {
     filter(group == "Total") |>
     group_by(year) |>
     summarise(pop_total = sum(pop_total), pop_adult = sum(pop_adult), .groups = "drop")
+}
+
+### one state's population by year: total and adults
+read_state_population <- function(abbr) {
+  read_rds(jr_data_path("analysis", "census", "pep", "census_pep_state.rds")) |>
+    filter(group == "Total", as.character(state_abbr) == abbr) |>
+    select(year, pop_total, pop_adult)
 }
 
 ### non-hispanic white and black residents (race alone), u.s., from acs 5-year
@@ -240,10 +308,11 @@ violent_offenses <- c("Homicide", "Rape", "Robbery", "Aggravated assault")
 property_offenses <- c("Burglary", "Larceny", "Motor vehicle theft")
 
 ### u.s. crime rates per 100k, adding up the 50 states and dc from the fbi's
-### state estimates
-us_crime_rates <- function(from = first_year) {
+### state estimates; state (an abbreviation) gives that state's rates instead
+us_crime_rates <- function(from = first_year, state = NULL) {
   srs <- read_rds(jr_data_path("analysis", "fbi", "srs", "fbi_srs_estimated_crimes_state.rds")) |>
-    filter(indicator == "Incidents reported", year >= from)
+    filter(indicator == "Incidents reported", year >= from,
+           is.null(state) | as.character(state_abbr) %in% state)
   pop <- srs |>
     distinct(year, state_abbr, pop_total) |>
     group_by(year) |>
@@ -270,33 +339,38 @@ juvenile_ages <- c("Under 10", "Under 11", "10-12", "11-12", "13-14", "15", "16"
 
 ### every arrest number the slides use, one tidy row per year x offense x field
 ### x category; pulled once from the cde api and cached, since a full pull is
-### about 250 calls
-cde_cache_path <- file.path(marshall_data_dir, "cde-arrests-national.csv")
+### about 250 calls. geo is "national" or a state path such as "state/WA",
+### each with its own cache file
+cde_cache_path <- function(geo = "national") {
+  file.path(marshall_data_dir, paste0("cde-arrests-", tolower(gsub("/", "-", geo)), ".csv"))
+}
 
 ### only the offense-years missing from the cache are pulled, then added to it
-read_cde_arrests <- function(years, offenses = c("all", cde_violent_ids), refresh = FALSE) {
+read_cde_arrests <- function(years, offenses = c("all", cde_violent_ids), refresh = FALSE, geo = "national") {
+  cache <- cde_cache_path(geo)
   want <- expand_grid(year = years, offense = as.character(offenses))
-  cached <- if (file.exists(cde_cache_path) && !refresh) {
-    read_csv(cde_cache_path, show_col_types = FALSE, col_types = cols(offense = "c"))
+  cached <- if (file.exists(cache) && !refresh) {
+    read_csv(cache, show_col_types = FALSE, col_types = cols(offense = "c"))
   } else {
     tibble(year = numeric(), offense = character(), field = character(), category = character(), value = numeric())
   }
   missing <- anti_join(want, distinct(cached, year, offense), by = c("year", "offense"))
   if (nrow(missing) > 0) {
     new_rows <- missing |>
-      pmap(\(year, offense) cde_arrest_rows(offense, year)) |>
+      pmap(\(year, offense) cde_arrest_rows(offense, year, geo)) |>
       list_rbind()
     cached <- bind_rows(cached, new_rows)
     dir.create(marshall_data_dir, showWarnings = FALSE)
-    write_csv(cached, cde_cache_path)
+    write_csv(cached, cache)
   }
   semi_join(cached, want, by = c("year", "offense"))
 }
 
 ### one offense-year from the api, flattened; "all" also brings the share of
-### the population covered by reporting agencies
-cde_arrest_rows <- function(offense, year) {
-  totals <- cde_arrest_call(offense, year, "totals")
+### the population covered by reporting agencies. a state's coverage comes
+### first in the api's tooltips, ahead of the u.s.
+cde_arrest_rows <- function(offense, year, geo = "national") {
+  totals <- cde_arrest_call(offense, year, "totals", geo)
   flatten <- function(field) {
     x <- unlist(totals[[field]])
     if (length(x) == 0) return(NULL)
@@ -307,7 +381,7 @@ cde_arrest_rows <- function(offense, year) {
     flatten("Male Arrests By Age"), flatten("Female Arrests By Age")
   )
   if (offense == "all") {
-    counts <- cde_arrest_call(offense, year, "counts")
+    counts <- cde_arrest_call(offense, year, "counts", geo)
     coverage <- mean(unlist(counts$tooltips[["Percent of Population Coverage"]][[1]])) / 100
     out <- bind_rows(out, tibble(field = "Coverage", category = "Share of population covered", value = coverage))
   }
@@ -315,10 +389,10 @@ cde_arrest_rows <- function(offense, year) {
 }
 
 ### same key handling, retries and key masking as read_cde_summarized()
-cde_arrest_call <- function(offense, year, type, tries = 6) {
+cde_arrest_call <- function(offense, year, type, geo = "national", tries = 6) {
   url <- sprintf(
-    "https://api.usa.gov/crime/fbi/cde/arrest/national/%s?type=%s&from=01-%d&to=12-%d&API_KEY=%s",
-    offense, type, year, year, cde_api_key()
+    "https://api.usa.gov/crime/fbi/cde/arrest/%s/%s?type=%s&from=01-%d&to=12-%d&API_KEY=%s",
+    geo, offense, type, year, year, cde_api_key()
   )
   for (attempt in seq_len(tries)) {
     resp <- tryCatch(curl::curl_fetch_memory(url), error = function(e) e)
@@ -375,14 +449,16 @@ read_us_youth_population <- function() {
     distinct(year, .keep_all = TRUE)
 }
 
-### u.s. non-hispanic white and black residents (race alone), all ages, by year,
-### from the same census files
-read_us_race_population <- function() {
+### u.s. non-hispanic white and black residents (race alone) by year, from the
+### same census files; state_fips (e.g., 53, or several) sums those states
+### instead, and min_age = 18 counts adults only
+read_us_race_population <- function(state_fips = NULL, min_age = 0) {
   files <- c("sc-est2009-alldata6-all.csv", "sc-est2019-alldata6.csv", "sc-est2025-alldata6.csv")
   map(files, \(f) {
     read_csv(jr_data_path("raw", "census", "pep", f), show_col_types = FALSE,
-             col_select = c(SEX, ORIGIN, RACE, starts_with("POPESTIMATE"))) |>
-      filter(SEX == 0, ORIGIN == 1, RACE %in% 1:2) |>
+             col_select = c(STATE, SEX, ORIGIN, RACE, AGE, starts_with("POPESTIMATE"))) |>
+      filter(SEX == 0, ORIGIN == 1, RACE %in% 1:2, AGE >= min_age,
+             is.null(state_fips) | as.numeric(STATE) %in% state_fips) |>
       group_by(RACE) |>
       summarise(across(starts_with("POPESTIMATE"), sum)) |>
       pivot_longer(-RACE, names_to = "year", values_to = "pop",
@@ -445,6 +521,52 @@ read_nps <- function() {
     )
 }
 
+### prison admissions by race and hispanic origin from bjs's national corrections
+### reporting program, one row per state and year from `from` on. keeps only
+### states that report admissions with race every year with an unknown share
+### under max_unknown, so changes in who reports don't drive the trend. also
+### drops states whose hispanic share of admissions is under min_hispanic of
+### their hispanic share of adults (2016), since a state that doesn't record
+### ethnicity counts hispanic people as white; those are attr "dropped"
+read_ncrp_race_admissions <- function(from = 2012, max_unknown = 0.1, min_hispanic = 0.25) {
+  groups <- c(Total = "total", `Black, non-Hispanic` = "black", `White, non-Hispanic` = "white",
+              `Hispanic or Latino, any race` = "hispanic", Unknown = "unknown")
+  adm <- read_rds(jr_data_path("analysis", "bjs", "ncrp", "bjs_ncrp_state.rds")) |>
+    filter(indicator == "Prison admissions", year >= from, group %in% names(groups),
+           group_cat == "race_eth_det" | group == "Total") |>
+    transmute(year, state_abbr = as.character(state_abbr), state_fips = as.numeric(as.character(state_fips)),
+              group = groups[group], n) |>
+    pivot_wider(names_from = group, values_from = n) |>
+    group_by(state_abbr) |>
+    filter(n_distinct(year) == max(year) - from + 1,
+           all(!is.na(total) & !is.na(black) & !is.na(white) & coalesce(unknown / total, 1) < max_unknown)) |>
+    ungroup()
+  hispanic_adults <- read_csv(jr_data_path("raw", "census", "pep", "sc-est2019-alldata6.csv"), show_col_types = FALSE,
+                              col_select = c(STATE, SEX, ORIGIN, AGE, POPESTIMATE2016)) |>
+    filter(SEX == 0, AGE >= 18, ORIGIN %in% 1:2) |>
+    group_by(state_fips = as.numeric(STATE)) |>
+    summarise(pop_share = sum(POPESTIMATE2016[ORIGIN == 2]) / sum(POPESTIMATE2016))
+  hispanic_check <- adm |>
+    group_by(state_abbr, state_fips) |>
+    summarise(adm_share = sum(hispanic) / sum(total), .groups = "drop") |>
+    left_join(hispanic_adults, by = "state_fips") |>
+    mutate(ok = coalesce(adm_share / pop_share >= min_hispanic, FALSE))
+  kept <- filter(adm, state_abbr %in% hispanic_check$state_abbr[hispanic_check$ok])
+  attr(kept, "dropped") <- sort(hispanic_check$state_abbr[!hispanic_check$ok])
+  kept
+}
+
+### black-to-white prison admission rate ratio for the states in adm, with rates
+### per 100k adults; race_pop is read_us_race_population() for the same states
+admission_rate_ratio <- function(adm, race_pop) {
+  adm |>
+    group_by(year) |>
+    summarise(black = sum(black), white = sum(white), .groups = "drop") |>
+    inner_join(race_pop, by = "year") |>
+    mutate(black_rate = 1e5 * black / pop_black_nh, white_rate = 1e5 * white / pop_white_nh,
+           value = black_rate / white_rate)
+}
+
 ### prison admissions for probation and parole violations, by state, 2018-2023,
 ### from csg's more community, less confinement survey (in z_ARCHIVE). keeps the
 ### states that report both every year, so changes in who reports don't drive the trend
@@ -473,12 +595,14 @@ read_prisoners_2023 <- function() {
 }
 
 ### state prison population and rate per 100k residents, matching the data
-### snapshot (everyone under state jurisdiction, all residents)
-us_prison_rate <- function(nps, prisoners_2023, pop, from = first_year) {
+### snapshot (everyone under state jurisdiction, all residents). state (an
+### abbreviation) gives one state's, with pop holding that state's population
+us_prison_rate <- function(nps, prisoners_2023, pop, from = first_year, state = NULL) {
+  latest <- if (is.null(state)) prisoners_2023 else filter(prisoners_2023, state_abbr == state)
   nps |>
-    filter(state_abbr == "ST", year >= from) |>
+    filter(state_abbr == (state %||% "ST"), year >= from) |>
     select(year, prison_pop) |>
-    bind_rows(summarise(prisoners_2023, year = 2023, prison_pop = sum(prison_pop))) |>
+    bind_rows(summarise(latest, year = 2023, prison_pop = sum(prison_pop))) |>
     left_join(pop, by = "year") |>
     mutate(value = 1e5 * prison_pop / pop_total)
 }
@@ -551,15 +675,19 @@ recidivism_baseline_change <- function(recid, end_year = 2021) {
 
 ### people on probation at year end; bjs probation and parole tables from 2010,
 ### council on criminal justice's compilation of the same bjs series before that
-us_probation <- function(pop, from = first_year) {
+### geo is a geo_name in the bjs file; the ccj backfill for earlier years is
+### national, so a state starts with bjs's first year
+us_probation <- function(pop, from = first_year, geo = "United States") {
   bjs <- read_csv(jr_data_path("analysis", "bjs", "ppus", "adults_on_probation_by_jurisdiction.csv"),
                   show_col_types = FALSE) |>
-    filter(geo_name == "United States") |>
+    filter(geo_name == geo) |>
     select(year, probation = `Probation population on December 31st`)
-  ccj <- read_csv(jr_data_path("raw", "ccj", "correctional_control", "ccj_probation_1980_2023.csv"),
-                  show_col_types = FALSE) |>
-    select(year, probation = `Number of People on Probation`) |>
-    filter(!year %in% bjs$year)
+  ccj <- if (geo == "United States") {
+    read_csv(jr_data_path("raw", "ccj", "correctional_control", "ccj_probation_1980_2023.csv"),
+             show_col_types = FALSE) |>
+      select(year, probation = `Number of People on Probation`) |>
+      filter(!year %in% bjs$year)
+  }
   bind_rows(ccj, bjs) |>
     filter(year >= from) |>
     arrange(year) |>
@@ -624,30 +752,43 @@ us_oews_pay <- function(groups = c("Correctional Officers and Jailers",
 ### u.s. state government direct spending on corrections (operations and
 ### capital, in dollars) by state fiscal year, from the census annual survey of
 ### state and local government finances. 2017 on comes from the census time
-### series; earlier years from each year's static table (table 1, u.s. total,
-### "state government amount"). both are in thousands
-read_census_state_corrections <- function() {
+### series; earlier years from each year's static table (table 1, "state
+### government amount"). both are in thousands. geo is "United States" or a
+### state name
+read_census_state_corrections <- function(geo = "United States") {
   series <- read_csv(
     jr_data_path("raw", "census", "asslgf", "GOVTIMESERIES", "GS00LOCALFIN-2017_2024-20260928-Data.csv"),
     show_col_types = FALSE, col_types = cols(.default = "c"), name_repair = "unique_quiet"
   ) |>
-    filter(NAME == "United States", GOVTYPE == "002",
+    filter(NAME == geo, GOVTYPE == "002",
            AGG_DESC_LABEL == "Expenditure - Direct Expenditure - General Expenditure - Correction - Total Expenditure") |>
     transmute(year = as.numeric(time), corrections = 1e3 * as.numeric(AMOUNT))
 
+  ### the static tables split states across a "1a" and a "1b" file, with the
+  ### u.s. total heading as "United States Total"
   static_dir <- jr_data_path("raw", "census", "asslgf", "static_tables")
+  heading <- if (geo == "United States") "United States Total" else geo
   static <- map(2010:(min(series$year) - 1), \(y) {
-    file <- list.files(static_dir, pattern = sprintf("^%02dslsstab1a", y %% 100), full.names = TRUE)
-    if (length(file) != 1) stop("no single ASSLGF static table for ", y, call. = FALSE)
-    sheet <- suppressMessages(readxl::read_excel(file, col_names = FALSE, col_types = "text"))
-    ### columns move between years (2012 has no CV columns), so find the u.s.
-    ### state amount by the "State" header under "Description", first match
-    desc_col <- which(apply(sheet, 2, \(x) any(x %in% "Description")))[1]
-    label_row <- which(sheet[[desc_col]] == "Description")[1] + 1
-    state_col <- which(unlist(sheet[label_row, ]) == "State")[1]
-    row <- which(sheet[[desc_col]] == "Correction")
-    if (length(row) != 1 || is.na(state_col)) stop("can't find state corrections in ", basename(file), call. = FALSE)
-    tibble(year = y, corrections = 1e3 * as.numeric(sheet[[state_col]][row]))
+    files <- list.files(static_dir, pattern = sprintf("^%02dslsstab1[ab]", y %% 100), full.names = TRUE)
+    found <- NULL
+    for (file in files) {
+      sheet <- suppressMessages(readxl::read_excel(file, col_names = FALSE, col_types = "text"))
+      ### columns move between years (2012 has no CV columns), so find the
+      ### geography's block by its heading in the "Description" row, then its
+      ### first "State" column under it
+      desc_col <- which(apply(sheet, 2, \(x) any(x %in% "Description")))[1]
+      head_row <- which(sheet[[desc_col]] == "Description")[1]
+      block_col <- which(unlist(sheet[head_row, ]) == heading)[1]
+      if (is.na(block_col)) next
+      labels <- unlist(sheet[head_row + 1, ])
+      state_col <- which(labels == "State" & seq_along(labels) >= block_col)[1]
+      row <- which(sheet[[desc_col]] == "Correction")
+      if (length(row) != 1 || is.na(state_col)) stop("can't find state corrections in ", basename(file), call. = FALSE)
+      found <- tibble(year = y, corrections = 1e3 * as.numeric(sheet[[state_col]][row]))
+      break
+    }
+    if (is.null(found)) stop("no ASSLGF static table for ", geo, " in ", y, call. = FALSE)
+    found
   }) |>
     list_rbind()
 
@@ -665,13 +806,75 @@ read_hex_states <- function() {
     sf::st_transform(3857)
 }
 
-### split states into thirds; low values are leading for every measure here
-tercile_status <- function(x) {
-  cut(x, quantile(x, c(0, 1 / 3, 2 / 3, 1), na.rm = TRUE), include.lowest = TRUE,
-      labels = c("Leading", "Middle", "Trailing"))
+### split states into thirds; low values are leading for every measure here,
+### and for the change maps the largest declines are most improved
+tercile_status <- function(x, labels = c("Leading", "Middle", "Trailing")) {
+  cut(x, quantile(x, c(0, 1 / 3, 2 / 3, 1), na.rm = TRUE), include.lowest = TRUE, labels = labels)
 }
 
 status_colors <- c(
   Leading = site_colors[["blue"]], Middle = site_colors[["gray_light"]],
   Trailing = site_colors[["orange"]], `No data` = "white"
 )
+
+### the same colors for the change maps, by how much each state improved
+improve_colors <- setNames(unname(status_colors), c("Most improved", "Middle", "Least improved", "No data"))
+
+### every hex for every measure, with each state's status, or "No data"; measures
+### has state_abbr, measure and status, and fills is a named vector by status
+hex_map_data <- function(hex, measures, fills) {
+  measure_levels <- if (is.factor(measures$measure)) levels(measures$measure) else unique(measures$measure)
+  hex |>
+    cross_join(tibble(measure = measure_levels)) |>
+    left_join(mutate(measures, measure = as.character(measure), status = as.character(status)),
+              by = c("state_abbr", "measure")) |>
+    mutate(status = factor(coalesce(status, "No data"), levels = names(fills)),
+           measure = factor(measure, levels = measure_levels))
+}
+
+### level and change together: below or above the median rate, and whether the
+### rate fell by at least improve_cut percent
+level_change_colors <- c(
+  `Low and improving` = site_colors[["blue"]], `Low and holding` = site_colors[["pale_blue"]],
+  `High and improving` = site_colors[["light_orange"]], `High and holding` = site_colors[["orange"]],
+  `No data` = "white"
+)
+level_change_status <- function(level, change, improve_cut = 10) {
+  low <- level <= median(level, na.rm = TRUE)
+  improving <- change <= -improve_cut
+  if_else(is.na(level) | is.na(change), NA_character_,
+          paste(if_else(low, "Low", "High"), "and", if_else(improving, "improving", "holding")))
+}
+
+### hex maps of state status, one panel per measure in map_data; a single
+### measure gets a full-size map with larger labels. statuses named in dark
+### have dark fills, so their labels are white
+hex_measure_map <- function(map_data, fills, title, subtitle, caption, dark = names(fills)[c(1, 3)]) {
+  single <- n_distinct(map_data$measure) == 1
+  dark_fills <- dark
+  label_points <- map_data |>
+    mutate(geometry = sf::st_centroid(geometry)) |>
+    mutate(x = sf::st_coordinates(geometry)[, 1], y = sf::st_coordinates(geometry)[, 2],
+           dark = status %in% dark_fills)
+  ggplot(map_data) +
+    geom_sf(aes(fill = status), color = "white", linewidth = if (single) 0.7 else 0.4) +
+    geom_sf(data = filter(map_data, status == "No data"), fill = NA, color = site_colors[["border"]],
+            linewidth = if (single) 0.7 else 0.4) +
+    geom_text(data = label_points, aes(x, y, label = state_abbr, color = dark),
+              family = chart_font, fontface = "bold", size = if (single) 3.4 else 2) +
+    (if (!single) facet_wrap(~measure, ncol = 3)) +
+    ### outline the legend keys so the white "no data" key shows
+    scale_fill_manual(values = fills, drop = FALSE, name = NULL,
+                      guide = guide_legend(override.aes = list(color = site_colors[["border"]]))) +
+    scale_color_manual(values = c(`TRUE` = "white", `FALSE` = site_colors[["text"]]), guide = "none") +
+    coord_sf(datum = NA) +
+    labs(title = title, subtitle = subtitle, x = NULL, y = NULL, caption = caption) +
+    theme_slide() +
+    theme(
+      panel.grid.major.y = element_blank(), axis.line.x = element_blank(), axis.ticks.x = element_blank(),
+      axis.text = element_blank(), legend.position = "top", legend.justification = "left",
+      legend.text = element_text(color = site_colors[["text"]], size = if (single) 12 else 10),
+      legend.key.size = unit(if (single) 0.6 else 0.45, "cm"),
+      plot.margin = margin(14, 14, 10, 14)
+    )
+}

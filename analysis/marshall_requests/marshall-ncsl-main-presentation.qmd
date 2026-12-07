@@ -32,15 +32,17 @@ numbers worth quoting. The same chart is saved as a PNG in
 
 **From the data library** (`Public_Data_Library`):
 
-- **Crime (slides 3, 16 and 16b):**
+- **Crime (slides 3, 16, 16-alt, 16-alt2 and 16b):**
   `analysis/fbi/srs/fbi_srs_estimated_crimes_state.rds`
-- **Population (slides 4, 8, 10, 16 and 16b):**
+- **Population (slides 4, 8, 10, 16, 16-alt, 16-alt2 and 16b):**
   `analysis/census/pep/census_pep_state.rds`
-- **Population by race (slide 5):**
+- **Population by race (slides 5 and 6a):**
   the Census Bureau's state population estimates by race and Hispanic origin, `raw/census/pep/sc-est*-alldata6*.csv`
-- **Prison admissions and population (slides 6, 8, 13, 14, 16b and 22):**
+- **Prison admissions and population (slides 6, 6a, 8, 13, 14, 16-alt, 16-alt2, 16b and 22):**
   BJS National Prisoner Statistics, 1978–2022 (ICPSR 38871), in `raw/bjs/nps/`,
   and `analysis/bjs/prisoners_series/prisoners_by_jurisdiction.csv` for 2023
+- **Prison admissions by race (slide 6a):**
+  BJS National Corrections Reporting Program by state, 2000–2021, `analysis/bjs/ncrp/bjs_ncrp_state.rds`
 - **Probation (slide 10):**
   `analysis/bjs/ppus/adults_on_probation_by_jurisdiction.csv`
 - **Correctional officers (slide 13):**
@@ -55,12 +57,12 @@ numbers worth quoting. The same chart is saved as a PNG in
 - **Arrests (slides 4, 5 and 7):**
   the FBI Crime Data Explorer API, saved in `data/cde-arrests-national.csv`.
   Renders read that file and pull only offense-years missing from it, which needs `DATA_GOV_API_KEY`.
-- **Recidivism (slides 9 and 16):**
+- **Recidivism (slides 9, 16 and 16-alt2):**
   CSG's 50 States, 1 Goal file, `2026_50_state_1_goal_long_update.csv`, in SharePoint under
   `z_ARCHIVE/50 State Revocations Project/State Recidivism Compendium/data for analysis/`
 - **National recidivism studies (slide 9 alternatives):**
   `data/recidivism-national-studies.csv`, typed in from the published BJS and Pew reports.
-- **CSG state recidivism change (slides 9a-states-csg and 16b):** `data/csg-state-recidivism-change.csv`, typed in
+- **CSG state recidivism change (slides 9a-states-csg, 16-alt, 16-alt2 and 16b):** `data/csg-state-recidivism-change.csv`, typed in
   from the state-by-state chart in CSG's *50 States, 1 Goal: Recidivism Rate Trends Over the Past Decade*.
   Every rate matches the recidivism data above within 1 point where both have the year. Arkansas is flagged
   as having no new data, as CSG's text says, though their chart leaves off its asterisk.
@@ -101,7 +103,7 @@ recid <- read_recidivism()
 
 ### cde arrests come from the cache in data/, or the api when the cache is
 ### missing a year (needs DATA_GOV_API_KEY)
-arrests <- read_cde_arrests(1985:2025, offenses = c("all", cde_violent_ids, cde_drug_id))
+arrests <- read_cde_arrests(1985:2025, offenses = c("all", cde_violent_ids))
 latest_arrest_year <- max(arrests$year)
 
 ### 2021 is the fbi's switch to nibrs, when a quarter of the country didn't
@@ -115,8 +117,10 @@ fmt_n <- function(x) comma(round(x))
 
 ```{r}
 #| label: slide-03
+### index crime: the fbi's eight tracked offenses, not every crime
 crime <- us_crime_rates() |>
-  filter(series != "Property crime")
+  filter(series != "Property crime") |>
+  mutate(series = recode(series, `All crime` = "All index crime"))
 crime_latest <- max(crime$year)
 crime_change <- crime |>
   group_by(series) |>
@@ -131,10 +135,12 @@ crime_colors <- setNames(site_colors[c("navy", "blue")], unique(crime_panels$pan
 
 crime_chart <- trend_panels(crime_panels, crime_colors) +
   labs(
-    title = paste0("Crimes Reported per 100,000 Residents, ", first_year, "–", crime_latest),
+    title = paste0("Index Crimes Reported per 100,000 Residents, ", first_year, "–", crime_latest),
     caption = slide_caption(
-      "All crime is violent crime (homicide, rape, robbery, aggravated assault)",
-      "plus property crime (burglary, larceny, motor vehicle theft).",
+      "Index crimes are the eight offenses the FBI tracks nationally: violent crime (homicide, rape, robbery,",
+      "aggravated assault) and property crime (burglary, larceny, motor vehicle theft, arson; arson isn't in the state",
+      "estimates). Other crimes, such as simple assault, fraud, and drug offenses, aren't included, nor are crimes not",
+      "reported to police.",
       source = "FBI Uniform Crime Reporting Program, state crime estimates."
     )
   )
@@ -144,11 +150,11 @@ crime_chart
 
 ```{r}
 #| label: slide-03-key-numbers
-all_crime <- filter(crime_change, series == "All crime")
+all_crime <- filter(crime_change, series == "All index crime")
 violent_crime <- filter(crime_change, series == "Violent crime")
 ```
 
-- **All crime:** `r fmt_n(all_crime$first)` per 100,000 in `r first_year`,
+- **All index crime:** `r fmt_n(all_crime$first)` per 100,000 in `r first_year`,
   and `r fmt_n(all_crime$last)` in `r crime_latest`.
   That is `r pct_label(all_crime$change)`.
 - **Violent crime:** `r fmt_n(violent_crime$first)` per 100,000 in `r first_year`,
@@ -200,7 +206,13 @@ arrest_chart
 #| label: slide-04-key-numbers
 all_arrests <- filter(arrest_change, series == "All arrests")
 drug_arrests <- filter(arrest_change, series == "Drug arrests")
+millions <- \(x) paste0(number(x / 1e6, accuracy = 0.1), " million")
 ```
+
+- **Callout:** an estimated `r millions(all_arrests$count_first - all_arrests$count_last)` fewer
+  arrests in `r estimate_latest` than in `r first_year` (`r millions(all_arrests$count_first)` to
+  `r millions(all_arrests$count_last)`), including `r millions(drug_arrests$count_first - drug_arrests$count_last)`
+  fewer drug arrests (`r millions(drug_arrests$count_first)` to `r millions(drug_arrests$count_last)`).
 
 - **All arrests:** `r fmt_n(all_arrests$first)` per 100,000 residents in `r first_year`,
   and `r fmt_n(all_arrests$last)` in `r estimate_latest`.
@@ -220,33 +232,25 @@ drug_arrests <- filter(arrest_change, series == "Drug arrests")
 
 ```{r}
 #| label: slide-05
+### all arrests only: the crime data explorer's drug arrest codes change with
+### the fbi's switch to nibrs, so no drug series holds steady from 2017 to 2022
 rri_from <- 2005
 race_pop <- read_us_race_population()
-rri_series <- c(all = "All arrests", drug = "Drug arrests")
-rri <- bind_rows(
-  mutate(arrest_rate_ratio(arrests, race_pop, "all"), series = rri_series[["all"]]),
-  mutate(arrest_rate_ratio(arrests, race_pop, as.character(cde_drug_id)), series = rri_series[["drug"]])
-) |>
+rri <- arrest_rate_ratio(arrests, race_pop, "all") |>
   filter(year >= rri_from, year != arrest_gap_year)
 rri_latest <- max(rri$year)
-rri_change <- rri |>
-  group_by(series) |>
-  summarise(first = value[year == rri_from], y2020 = value[year == 2020], last = value[year == rri_latest],
-            .groups = "drop") |>
+rri_all <- rri |>
+  summarise(first = value[year == rri_from], y2020 = value[year == 2020], last = value[year == rri_latest]) |>
   mutate(change = pct_change(first, last))
 
-### panel names carry the % change, as on slide 3
-rri_panels <- rri |>
-  left_join(rri_change, by = "series") |>
-  mutate(panel = paste0(series, " (", pct_label(change), ")"))
-rri_colors <- setNames(site_colors[c("navy", "blue")], unique(rri_panels$panel[order(rri_panels$series)]))
+### the panel name carries the % change, as on slide 3
+rri_panel <- paste0("All arrests (", pct_label(rri_all$change), ")")
+rri_colors <- setNames(site_colors[["navy"]], rri_panel)
 
 ### "2.2x": black residents are arrested at that many times the white rate
 rri_label <- \(x) paste0(number(x, accuracy = 0.1), "x")
 
-### the drug line peaks just after its first point, so that label goes below
-rri_chart <- trend_panels(rri_panels, rri_colors, label_fn = rri_label,
-                          first_below = grep(rri_series[["drug"]], names(rri_colors), value = TRUE)) +
+rri_chart <- trend_panels(mutate(rri, panel = rri_panel), rri_colors, label_fn = rri_label) +
   geom_hline(yintercept = 1, color = site_colors[["baseline"]], linetype = "22") +
   annotate("text", x = rri_from, y = 1, label = "Equal rates", vjust = -0.6, hjust = 0,
            family = chart_font, size = 3.2, color = site_colors[["muted"]]) +
@@ -256,7 +260,7 @@ rri_chart <- trend_panels(rri_panels, rri_colors, label_fn = rri_label,
     caption = slide_caption(
       "Rates use non-Hispanic Black and non-Hispanic White residents from the Census Bureau's annual population estimates.",
       "Arrest race categories include people of any ethnicity, and many Latino people may be counted as White.",
-      "Drug arrests are drug abuse violations, including possession and sale. Counts come from reporting agencies only, and",
+      "Counts come from reporting agencies only, and",
       paste0("the FBI's switch to NIBRS changed how arrests are recorded, so read the years after 2020 with care. ",
              arrest_gap_year, " is missing; the line connects ", arrest_gap_year - 1, " and ", arrest_gap_year + 1, "."),
       source = "FBI Crime Data Explorer, arrest data; U.S. Census Bureau, population estimates by race and Hispanic origin.",
@@ -270,8 +274,6 @@ rri_chart
 ```{r}
 #| label: slide-05-key-numbers
 rri_fmt <- \(x) number(x, accuracy = 0.1)
-rri_all <- filter(rri_change, series == rri_series[["all"]])
-rri_drug <- filter(rri_change, series == rri_series[["drug"]])
 ### share of the u.s. population covered by agencies reporting arrests
 arrest_coverage <- arrests |>
   filter(offense == "all", field == "Coverage")
@@ -281,8 +283,11 @@ coverage_in <- \(y) percent(arrest_coverage$value[arrest_coverage$year == y], ac
 - **All arrests:** Black residents were arrested at `r rri_fmt(rri_all$first)` times the rate of
   White residents in `r rri_from`, `r rri_fmt(rri_all$y2020)` times in 2020, and
   `r rri_fmt(rri_all$last)` times in `r rri_latest`.
-- **Drug arrests:** `r rri_fmt(rri_drug$first)` times in `r rri_from`, `r rri_fmt(rri_drug$y2020)` times
-  in 2020, and `r rri_fmt(rri_drug$last)` times in `r rri_latest`.
+- **No drug arrest line:** the Crime Data Explorer files drug arrests under one code in the older
+  summary system (drug abuse violations) and under possession and sale codes in NIBRS. Each
+  matches the FBI's national estimates only before 2017 or after 2022. While agencies were
+  switching, some reports count in both and none gives a clean national total, so a drug
+  ratio would show the switch rather than a change in disparity.
 - **Context:** the Council on Criminal Justice found the Black-to-White state imprisonment
   ratio fell from 8.2 in 2000 to 4.9 in 2020, with the largest drop for drug offenses. That
   measures imprisonment, not arrests, so it is context rather than a match for this chart.
@@ -339,7 +344,7 @@ admissions_chart <- ggplot(admission_bands, aes(year, value)) +
   scale_fill_manual(values = admission_colors, guide = "none") +
   scale_color_manual(values = admission_colors, guide = "none") +
   scale_x_continuous(breaks = seq(first_year, admissions_latest, 5), expand = expansion(add = c(0.6, 0))) +
-  scale_y_continuous(labels = compact_label, limits = c(0, NA), expand = expansion(mult = c(0, 0.1))) +
+  zero_y_scale(max(admission_total$value), labels = compact_label, top = 0.1) +
   coord_cartesian(clip = "off") +
   labs(
     title = paste0("Admissions to State Prisons, ", first_year, "–", admissions_latest),
@@ -444,6 +449,91 @@ mclc_prob_share <- mclc_prob$last / (mclc_prob$last + mclc_par$last)
   admissions in `r mclc_latest`. The BJS line above leaves these out, since BJS counts
   probation revocations as new court commitments.
 
+## Slide 6a: Racial disparities in prison admissions
+
+```{r}
+#| label: slide-06a
+### ncrp is the only federal source of prison admissions by race. it covers a
+### fixed set of states that report race every year, so the trend isn't driven
+### by which states report
+ncrp_from <- 2012
+ncrp <- read_ncrp_race_admissions(from = ncrp_from)
+ncrp_states <- sort(unique(ncrp$state_abbr))
+ncrp_pop <- read_us_race_population(state_fips = unique(ncrp$state_fips), min_age = 18)
+adm_rri <- admission_rate_ratio(ncrp, ncrp_pop)
+adm_rri_latest <- max(adm_rri$year)
+adm_rri_ends <- adm_rri |>
+  summarise(first = value[year == ncrp_from], y2019 = value[year == 2019], last = value[year == adm_rri_latest]) |>
+  mutate(change = pct_change(first, last))
+
+adm_rri_panel <- paste0("All prison admissions (", pct_label(adm_rri_ends$change), ")")
+adm_rri_colors <- setNames(site_colors[["navy"]], adm_rri_panel)
+
+adm_rri_chart <- trend_panels(mutate(adm_rri, panel = adm_rri_panel), adm_rri_colors, label_fn = rri_label) +
+  geom_hline(yintercept = 1, color = site_colors[["baseline"]], linetype = "22") +
+  annotate("text", x = ncrp_from, y = 1, label = "Equal rates", vjust = -0.6, hjust = 0,
+           family = chart_font, size = 3.2, color = site_colors[["muted"]]) +
+  scale_x_continuous(breaks = seq(ncrp_from, adm_rri_latest, 3),
+                     expand = expansion(add = c(0.6, 0.12 * (adm_rri_latest - ncrp_from) + 0.6))) +
+  labs(
+    title = paste0("Black-to-White Prison Admission Relative Rate Index, ", ncrp_from, "–", adm_rri_latest),
+    subtitle = "Black adults' prison admission rate divided by White adults' rate",
+    caption = slide_caption(
+      paste0("Covers the ", length(ncrp_states), " states that reported prison admissions by race and Hispanic origin every year from ",
+             ncrp_from, " to ", adm_rri_latest, "."),
+      paste0("The chart starts in ", ncrp_from, " because fewer states reported race in earlier years, and ends in ",
+             adm_rri_latest, ", the latest year of data available."),
+      "Rates use non-Hispanic Black and non-Hispanic White adults (18 and older) from the Census Bureau's annual population estimates.",
+      "Admissions fell sharply in 2020 and 2021 during COVID-19.",
+      source = "Bureau of Justice Statistics, National Corrections Reporting Program; U.S. Census Bureau, population estimates by race and Hispanic origin.",
+      width = 155
+    )
+  )
+save_slide(adm_rri_chart, "slide-06a-admissions-rate-ratio")
+adm_rri_chart
+```
+
+```{r}
+#| label: slide-06a-key-numbers
+adm_rri_row <- \(y) filter(adm_rri, year == y)
+adm_rate_text <- \(y) {
+  r <- adm_rri_row(y)
+  paste0(rri_fmt(r$value), " times (", fmt_n(round(r$black_rate)), " vs. ", fmt_n(round(r$white_rate)),
+         " admissions per 100,000 adults) in ", y)
+}
+### the panel's share of all admissions ncrp counts in 2019
+ncrp_all_2019 <- read_rds(jr_data_path("analysis", "bjs", "ncrp", "bjs_ncrp_state.rds")) |>
+  filter(indicator == "Prison admissions", group == "Total", year == 2019) |>
+  summarise(n = sum(n, na.rm = TRUE)) |>
+  pull(n)
+ncrp_share_2019 <- sum(ncrp$total[ncrp$year == 2019]) / ncrp_all_2019
+
+### context: black-to-white imprisonment ratio from nps year-end counts for the
+### 50 states, with 50-state adult populations
+nps_race <- read_tsv(
+  jr_data_path("raw", "bjs", "nps", "ICPSR_38871-V1", "ICPSR_38871", "DS0001", "38871-0001-Data.tsv"),
+  show_col_types = FALSE, col_select = c(YEAR, STATE, WHITEM, WHITEF, BLACKM, BLACKF)
+) |>
+  filter(STATE == "ST", YEAR %in% c(ncrp_from, 2022)) |>
+  transmute(year = YEAR, white = WHITEM + WHITEF, black = BLACKM + BLACKF)
+imprison_rri <- nps_race |>
+  inner_join(read_us_race_population(state_fips = setdiff(1:56, 11), min_age = 18), by = "year") |>
+  mutate(value = (black / pop_black_nh) / (white / pop_white_nh))
+dropped_states <- attr(ncrp, "dropped")
+```
+
+- **Admissions:** Black adults were admitted to prison at `r adm_rate_text(ncrp_from)`,
+  `r adm_rate_text(2019)` and `r adm_rate_text(adm_rri_latest)`.
+- **States covered (`r length(ncrp_states)`):** `r paste(ncrp_states, collapse = ", ")`. They
+  account for `r percent(ncrp_share_2019, accuracy = 1)` of the admissions NCRP counted in 2019.
+- **Left out for Hispanic reporting:** `r if (length(dropped_states)) paste(dropped_states, collapse = ", ") else "none"`.
+  These states report race every year, but their Hispanic share of admissions is under a quarter
+  of their Hispanic share of adults, a sign that Hispanic people are recorded as White.
+- **Context, not a match:** in BJS's year-end prison counts for all 50 states, Black adults were
+  imprisoned at `r rri_fmt(imprison_rri$value[imprison_rri$year == ncrp_from])` times the White
+  rate in `r ncrp_from` and `r rri_fmt(imprison_rri$value[imprison_rri$year == 2022])` times in 2022.
+- **Why not 2022 on:** the NCRP file in the data library runs through `r adm_rri_latest`.
+
 ## Slide 7: Decline driven by youth violence
 
 ```{r}
@@ -516,7 +606,7 @@ youth_faster <- youth_row$rate_change < adult_row$rate_change
   `r pct_label(youth_row$count_change)` from 1995 to `r latest_arrest_year`, and adult arrests
   `r pct_label(adult_row$count_change)`.
 
-## Slide 8: State incarceration rates are down
+## Slide 8: State prison population rates are down
 
 ```{r}
 #| label: slide-08
@@ -537,13 +627,13 @@ prison_chart <- ggplot(prison_rate, aes(year, value)) +
            label = paste0(round(prison_latest$value), "\n", pct_label(prison_change), " from peak"),
            family = chart_font, fontface = "bold", size = 3.6, lineheight = 0.95, color = site_colors[["navy"]]) +
   scale_x_continuous(breaks = seq(first_year, prison_latest$year, 5), expand = expansion(add = c(0.6, 0))) +
-  scale_y_continuous(labels = comma, limits = c(0, NA), expand = expansion(mult = c(0, 0.15))) +
+  zero_y_scale(max(prison_rate$value), top = 0.15) +
   coord_cartesian(clip = "off") +
   theme_slide() +
   theme(plot.margin = margin(14, 130, 10, 14)) +
   labs(
     x = NULL, y = NULL,
-    title = paste0("People in State Prison per 100,000 Residents, ", first_year, "–", prison_latest$year),
+    title = paste0("State Prison Population Rate per 100,000 Residents, ", first_year, "–", prison_latest$year),
     caption = slide_caption(
       "Everyone under state prison jurisdiction at year end, per 100,000 U.S. residents,",
       "matching the CSG Justice Center data snapshots.",
@@ -562,6 +652,10 @@ prison_chart
   That is `r pct_label(prison_change)`.
 - **People in state prison:** `r fmt_n(peak$prison_pop)` at the peak,
   and `r fmt_n(prison_latest$prison_pop)` in `r prison_latest$year`.
+- **Callout:** `r fmt_n(peak$prison_pop - prison_latest$prison_pop)` fewer people in state prison
+  in `r prison_latest$year` than at the `r peak$year` peak (`r fmt_n(peak$prison_pop)` to
+  `r fmt_n(prison_latest$prison_pop)`), `r pct_label(pct_change(peak$prison_pop, prison_latest$prison_pop))`.
+  `r count_peak <- slice_max(prison_rate, prison_pop, n = 1); if (count_peak$year != peak$year) paste0("The count itself peaked in ", count_peak$year, " at ", fmt_n(count_peak$prison_pop), ", ", fmt_n(count_peak$prison_pop - prison_latest$prison_pop), " more than in ", prison_latest$year, ".") else ""`
 
 ## Slide 9: Fewer people going back to prison
 
@@ -733,55 +827,94 @@ csg_us <- filter(csg_change, us)
 csg_count <- \(d) sum(csg_states$direction == d)
 csg_colors <- c(Fell = site_colors[["navy"]], Rose = site_colors[["orange"]], `No change` = site_colors[["muted"]])
 csg_pct_x <- max(csg_change$from_rate, csg_change$to_rate) + 14
-csg_header_y <- nrow(csg_change) + 1
+csg_caption <- slide_caption(
+  "Each state's most recent release cohort is compared with its cohort about 10 years earlier, so the years differ by state.",
+  "*No new recidivism data since CSG's previous report. Rates and % changes are as CSG published them; % changes use",
+  "unrounded rates. The U.S. average weights each state by its release cohort. States define recidivism differently,",
+  "so compare each state's change rather than levels across states. States are sorted by their earlier rate.",
+  source = "CSG Justice Center, 50 States, 1 Goal: Recidivism Rate Trends Over the Past Decade (2026)."
+)
 
-csg_chart <- ggplot(csg_change, aes(y = y, color = direction)) +
-  annotate("rect", xmin = -Inf, xmax = Inf, ymin = csg_us$y - 0.5, ymax = csg_us$y + 0.5,
-           fill = site_colors[["border"]], alpha = 0.5) +
-  geom_segment(data = filter(csg_change, direction != "No change"),
-               aes(x = from_rate, xend = x_end, yend = y), linewidth = 0.9,
-               arrow = arrow(length = unit(0.1, "cm"), type = "closed")) +
-  geom_point(data = filter(csg_change, direction == "No change"), aes(x = from_rate), size = 1.6) +
-  ### start labels sit on the far side of the arrow, end labels past the arrowhead
-  slide_text(aes(x = from_rate, label = paste0(from_rate, "%"), hjust = if_else(pct_change <= 0, -0.3, 1.3)),
-             size = 2.3, color = site_colors[["muted"]], show.legend = FALSE) +
-  slide_text(aes(x = x_end, label = paste0(to_rate, "%"), hjust = if_else(pct_change <= 0, 1.3, -0.3)),
-             size = 2.3, fontface = "bold", show.legend = FALSE) +
-  slide_text(aes(x = csg_pct_x, label = pct_label), hjust = 1, size = 2.4, show.legend = FALSE) +
-  annotate("text", x = csg_pct_x, y = csg_header_y, label = "Rate % change", hjust = 1, size = 2.6,
-           family = chart_font, fontface = "italic", color = site_colors[["muted"]]) +
-  annotate("text", x = mean(range(csg_change$to_rate, csg_change$from_rate)), y = csg_header_y,
-           label = "Reincarceration rate, earlier → latest cohort", size = 2.6, family = chart_font,
-           fontface = "italic", color = site_colors[["muted"]]) +
-  scale_color_manual(values = csg_colors, name = NULL, breaks = c("Fell", "Rose"),
-                     labels = c(Fell = paste0("Fell (", csg_count("Fell"), " states)"),
-                                Rose = paste0("Rose (", csg_count("Rose"), " states)"))) +
-  scale_y_continuous(breaks = csg_change$y, labels = csg_change$label, expand = expansion(add = c(0.6, 1.2))) +
-  scale_x_continuous(expand = expansion(mult = c(0.06, 0.02))) +
-  coord_cartesian(clip = "off") +
-  labs(
-    title = "Three-Year Reincarceration Rate by State, Latest Cohort vs. 10 Years Earlier",
-    subtitle = paste0("The rate fell in ", csg_count("Fell"), " states, rose in ", csg_count("Rose"),
-                      " and held steady in ", csg_count("No change"), ". U.S. weighted average: ",
-                      csg_us$from_rate, "% to ", csg_us$to_rate, "% (", csg_us$pct_label, ")."),
-    x = NULL, y = NULL,
-    caption = slide_caption(
-      "Each state's most recent release cohort is compared with its cohort about 10 years earlier, so the years differ by state.",
-      "*No new recidivism data since CSG's previous report. Rates and % changes are as CSG published them; % changes use",
-      "unrounded rates. The U.S. average weights each state by its release cohort. States define recidivism differently,",
-      "so compare each state's change rather than levels across states. States are sorted by their earlier rate.",
-      source = "CSG Justice Center, 50 States, 1 Goal: Recidivism Rate Trends Over the Past Decade (2026)."
-    )
-  ) +
-  theme_slide() +
-  theme(panel.grid.major = element_blank(), axis.text.x = element_blank(), axis.line.x = element_blank(),
-        axis.ticks.x = element_blank(),
-        axis.text.y = element_text(color = site_colors[["text"]], size = 7.5, hjust = 0),
-        legend.position = "top", legend.justification = "left",
-        legend.text = element_text(color = site_colors[["text"]], size = 9),
-        plot.margin = margin(14, 14, 10, 14))
+### arrows for a set of rows, in csg's order, with the u.s. average row shaded;
+### the full chart and the fell / rose splits share it
+csg_arrow_chart <- function(rows, title, subtitle, text_size = 2.3, axis_size = 7.5) {
+  rows <- mutate(rows, y = n() - rank(row) + 1)
+  us_row <- filter(rows, us)
+  header_y <- nrow(rows) + 1
+  ### the legend lists only the states' directions, not the u.s. row's
+  shown <- intersect(c("Fell", "Rose", "No change"), rows$direction[!rows$us])
+  states_text <- \(d) paste0(csg_count(d), if_else(csg_count(d) == 1, " state", " states"))
+  ### fell and rose keys are arrows; held steady is a dot, as in the chart
+  steady <- shown == "No change"
+  ggplot(rows, aes(y = y, color = direction)) +
+    annotate("rect", xmin = -Inf, xmax = Inf, ymin = us_row$y - 0.5, ymax = us_row$y + 0.5,
+             fill = site_colors[["border"]], alpha = 0.5) +
+    geom_segment(data = filter(rows, direction != "No change"),
+                 aes(x = from_rate, xend = x_end, yend = y), linewidth = 0.9,
+                 arrow = arrow(length = unit(0.1, "cm"), type = "closed")) +
+    geom_point(data = filter(rows, direction == "No change"), aes(x = from_rate), size = 1.6) +
+    ### start labels sit on the far side of the arrow, end labels past the arrowhead
+    slide_text(aes(x = from_rate, label = paste0(from_rate, "%"), hjust = if_else(pct_change <= 0, -0.3, 1.3)),
+               size = text_size, color = site_colors[["muted"]], show.legend = FALSE) +
+    slide_text(aes(x = x_end, label = paste0(to_rate, "%"), hjust = if_else(pct_change <= 0, 1.3, -0.3)),
+               size = text_size, fontface = "bold", show.legend = FALSE) +
+    slide_text(aes(x = csg_pct_x, label = pct_label), hjust = 1, size = text_size + 0.1, show.legend = FALSE) +
+    annotate("text", x = csg_pct_x, y = header_y, label = "Rate % change", hjust = 1, size = text_size + 0.3,
+             family = chart_font, fontface = "italic", color = site_colors[["muted"]]) +
+    annotate("text", x = mean(range(csg_change$to_rate, csg_change$from_rate)), y = header_y,
+             label = "Reincarceration rate, earlier → latest cohort", size = text_size + 0.3, family = chart_font,
+             fontface = "italic", color = site_colors[["muted"]]) +
+    ### a large legend with thick arrows, so fell and rose read from the back of a room
+    scale_color_manual(values = csg_colors, name = NULL, breaks = shown,
+                       labels = c(Fell = paste0("Fell (", states_text("Fell"), ")"),
+                                  Rose = paste0("Rose (", states_text("Rose"), ")"),
+                                  `No change` = paste0("Held steady (", states_text("No change"), ")"))[shown],
+                       guide = guide_legend(override.aes = list(
+                         linewidth = 2.2, linetype = if_else(steady, "blank", "solid"), size = if_else(steady, 4, 0)
+                       ))) +
+    scale_y_continuous(breaks = rows$y, labels = rows$label, expand = expansion(add = c(0.6, 1.2))) +
+    ### every version shares one x range, so arrows compare across them
+    scale_x_continuous(limits = range(csg_change$from_rate, csg_change$to_rate, csg_pct_x),
+                       expand = expansion(mult = c(0.06, 0.02))) +
+    coord_cartesian(clip = "off") +
+    labs(title = title, subtitle = subtitle, x = NULL, y = NULL, caption = csg_caption) +
+    theme_slide() +
+    theme(panel.grid.major = element_blank(), axis.text.x = element_blank(), axis.line.x = element_blank(),
+          axis.ticks.x = element_blank(),
+          axis.text.y = element_text(color = site_colors[["text"]], size = axis_size, hjust = 0),
+          legend.position = "top", legend.justification = "left",
+          legend.text = element_text(color = site_colors[["text"]], size = 13, face = "bold"),
+          legend.key.width = unit(1.4, "cm"), legend.key.height = unit(0.6, "cm"),
+          legend.margin = margin(0, 0, 4, 0),
+          plot.margin = margin(14, 14, 10, 14))
+}
+
+csg_us_text <- paste0("U.S. weighted average: ", csg_us$from_rate, "% to ", csg_us$to_rate, "% (", csg_us$pct_label, ").")
+csg_chart <- csg_arrow_chart(
+  csg_change,
+  title = "Three-Year Reincarceration Rate by State, Latest Cohort vs. 10 Years Earlier",
+  subtitle = paste0("The rate fell in ", csg_count("Fell"), " states, rose in ", csg_count("Rose"),
+                    " and held steady in ", csg_count("No change"), ". ", csg_us_text)
+)
 save_slide(csg_chart, "slide-09a-states-csg-reincarceration-by-state", height = 10)
 csg_chart
+
+### alternates: the states that fell and the states that rose, each with the u.s. row
+csg_fell_chart <- csg_arrow_chart(
+  filter(csg_change, us | direction == "Fell"),
+  title = paste0("States Where the Reincarceration Rate Fell (", csg_count("Fell"), " States)"),
+  subtitle = paste0("Latest cohort vs. 10 years earlier. ", csg_us_text),
+  text_size = 3.6, axis_size = 11
+)
+save_slide(csg_fell_chart, "slide-09a-states-csg-fell", height = 8.4)
+csg_rose_chart <- csg_arrow_chart(
+  filter(csg_change, us | direction != "Fell"),
+  title = paste0("States Where the Reincarceration Rate Rose or Held Steady (",
+                 csg_count("Rose") + csg_count("No change"), " States)"),
+  subtitle = paste0("Latest cohort vs. 10 years earlier. ", csg_us_text),
+  text_size = 4, axis_size = 13
+)
+save_slide(csg_rose_chart, "slide-09a-states-csg-rose", height = 5.6)
 ```
 
 ```{r}
@@ -997,7 +1130,13 @@ prob_chart
 #| label: slide-10-key-numbers
 prob_first <- slice_min(probation, year, n = 1)
 prob_last <- slice_max(probation, year, n = 1)
+### the peak count over the full series, which runs back to 1980
+prob_peak <- slice_max(us_probation(pop, from = 1980), probation, n = 1)
 ```
+
+- **Callout:** `r fmt_n(prob_peak$probation - prob_last$probation)` fewer adults on probation in
+  `r prob_last$year` than at the `r prob_peak$year` peak (`r fmt_n(prob_peak$probation)` to
+  `r fmt_n(prob_last$probation)`), `r pct_label(pct_change(prob_peak$probation, prob_last$probation))`.
 
 - **People on probation:** `r fmt_n(prob_first$probation)` in `r prob_first$year`,
   and `r fmt_n(prob_last$probation)` in `r prob_last$year`.
@@ -1145,7 +1284,7 @@ cla_chart <- ggplot(cla_pay, aes(factor(year), mean_wage)) +
   geom_col(fill = site_colors[["navy"]], width = 0.62) +
   slide_text(aes(label = dollar(mean_wage, accuracy = 100)), vjust = -0.6, size = 3.8, fontface = "bold",
              color = site_colors[["navy"]]) +
-  scale_y_continuous(labels = dollar, limits = c(0, NA), expand = expansion(mult = c(0, 0.1))) +
+  zero_y_scale(max(cla_pay$mean_wage), labels = dollar, top = 0.1) +
   labs(
     title = paste0("Average Pay for Correctional Officers, 2017–", wage_year),
     subtitle = paste0(pct_label(cla_change), " since 2017, not adjusted for inflation"),
@@ -1328,7 +1467,7 @@ state_pop_2023 <- read_rds(jr_data_path("analysis", "census", "pep", "census_pep
 state_prison <- prisoners_2023 |>
   filter(!is.na(state_abbr)) |>
   left_join(state_pop_2023, by = "state_abbr") |>
-  transmute(state_abbr, value = 1e5 * prison_pop / pop_total, measure = "State prison rate, 2023")
+  transmute(state_abbr, value = 1e5 * prison_pop / pop_total, measure = "State prison population rate, 2023")
 
 ### recidivism: each state's latest three-year reincarceration rate
 state_recid <- recid |>
@@ -1343,49 +1482,50 @@ measures <- bind_rows(state_crime, state_prison, state_recid) |>
   mutate(status = tercile_status(value)) |>
   ungroup() |>
   mutate(measure = factor(measure, levels = unique(measure)))
+map_data <- hex_map_data(hex, measures, status_colors)
 
-map_data <- hex |>
-  cross_join(tibble(measure = levels(measures$measure))) |>
-  left_join(mutate(measures, measure = as.character(measure)), by = c("state_abbr", "measure")) |>
-  mutate(status = factor(coalesce(as.character(status), "No data"), levels = names(status_colors)),
-         measure = factor(measure, levels = levels(measures$measure)))
-label_points <- map_data |>
-  mutate(geometry = sf::st_centroid(geometry)) |>
-  mutate(x = sf::st_coordinates(geometry)[, 1], y = sf::st_coordinates(geometry)[, 2])
-
-map_chart <- ggplot(map_data) +
-  geom_sf(aes(fill = status), color = "white", linewidth = 0.4) +
-  geom_sf(data = filter(map_data, status == "No data"), fill = NA, color = site_colors[["border"]], linewidth = 0.4) +
-  geom_text(data = label_points, aes(x, y, label = state_abbr, color = status %in% c("Leading", "Trailing")),
-            family = chart_font, fontface = "bold", size = 2) +
-  facet_wrap(~measure, ncol = 3) +
-  ### outline the legend keys so the white "no data" key shows
-  scale_fill_manual(values = status_colors, drop = FALSE, name = NULL,
-                    guide = guide_legend(override.aes = list(color = site_colors[["border"]]))) +
-  scale_color_manual(values = c(`TRUE` = "white", `FALSE` = site_colors[["text"]]), guide = "none") +
-  coord_sf(datum = NA) +
-  labs(
-    title = "Where States Stand on Crime, Incarceration, and Recidivism",
-    subtitle = "Each measure splits states into thirds: lowest third leading, highest third trailing",
-    x = NULL, y = NULL,
-    caption = slide_caption(
-      "Recidivism uses each state's latest reported three-year reincarceration rate",
-      "(most are the 2020 or 2021 release cohort). States without a rate are white.",
-      source = paste(
-        "FBI Uniform Crime Reporting Program, state crime estimates; Bureau of Justice Statistics,",
-        "Prisoners in 2023; CSG Justice Center, 50 States, 1 Goal."
-      )
+map_sources <- c(
+  crime = "FBI Uniform Crime Reporting Program, state crime estimates.",
+  incarceration = "Bureau of Justice Statistics, Prisoners in 2023; U.S. Census Bureau, population estimates.",
+  recidivism = "CSG Justice Center, 50 States, 1 Goal."
+)
+map_chart <- hex_measure_map(
+  map_data, status_colors,
+  title = "Where States Stand on Crime, Incarceration, and Recidivism",
+  subtitle = "Each measure splits states into thirds: lowest third leading, highest third trailing",
+  caption = slide_caption(
+    "Recidivism uses each state's latest reported three-year reincarceration rate",
+    "(most are the 2020 or 2021 release cohort). States without a rate are white.",
+    source = paste(
+      "FBI Uniform Crime Reporting Program, state crime estimates; Bureau of Justice Statistics,",
+      "Prisoners in 2023; CSG Justice Center, 50 States, 1 Goal."
     )
-  ) +
-  theme_slide() +
-  theme(
-    panel.grid.major.y = element_blank(), axis.line.x = element_blank(), axis.ticks.x = element_blank(),
-    axis.text = element_blank(), legend.position = "top", legend.justification = "left",
-    legend.text = element_text(color = site_colors[["text"]], size = 10),
-    plot.margin = margin(14, 14, 10, 14)
   )
+)
 save_slide(map_chart, "slide-16-state-map", height = 4.6)
 map_chart
+
+### one map per measure, for slides that show them one at a time
+level_maps <- tibble(
+  key = c("crime", "incarceration", "recidivism"),
+  measure = levels(measures$measure),
+  title = c(paste0("Violent Crime Rate by State, ", crime_latest), "State Prison Population Rate by State, 2023",
+            "Three-Year Reincarceration Rate by State, Latest Cohort"),
+  note = c(
+    "Violent crimes (homicide, rape, robbery, aggravated assault) reported to police per 100,000 residents.",
+    "People under state prison jurisdiction at year end per 100,000 residents.",
+    "Each state's latest reported three-year reincarceration rate (most are the 2020 or 2021 release cohort). States without a rate are white."
+  )
+)
+for (i in seq_len(nrow(level_maps))) {
+  m <- level_maps[i, ]
+  single <- hex_measure_map(
+    filter(map_data, measure == m$measure), status_colors, title = m$title,
+    subtitle = "States split into thirds: lowest third leading, highest third trailing",
+    caption = slide_caption(m$note, source = map_sources[[m$key]])
+  )
+  save_slide(single, paste0("slide-16-state-map-", m$key))
+}
 ```
 
 ```{r}
@@ -1407,6 +1547,222 @@ all_trailing <- state_list("Trailing")
 
 - **Leading on all three:** `r all_leading`
 - **Trailing on all three:** `r all_trailing`
+
+### 16-alt: Which states improved most
+
+```{r}
+#| label: slide-16-alt
+#| fig-height: 4.6
+### each state's % change over about 10 years on the same three measures; a
+### decline is improvement, so the largest declines are most improved
+change_from_crime <- crime_latest - 10
+change_from_prison <- 2013
+
+state_pop <- read_rds(jr_data_path("analysis", "census", "pep", "census_pep_state.rds")) |>
+  filter(group == "Total") |>
+  transmute(year, state_abbr = as.character(state_abbr), pop_total)
+
+crime_change_state <- read_rds(jr_data_path("analysis", "fbi", "srs", "fbi_srs_estimated_crimes_state.rds")) |>
+  filter(indicator == "Incidents reported", group %in% violent_offenses, year %in% c(change_from_crime, crime_latest)) |>
+  group_by(state_abbr = as.character(state_abbr), year) |>
+  summarise(rate = 1e5 * sum(n) / first(pop_total), .groups = "drop") |>
+  group_by(state_abbr) |>
+  summarise(from = rate[year == change_from_crime], to = rate[year == crime_latest], .groups = "drop") |>
+  mutate(measure = paste0("Violent crime rate, ", change_from_crime, "–", crime_latest))
+
+prison_change_state <- bind_rows(
+  nps |> filter(year == change_from_prison) |> select(year, state_abbr, prison_pop),
+  prisoners_2023 |> filter(!is.na(state_abbr)) |> select(year, state_abbr, prison_pop)
+) |>
+  inner_join(state_pop, by = c("year", "state_abbr")) |>
+  mutate(rate = 1e5 * prison_pop / pop_total) |>
+  group_by(state_abbr) |>
+  filter(n() == 2, !anyNA(rate)) |>
+  summarise(from = rate[year == change_from_prison], to = rate[year == 2023], .groups = "drop") |>
+  mutate(measure = paste0("State prison population rate, ", change_from_prison, "–2023"))
+
+### csg's published change, from each state's cohort about 10 years earlier
+recid_change_state <- csg_states |>
+  transmute(state_abbr = state.abb[match(state_name, state.name)], from = from_rate, to = to_rate,
+            change = pct_change, measure = "Reincarceration rate, about 10 years")
+
+changes <- bind_rows(
+  mutate(crime_change_state, change = pct_change(from, to)),
+  mutate(prison_change_state, change = pct_change(from, to)),
+  recid_change_state
+) |>
+  group_by(measure) |>
+  mutate(status = tercile_status(change, labels = names(improve_colors)[1:3])) |>
+  ungroup() |>
+  mutate(measure = factor(measure, levels = unique(measure)))
+change_map_data <- hex_map_data(hex, changes, improve_colors)
+
+### whether some states whose rate rose land in the middle third, on any measure
+rises_in_middle <- any(changes$status == "Middle" & changes$change > 0, na.rm = TRUE)
+change_caption <- slide_caption(
+  "Each measure splits states into thirds by their % change: the largest declines are most improved.",
+  if (rises_in_middle) {
+    "On some measures the rate rose in more than a third of states, so the middle third includes some increases."
+  } else {
+    "Every state where the rate rose is in the least improved third."
+  },
+  "Recidivism compares each state's latest release cohort with its cohort about 10 years earlier, as CSG published it.",
+  "States without data are white.",
+  source = paste(
+    "FBI Uniform Crime Reporting Program, state crime estimates; Bureau of Justice Statistics, National Prisoner",
+    "Statistics and Prisoners in 2023; U.S. Census Bureau, population estimates; CSG Justice Center, 50 States, 1 Goal."
+  )
+)
+change_chart <- hex_measure_map(
+  change_map_data, improve_colors,
+  title = "Which States Improved Most on Crime, Incarceration, and Recidivism",
+  subtitle = "Each measure splits states into thirds by their change over about 10 years",
+  caption = change_caption
+)
+save_slide(change_chart, "slide-16b-state-map-change", height = 4.6)
+change_chart
+
+change_maps <- tibble(
+  key = c("crime", "incarceration", "recidivism"),
+  measure = levels(changes$measure),
+  title = c(paste0("Change in Violent Crime Rate by State, ", change_from_crime, "–", crime_latest),
+            paste0("Change in State Prison Population Rate by State, ", change_from_prison, "–2023"),
+            "Change in Three-Year Reincarceration Rate by State, About 10 Years"),
+  note = c(
+    "% change in violent crimes reported to police per 100,000 residents.",
+    "% change in people under state prison jurisdiction at year end per 100,000 residents.",
+    "% change from each state's release cohort about 10 years earlier to its latest, as CSG published it. States without data are white."
+  ),
+  source = c(
+    map_sources[["crime"]],
+    "Bureau of Justice Statistics, National Prisoner Statistics and Prisoners in 2023; U.S. Census Bureau, population estimates.",
+    "CSG Justice Center, 50 States, 1 Goal: Recidivism Rate Trends Over the Past Decade (2026)."
+  )
+)
+for (i in seq_len(nrow(change_maps))) {
+  m <- change_maps[i, ]
+  breaks <- changes |>
+    filter(measure == m$measure) |>
+    pull(change) |>
+    quantile(c(1 / 3, 2 / 3), na.rm = TRUE)
+  single <- hex_measure_map(
+    filter(change_map_data, measure == m$measure), improve_colors, title = m$title,
+    subtitle = paste0("Most improved: down ", round(abs(breaks[[1]])), "% or more. Least improved: ",
+                      if_else(breaks[[2]] < 0, paste0("down less than ", round(abs(breaks[[2]])), "%"),
+                              paste0("up ", round(breaks[[2]]), "% or more")),
+                      ", including any rise."),
+    caption = slide_caption(m$note, "States are split into thirds by their % change.", source = m$source)
+  )
+  save_slide(single, paste0("slide-16b-state-map-change-", m$key))
+}
+```
+
+```{r}
+#| label: slide-16-alt-key-numbers
+#| results: asis
+for (m in levels(changes$measure)) {
+  d <- filter(changes, measure == m)
+  breaks <- quantile(d$change, c(1 / 3, 2 / 3), na.rm = TRUE)
+  cat("- **", m, ":** ", nrow(d), " states. Most improved: down ", round(abs(breaks[[1]])),
+      "% or more. Least improved: above ", pct_label(breaks[[2]]), ". The rate rose in ",
+      sum(d$change > 0), " states.\n", sep = "")
+}
+change_wide <- changes |>
+  select(state_abbr, measure, status) |>
+  pivot_wider(names_from = measure, values_from = status)
+improved_all <- change_wide |>
+  filter(if_all(-state_abbr, \(x) x %in% "Most improved")) |>
+  pull(state_abbr)
+cat("- **Most improved on all three:** ", if (length(improved_all)) paste(sort(improved_all), collapse = ", ") else "none", "\n", sep = "")
+```
+
+### 16-alt2: Level and change together
+
+```{r}
+#| label: slide-16-alt2
+#| fig-height: 4.8
+### each state's current level (below or above the median) with its ~10-year
+### change (fell improve_cut% or more, or not), so states that stayed low get credit
+improve_cut <- 10
+level_change <- inner_join(
+  measures |> transmute(state_abbr, key = as.integer(measure), level = value),
+  changes |> transmute(state_abbr, key = as.integer(measure), change),
+  by = c("state_abbr", "key")
+) |>
+  group_by(key) |>
+  mutate(status = level_change_status(level, change, improve_cut)) |>
+  ungroup() |>
+  mutate(measure = factor(levels(measures$measure)[key], levels = levels(measures$measure)))
+level_change_data <- hex_map_data(hex, level_change, level_change_colors)
+
+level_change_chart <- hex_measure_map(
+  level_change_data, level_change_colors,
+  title = "Where States Stand and How They Changed on Crime, Incarceration, and Recidivism",
+  subtitle = paste0("Low or high: below or above the median state today. Improving: rate fell ",
+                    improve_cut, "% or more over about 10 years."),
+  caption = slide_caption(
+    paste0("Holding means the rate fell less than ", improve_cut, "% or rose."),
+    paste0("Change periods: violent crime ", change_from_crime, "–", crime_latest, "; state prison ",
+           change_from_prison, "–2023; recidivism from each state's release cohort about 10 years"),
+    "earlier to its latest, as CSG published it. States without both a current rate and a change are white.",
+    source = paste(
+      "FBI Uniform Crime Reporting Program, state crime estimates; Bureau of Justice Statistics, National Prisoner",
+      "Statistics and Prisoners in 2023; U.S. Census Bureau, population estimates; CSG Justice Center, 50 States, 1 Goal."
+    )
+  ),
+  dark = c("Low and improving", "High and holding")
+)
+save_slide(level_change_chart, "slide-16c-state-map-level-change", height = 4.8)
+level_change_chart
+
+### one map per measure, for slides that show them one at a time; the median
+### is taken over the states with both a level and a change, as the status is
+level_change_maps <- tibble(
+  key = c("crime", "incarceration", "recidivism"),
+  measure = levels(level_change$measure),
+  title = c(
+    paste0("Violent Crime Rate by State: Level and Change, ", change_from_crime, "–", crime_latest),
+    paste0("State Prison Population Rate by State: Level and Change, ", change_from_prison, "–2023"),
+    "Three-Year Reincarceration Rate by State: Level and Change"
+  ),
+  median_text = c(\(x) paste(comma(x), "per 100,000"), \(x) paste(comma(x), "per 100,000"), \(x) percent(x, 1)),
+  since = c(paste("since", change_from_crime), paste("since", change_from_prison), "over about 10 years"),
+  note = c(
+    paste0("Violent crimes (homicide, rape, robbery, aggravated assault) reported to police per 100,000 residents, ",
+           crime_latest, "."),
+    "People under state prison jurisdiction at year end per 100,000 residents, 2023.",
+    paste("Each state's latest reported three-year reincarceration rate (most are the 2020 or 2021 release cohort),",
+          "and its change from the cohort about 10 years earlier, as CSG published it. States without both are white.")
+  ),
+  source = c(map_sources[["crime"]], change_maps$source[2:3])
+)
+for (i in seq_len(nrow(level_change_maps))) {
+  m <- level_change_maps[i, ]
+  mid <- median(filter(level_change, measure == m$measure)$level, na.rm = TRUE)
+  single_data <- filter(level_change_data, measure == m$measure)
+  single <- hex_measure_map(
+    single_data, level_change_colors, title = m$title,
+    subtitle = paste0("Low or high: below or above the median state (", m$median_text[[1]](mid),
+                      "). Improving: rate fell ", improve_cut, "% or more ", m$since, "."),
+    caption = slide_caption(m$note, paste0("Holding means the rate fell less than ", improve_cut, "% or rose."),
+                            source = m$source, width = 130),
+    dark = c("Low and improving", "High and holding")
+  ) +
+    ### one row of keys is wider than the single map, so lows and highs go in
+    ### columns, listing only the statuses this map uses
+    scale_fill_manual(values = level_change_colors, breaks = intersect(names(level_change_colors), single_data$status),
+                      name = NULL, guide = guide_legend(nrow = 2, override.aes = list(color = site_colors[["border"]])))
+  save_slide(single, paste0("slide-16c-state-map-level-change-", m$key))
+}
+```
+
+```{r}
+#| label: slide-16-alt2-key-numbers
+level_change |>
+  count(measure, status) |>
+  pivot_wider(names_from = status, values_from = n, values_fill = 0) |>
+  knitr::kable()
+```
 
 ## Slide 16b: New Jersey
 
@@ -1631,7 +1987,7 @@ mo_adm_chart <- ggplot(mo_bands, aes(year, value)) +
   scale_fill_manual(values = mo_parts, guide = "none") +
   scale_color_manual(values = mo_parts, guide = "none") +
   scale_x_continuous(breaks = seq(mo_adm_years[1], mo_adm_years[2], 3), expand = expansion(add = c(0.6, 0))) +
-  scale_y_continuous(labels = compact_label, limits = c(0, NA), expand = expansion(mult = c(0, 0.2))) +
+  zero_y_scale(max(summarise(mo_bands, v = sum(value), .by = year)$v), labels = compact_label, top = 0.2) +
   coord_cartesian(clip = "off") +
   labs(
     title = paste0("Missouri: Prison Admissions by Type, Fiscal ", mo_adm_years[1], "–", mo_adm_years[2]),
