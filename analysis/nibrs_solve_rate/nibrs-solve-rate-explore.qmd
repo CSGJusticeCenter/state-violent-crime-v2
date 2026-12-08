@@ -143,7 +143,7 @@ mix_chart <- ggplot(mix, aes(share, offense, fill = relationship, group = relati
                 color = relationship %in% c("Intimate partner", "Family")),
             position = position_stack(vjust = 0.5, reverse = TRUE),
             family = chart_font, fontface = "bold", size = 3.3) +
-  facet_grid(crime_cat ~ ., scales = "free_y", space = "free_y") +
+  facet_grid(crime_cat ~ ., scales = "free_y", space = "free_y", switch = "y") +
   scale_fill_manual(values = relationship_colors, name = NULL,
                     guide = guide_legend(nrow = 1, reverse = FALSE)) +
   scale_color_manual(values = c(`TRUE` = "white", `FALSE` = site_colors[["text"]]), guide = "none") +
@@ -162,7 +162,9 @@ mix_chart <- ggplot(mix, aes(share, offense, fill = relationship, group = relati
         legend.text = element_text(size = 10.5, color = site_colors[["text"]]),
         axis.text.y = element_text(color = site_colors[["text"]], size = 11.5),
         panel.grid.major.y = element_blank(),
-        strip.text.y = element_text(angle = 0, hjust = 0),
+        legend.location = "plot",
+        strip.placement = "outside",
+        strip.text.y.left = element_text(angle = 0, hjust = 0),
         axis.line.x = element_blank(), axis.ticks.x = element_blank())
 save_nibrs(mix_chart, "us-relationship-mix", height = 6)
 mix_chart

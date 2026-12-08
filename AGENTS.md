@@ -66,6 +66,10 @@ quarto::quarto_render("index-agency-level-analysis.qmd",
 - Page 1 reuses `backlog_charts()` with handout titles. Pages 2–5 read the handout's CSVs through `analysis/crime_wo_conseq/helpers.R`, so they match the printed handout. Page 5 pools the same national series by 5-year period, as page 3 does, with the same footnote.
 - Map classes come from `solved_share_class()` and `unsolved_share_class()`. The solved map bins the rounded percent it prints. The unsolved map splits at exactly half.
 
+## NIBRS relationship page
+
+- `analysis/nibrs_solve_rate/nibrs-solve-rate-explore.qmd` (`NIBRS` in 02) renders to `_site/analysis/nibrs_solve_rate/`. It reads the CSVs that `analysis/nibrs_solve_rate/01-prep-nibrs-relationship.R` writes to `analysis/nibrs_solve_rate/data/`.
+
 ## Table rules
 
 - Build tables with `reactable_template()`. Its default cell shows missing values as `na_text`, a dash that screen readers hear as "not available", and sorts them last. Use cell functions, not `colFormat()` or `na`, which can't render that HTML.

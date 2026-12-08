@@ -1,6 +1,6 @@
 ## State violent crime interactive pages
 
-Quarto site with one page per state plus DC (`state-viol-crime.qmd`), a backlog-charts-only page per state plus DC (`state-backlog-viz-only.qmd`) , a national page (`index.qmd`), an agency-level page comparing big-city police departments (`index-agency-level-analysis.qmd`) and interactive versions of the Crime Without Consequence handout's charts (`handout-charts.qmd`). Pages render to `_site/`, which is uploaded to Netlify from a local machine. `_site/` is not committed.
+Quarto site with one page per state plus DC (`state-viol-crime.qmd`), a backlog-charts-only page per state plus DC (`state-backlog-viz-only.qmd`) , a national page (`index.qmd`), an agency-level page comparing big-city police departments (`index-agency-level-analysis.qmd`), interactive versions of the Crime Without Consequence handout's charts (`handout-charts.qmd`) and a NIBRS page on solve rates by victim–offender relationship (`analysis/nibrs_solve_rate/nibrs-solve-rate-explore.qmd`). Pages render to `_site/`, which is uploaded to Netlify from a local machine. `_site/` is not committed.
 
 Site: https://csg-state-violent-crime.netlify.app/ (password-protected; ask the team for the password)
 
