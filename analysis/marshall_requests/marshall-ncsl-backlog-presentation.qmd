@@ -17,15 +17,15 @@ fig-height: 5.6
 how to use this file
 
 - render from the project root:
-  quarto::quarto_render("analysis/ncsl_backlog/ncsl-backlog-presentation.qmd")
-- each chart is also saved to analysis/ncsl_backlog/png/ as a png for the slides,
+  quarto::quarto_render("analysis/marshall_requests/marshall-ncsl-backlog-presentation.qmd")
+- each chart is also saved to analysis/marshall_requests/png/backlog/ as a png for the slides,
   with and without its caption
 - the "key numbers" chunk under each chart holds every number the text uses
 -->
 
 These charts are drafts for the backlog slide deck, national only. Each slide section
 shows the chart and the numbers worth quoting. The same chart is saved as a PNG in
-`analysis/ncsl_backlog/png/`.
+`analysis/marshall_requests/png/backlog/`.
 
 ## Data files
 
@@ -50,7 +50,7 @@ source("R/page-data.R")
 source("analysis/marshall_requests/helpers.R")
 source("analysis/crime_wo_conseq/helpers.R")
 
-png_dir <- "analysis/ncsl_backlog/png"
+png_dir <- file.path(marshall_png_dir, "backlog")
 save_backlog_slide <- function(plot, name, ...) save_slide(plot, name, dir = png_dir, ...)
 
 source_text <- "FBI Uniform Crime Reporting Program, state crime estimates and clearances."
