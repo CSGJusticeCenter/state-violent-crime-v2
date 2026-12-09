@@ -1,0 +1,370 @@
+---
+title: "NCSL backlog presentation charts"
+format:
+  html:
+    embed-resources: true
+    toc: true
+    toc-depth: 2
+execute:
+  echo: false
+  warning: false
+  message: false
+fig-width: 10
+fig-height: 5.6
+---
+
+<!--
+how to use this file
+
+- render from the project root:
+  quarto::quarto_render("analysis/ncsl_backlog/ncsl-backlog-presentation.qmd")
+- each chart is also saved to analysis/ncsl_backlog/png/ as a png for the slides,
+  with and without its caption
+- the "key numbers" chunk under each chart holds every number the text uses
+-->
+
+These charts are drafts for the backlog slide deck, national only. Each slide section
+shows the chart and the numbers worth quoting. The same chart is saved as a PNG in
+`analysis/ncsl_backlog/png/`.
+
+## Data files
+
+- **1965–2025 national series (slides 1 and 2):** `analysis/crime_wo_conseq/national-1965-2025.csv`,
+  the series behind the Crime Without Consequence handout
+- **2020–2025 solve rates and backlog (slides 3 and 4):** the FBI state crime estimates and
+  clearances in the data library (`analysis/fbi/srs/fbi_srs_estimated_crimes_state.rds`),
+  read the same way as the site's U.S. page
+
+```{r}
+#| label: setup
+### quarto runs chunks from this file's folder, so point them at the project root
+knitr::opts_knit$set(root.dir = normalizePath("../.."))
+```
+
+```{r}
+#| label: shared-data
+library(tidyverse)
+library(scales)
+
+source("R/page-data.R")
+source("analysis/marshall_requests/helpers.R")
+source("analysis/crime_wo_conseq/helpers.R")
+
+png_dir <- "analysis/ncsl_backlog/png"
+save_backlog_slide <- function(plot, name, ...) save_slide(plot, name, dir = png_dir, ...)
+
+source_text <- "FBI Uniform Crime Reporting Program, state crime estimates and clearances."
+illinois_note <- "Solve rates leave out Illinois, which has no reliable clearance data."
+nibrs_note <- paste("The 2021 drop comes in part from the FBI's switch to incident-based reporting,",
+                    "when many agencies didn't report a full year.")
+
+### teal fills are too light for text on white, so offense labels use dark teal
+offense_text_colors <- replace(offense_colors, "Rape", site_colors[["dark_teal"]])
+
+national <- read_national()
+
+srs <- read_srs_state()
+coverage <- read_solve_coverage()
+
+### the same reads as the site's u.s. backlog charts
+us <- us_solve_trend(srs, backlog_first_year) |>
+  add_backlog(coverage)
+us_offense <- us_solve_trend(srs, backlog_first_year, by_offense = TRUE) |>
+  add_backlog(coverage)
+latest_year <- max(us$year)
+
+### the u.s. pools states, so no year or offense should be hidden
+if (anyNA(us$incidents_unsolved) || anyNA(us_offense$incidents_unsolved) || any(us_offense$unsplit)) {
+  stop("A U.S. year or offense has a hidden solve rate, so the backlog would be a minimum", call. = FALSE)
+}
+
+### the handout series and the site's numbers should give the same backlog
+check <- national |>
+  filter(year >= backlog_first_year) |>
+  select(year, national_unsolved = incidents_unsolved) |>
+  inner_join(select(us, year, incidents_unsolved), by = "year")
+if (any(abs(check$national_unsolved / check$incidents_unsolved - 1) > 0.005)) {
+  stop("The national series and the site's U.S. numbers differ by more than 0.5%", call. = FALSE)
+}
+
+fmt_n <- function(x) comma(round(x))
+fmt_pct <- function(x) percent(x, 1)
+```
+
+## Slide 1: Solve rates have fallen for decades
+
+```{r}
+#| label: slide-01
+long_run <- national |>
+  transmute(year, value = pct_solved)
+
+### the first, lowest and latest years get labels
+long_run_labels <- bind_rows(
+  slice_min(long_run, year, n = 1),
+  slice_min(long_run, value, n = 1),
+  slice_max(long_run, year, n = 1)
+) |>
+  distinct(year, .keep_all = TRUE) |>
+  mutate(label = paste0(fmt_pct(value), "\n", year),
+         vjust = if_else(value == min(long_run$value), 1.4, -0.5))
+
+long_run_chart <- ggplot(long_run, aes(year, value)) +
+  geom_line(color = site_colors[["navy"]], linewidth = 1.1) +
+  geom_point(data = long_run_labels, shape = 21, size = 2.6, stroke = 0.8,
+             fill = site_colors[["navy"]], color = "white") +
+  slide_text(data = long_run_labels, aes(label = label, vjust = vjust), lineheight = 0.95,
+             fontface = "bold", size = 3.6, color = site_colors[["navy"]]) +
+  scale_x_continuous(breaks = seq(1965, 2025, 10), expand = expansion(add = 2)) +
+  scale_y_continuous(labels = label_percent(1), expand = line_y_expand) +
+  coord_cartesian(clip = "off") +
+  labs(
+    title = paste0("Share of Violent Crimes Solved in the U.S., ", min(long_run$year), "–", latest_year),
+    x = NULL, y = NULL,
+    caption = slide_caption(
+      "A crime is solved when police clear it by arrest or by exceptional means.",
+      "Figures for 1965–1978 compiled by Crime Index.", nibrs_note, illinois_note,
+      source = source_text
+    )
+  ) +
+  theme_slide() +
+  theme(plot.margin = margin(14, 24, 10, 14))
+save_backlog_slide(long_run_chart, "slide-01-solve-rate-long-run")
+long_run_chart
+```
+
+```{r}
+#| label: slide-01-key-numbers
+first_rate <- slice_min(long_run, year, n = 1)
+low_rate <- slice_min(long_run, value, n = 1)
+last_rate <- slice_max(long_run, year, n = 1)
+```
+
+- **`r first_rate$year`:** `r fmt_pct(first_rate$value)` of violent crimes solved.
+- **Lowest:** `r fmt_pct(low_rate$value)` in `r low_rate$year`.
+- **`r last_rate$year`:** `r fmt_pct(last_rate$value)`,
+  `r round(100 * (first_rate$value - last_rate$value))` points below `r first_rate$year`.
+
+## Slide 2: More crimes go unsolved than solved
+
+```{r}
+#| label: slide-02
+five_year <- periods(filter(national, year >= 1966), 5) |>
+  mutate(label = fct_inorder(label))
+
+five_year_long <- five_year |>
+  select(label, Solved = incidents_solved, Unsolved = incidents_unsolved) |>
+  pivot_longer(-label, names_to = "status", values_to = "n") |>
+  mutate(status = factor(status, c("Unsolved", "Solved")))
+
+### band names sit at the right end of the last bar
+last_period <- slice_tail(five_year, n = 1)
+band_labels <- tibble(
+  status = c("Solved", "Unsolved"),
+  y = c(last_period$incidents_solved / 2,
+        last_period$incidents_solved + last_period$incidents_unsolved / 2),
+  color = site_colors[c("blue", "navy")]
+)
+
+five_year_chart <- ggplot(five_year_long, aes(label, n, fill = status)) +
+  geom_col(width = 0.72) +
+  slide_text(data = five_year, aes(label, incidents_solved / 2, label = fmt_pct(pct_solved)),
+             inherit.aes = FALSE, color = "white", fontface = "bold", size = 3.2) +
+  slide_text(data = band_labels, aes(x = nrow(five_year) + 0.5, y = y, label = status), inherit.aes = FALSE,
+             hjust = 0, fontface = "bold", size = 3.9, color = band_labels$color) +
+  scale_fill_manual(values = c(Solved = site_colors[["blue"]], Unsolved = site_colors[["pale_blue"]])) +
+  zero_y_scale(max(five_year$incidents_reported), labels = label_number(scale_cut = cut_short_scale())) +
+  coord_cartesian(clip = "off") +
+  labs(
+    title = paste0("Violent Crimes Solved and Unsolved in the U.S., 1966–", latest_year),
+    subtitle = "Average violent crimes reported per year, by 5-year period, with the share solved",
+    x = NULL, y = NULL,
+    caption = slide_caption(
+      "Each solve rate is total solved over total reported in the period.",
+      "Figures for 1966–1978 compiled by Crime Index.", illinois_note,
+      source = source_text
+    )
+  ) +
+  theme_slide() +
+  theme(axis.text.x = element_text(size = 8.5))
+save_backlog_slide(five_year_chart, "slide-02-solved-unsolved-5yr")
+five_year_chart
+```
+
+```{r}
+#| label: slide-02-key-numbers
+first_period <- slice_head(five_year, n = 1)
+majority_unsolved <- filter(five_year, pct_solved < 0.5)
+```
+
+- **`r first_period$label`:** `r fmt_pct(first_period$pct_solved)` solved, about
+  `r fmt_n(first_period$incidents_unsolved)` unsolved a year.
+- **`r last_period$label`:** `r fmt_pct(last_period$pct_solved)` solved, about
+  `r fmt_n(last_period$incidents_unsolved)` unsolved a year.
+- **Periods with fewer than half solved:** `r nrow(majority_unsolved)` of `r nrow(five_year)`.
+
+## Slide 3: The backlog keeps growing
+
+```{r}
+#| label: slide-03
+mid_year <- 2022.5
+mid_gap <- us |>
+  summarise(y = mean(approx(year, (incidents_reported + incidents_solved) / 2, mid_year)$y))
+
+reported_chart <- ggplot(us, aes(year)) +
+  geom_ribbon(aes(ymin = incidents_solved, ymax = incidents_reported), fill = site_colors[["pale_blue"]]) +
+  slide_text(data = mid_gap, aes(x = mid_year, y = y), label = "Unsolved",
+             fontface = "bold", size = 4, color = site_colors[["text"]]) +
+  geom_line(aes(y = incidents_reported), color = site_colors[["navy"]], linewidth = 1.1) +
+  geom_line(aes(y = incidents_solved), color = site_colors[["blue"]], linewidth = 1.1, linetype = "22") +
+  geom_point(aes(y = incidents_reported), shape = 21, size = 2.6, stroke = 0.8,
+             fill = site_colors[["navy"]], color = "white") +
+  geom_point(aes(y = incidents_solved), shape = 23, size = 2.8, stroke = 0.8,
+             fill = site_colors[["blue"]], color = "white") +
+  slide_text(aes(y = incidents_reported, label = compact_label(incidents_reported)),
+             vjust = -1.1, size = 3.4, color = site_colors[["navy"]]) +
+  slide_text(aes(y = incidents_solved, label = compact_label(incidents_solved)),
+             vjust = 2, size = 3.4, color = site_colors[["blue"]]) +
+  annotate("text", x = latest_year + 0.25, y = last(us$incidents_reported), label = "Reported",
+           hjust = 0, family = chart_font, fontface = "bold", size = 3.9, color = site_colors[["navy"]]) +
+  annotate("text", x = latest_year + 0.25, y = last(us$incidents_solved), label = "Solved",
+           hjust = 0, family = chart_font, fontface = "bold", size = 3.9, color = site_colors[["blue"]]) +
+  scale_x_continuous(breaks = us$year, expand = expansion(add = 0.4)) +
+  zero_y_scale(max(us$incidents_reported) * 1.1, labels = label_number(scale_cut = cut_short_scale())) +
+  coord_cartesian(clip = "off") +
+  labs(
+    title = paste0("Violent Crimes Reported, Solved, and Unsolved in the U.S., ", backlog_first_year, "–", latest_year),
+    x = NULL, y = NULL,
+    caption = slide_caption(illinois_note, source = source_text)
+  ) +
+  theme_slide()
+save_backlog_slide(reported_chart, "slide-03-reported-solved")
+reported_chart
+```
+
+```{r}
+#| label: slide-03b
+backlog_total <- last(us$backlog)
+
+backlog_chart <- ggplot(us, aes(year, backlog)) +
+  geom_area(fill = site_colors[["navy"]]) +
+  geom_point(shape = 21, size = 2.6, stroke = 0.8, fill = site_colors[["navy"]], color = "white") +
+  slide_text(aes(label = compact_label(backlog)), vjust = -1.1, size = 3.6, fontface = "bold",
+             color = site_colors[["navy"]]) +
+  scale_x_continuous(breaks = us$year, expand = expansion(add = 0.3)) +
+  zero_y_scale(backlog_total * 1.1, labels = label_number(scale_cut = cut_short_scale())) +
+  coord_cartesian(clip = "off") +
+  labs(
+    title = paste0("Unsolved Violent Crimes Added Since ", backlog_first_year),
+    subtitle = paste0("Running total of unsolved violent crimes in the U.S., ", backlog_first_year, "–", latest_year,
+                      ", on top of unsolved crimes from earlier years"),
+    x = NULL, y = NULL,
+    caption = slide_caption(illinois_note, source = source_text)
+  ) +
+  theme_slide() +
+  theme(plot.margin = margin(14, 24, 10, 14))
+save_backlog_slide(backlog_chart, "slide-03b-backlog")
+backlog_chart
+```
+
+```{r}
+#| label: slide-03-key-numbers
+us_first <- slice_min(us, year, n = 1)
+us_last <- slice_max(us, year, n = 1)
+```
+
+- **Reported:** `r fmt_n(us_first$incidents_reported)` violent crimes in `r us_first$year`,
+  `r fmt_n(us_last$incidents_reported)` in `r us_last$year`.
+- **Solved in `r us_last$year`:** `r fmt_pct(us_last$pct_solved)`
+  (`r fmt_pct(us_first$pct_solved)` in `r us_first$year`).
+- **Backlog:** `r fmt_n(backlog_total)` violent crimes went unsolved from
+  `r backlog_first_year` to `r latest_year`, about `r fmt_n(backlog_total / nrow(us))` a year.
+
+## Slide 4: Most of the backlog is assaults
+
+```{r}
+#| label: slide-04
+### aggravated assault at the bottom of the stack, as on the site
+stack_order <- names(offense_colors)
+offense_backlog <- us_offense |>
+  mutate(group = factor(group, levels = rev(stack_order)))
+
+### each band's name and total at the middle of its last-year slice
+band_ends <- offense_backlog |>
+  filter(year == latest_year) |>
+  arrange(match(group, stack_order)) |>
+  mutate(top = cumsum(backlog), y = top - backlog / 2,
+         label = paste0(group, ": ", compact_label(backlog)))
+
+offense_backlog_chart <- ggplot(offense_backlog, aes(year, backlog, fill = group)) +
+  geom_area(color = "white", linewidth = 0.3) +
+  slide_text(data = band_ends, aes(x = latest_year + 0.12, y = y, label = label, color = group),
+             hjust = 0, fontface = "bold", size = 3.6) +
+  scale_fill_manual(values = offense_colors) +
+  scale_color_manual(values = offense_text_colors) +
+  scale_x_continuous(breaks = unique(offense_backlog$year), expand = expansion(add = c(0.3, 0))) +
+  zero_y_scale(sum(band_ends$backlog), labels = label_number(scale_cut = cut_short_scale())) +
+  coord_cartesian(clip = "off") +
+  labs(
+    title = paste0("Unsolved Violent Crimes Added Since ", backlog_first_year, ", by Offense"),
+    subtitle = paste0("Running total of unsolved violent crimes in the U.S., ", backlog_first_year, "–", latest_year),
+    x = NULL, y = NULL,
+    caption = slide_caption(illinois_note, source = source_text)
+  ) +
+  theme_slide() +
+  theme(plot.margin = margin(14, 150, 10, 14))
+save_backlog_slide(offense_backlog_chart, "slide-04-backlog-by-offense")
+offense_backlog_chart
+```
+
+```{r}
+#| label: slide-04b
+offense_rates <- us_offense |>
+  transmute(year, series = group, value = pct_solved)
+
+### first and last values above each point; rape's first value sits below,
+### since it starts level with robbery
+rate_ends <- offense_rates |>
+  filter(year %in% range(year)) |>
+  mutate(vjust = if_else(series == "Rape" & year == min(year), 2, -1.1))
+rate_names <- filter(offense_rates, year == max(year))
+
+offense_rate_chart <- ggplot(offense_rates, aes(year, value, color = series)) +
+  geom_line(linewidth = 1.1) +
+  geom_point(aes(fill = series), shape = 21, size = 2.2, stroke = 0.7, color = "white") +
+  slide_text(data = rate_ends, aes(label = fmt_pct(value), vjust = vjust), size = 3.4) +
+  slide_text(data = rate_names, aes(label = series), hjust = 0, nudge_x = 0.12, fontface = "bold", size = 3.9) +
+  scale_color_manual(values = offense_text_colors) +
+  scale_fill_manual(values = offense_colors) +
+  scale_x_continuous(breaks = unique(offense_rates$year), expand = expansion(add = c(0.3, 0.3))) +
+  scale_y_continuous(labels = label_percent(1), expand = line_y_expand) +
+  coord_cartesian(clip = "off") +
+  labs(
+    title = paste0("Share of Violent Crimes Solved in the U.S. by Offense, ", backlog_first_year, "–", latest_year),
+    x = NULL, y = NULL,
+    caption = slide_caption(nibrs_note, illinois_note, source = source_text)
+  ) +
+  theme_slide() +
+  theme(plot.margin = margin(14, 150, 10, 14))
+save_backlog_slide(offense_rate_chart, "slide-04b-solve-rate-by-offense")
+offense_rate_chart
+```
+
+```{r}
+#| label: slide-04-key-numbers
+offense_summary <- us_offense |>
+  group_by(group) |>
+  summarise(backlog = last(backlog), first_rate = first(pct_solved), last_rate = last(pct_solved)) |>
+  mutate(share = backlog / sum(backlog)) |>
+  arrange(desc(backlog))
+```
+
+```{r}
+#| label: slide-04-bullets
+#| results: asis
+cat(paste0(
+  "- **", offense_summary$group, ":** ", fmt_n(offense_summary$backlog), " unsolved since ",
+  backlog_first_year, " (", fmt_pct(offense_summary$share), " of the backlog); solve rate ",
+  fmt_pct(offense_summary$first_rate), " in ", backlog_first_year, ", ",
+  fmt_pct(offense_summary$last_rate), " in ", latest_year, ".\n"
+), sep = "")
+```
