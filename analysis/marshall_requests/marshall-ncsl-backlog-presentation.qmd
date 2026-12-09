@@ -54,7 +54,8 @@ png_dir <- file.path(marshall_png_dir, "backlog")
 save_backlog_slide <- function(plot, name, ...) save_slide(plot, name, dir = png_dir, ...)
 
 source_text <- "FBI Uniform Crime Reporting Program, state crime estimates and clearances."
-illinois_note <- "Solve rates leave out Illinois, which has no reliable clearance data."
+illinois_note <- paste("U.S. solve rates leave out Illinois, which did not report enough data to the FBI",
+                       "on whether crimes were solved to make reliable estimates.")
 nibrs_note <- paste("The 2021 drop comes in part from the FBI's switch to incident-based reporting,",
                     "when many agencies didn't report a full year.")
 
@@ -244,23 +245,26 @@ reported_chart
 ```{r}
 #| label: slide-03b
 backlog_total <- last(us$backlog)
+backlog_top <- max(pretty(c(0, backlog_total * 1.1)))
 
 backlog_chart <- ggplot(us, aes(year, backlog)) +
   geom_area(fill = site_colors[["navy"]]) +
+  not_zero_note(backlog_first_year, x = backlog_first_year - 0.45, y = 0.5 * backlog_top,
+                line_top = 0.43 * backlog_top, line_bottom = 0.04 * backlog_top) +
   geom_point(shape = 21, size = 2.6, stroke = 0.8, fill = site_colors[["navy"]], color = "white") +
   slide_text(aes(label = compact_label(backlog)), vjust = -1.1, size = 3.6, fontface = "bold",
              color = site_colors[["navy"]]) +
-  scale_x_continuous(breaks = us$year, expand = expansion(add = 0.3)) +
-  zero_y_scale(backlog_total * 1.1, labels = label_number(scale_cut = cut_short_scale())) +
+  scale_x_continuous(breaks = us$year, expand = expansion(add = c(0.55, 0.3))) +
+  backlog_y_scale(backlog_total * 1.1) +
   coord_cartesian(clip = "off") +
   labs(
     title = paste0("Unsolved Violent Crimes Added Since ", backlog_first_year),
-    subtitle = paste0("Running total of unsolved violent crimes in the U.S., ", backlog_first_year, "–", latest_year,
-                      ", on top of unsolved crimes from earlier years"),
+    subtitle = paste0("Running total of unsolved violent crimes in the U.S., ", backlog_first_year, "–", latest_year),
     x = NULL, y = NULL,
     caption = slide_caption(illinois_note, source = source_text)
   ) +
   theme_slide() +
+  backlog_axis_theme(backlog_total * 1.1) +
   theme(plot.margin = margin(14, 24, 10, 14))
 save_backlog_slide(backlog_chart, "slide-03b-backlog")
 backlog_chart
@@ -295,14 +299,18 @@ band_ends <- offense_backlog |>
   mutate(top = cumsum(backlog), y = top - backlog / 2,
          label = paste0(group, ": ", compact_label(backlog)))
 
+offense_top <- max(pretty(c(0, sum(band_ends$backlog))))
+
 offense_backlog_chart <- ggplot(offense_backlog, aes(year, backlog, fill = group)) +
   geom_area(color = "white", linewidth = 0.3) +
+  not_zero_note(backlog_first_year, x = backlog_first_year - 0.45, y = 0.5 * offense_top,
+                line_top = 0.43 * offense_top, line_bottom = 0.04 * offense_top) +
   slide_text(data = band_ends, aes(x = latest_year + 0.12, y = y, label = label, color = group),
              hjust = 0, fontface = "bold", size = 3.6) +
   scale_fill_manual(values = offense_colors) +
   scale_color_manual(values = offense_text_colors) +
-  scale_x_continuous(breaks = unique(offense_backlog$year), expand = expansion(add = c(0.3, 0))) +
-  zero_y_scale(sum(band_ends$backlog), labels = label_number(scale_cut = cut_short_scale())) +
+  scale_x_continuous(breaks = unique(offense_backlog$year), expand = expansion(add = c(0.55, 0))) +
+  backlog_y_scale(sum(band_ends$backlog)) +
   coord_cartesian(clip = "off") +
   labs(
     title = paste0("Unsolved Violent Crimes Added Since ", backlog_first_year, ", by Offense"),
@@ -311,6 +319,7 @@ offense_backlog_chart <- ggplot(offense_backlog, aes(year, backlog, fill = group
     caption = slide_caption(illinois_note, source = source_text)
   ) +
   theme_slide() +
+  backlog_axis_theme(sum(band_ends$backlog)) +
   theme(plot.margin = margin(14, 150, 10, 14))
 save_backlog_slide(offense_backlog_chart, "slide-04-backlog-by-offense")
 offense_backlog_chart

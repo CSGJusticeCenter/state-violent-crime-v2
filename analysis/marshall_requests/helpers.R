@@ -82,6 +82,44 @@ zero_y_scale <- function(max_value, labels = comma, top = 0.04) {
                      expand = expansion(mult = c(0, top)))
 }
 
+### backlog charts' y axis, as on the site: zero_y_scale()'s breaks, with a bold
+### "?" at the baseline, since the backlog from earlier years is unknown, and
+### +1M, +2M above it
+backlog_y_scale <- function(max_value, top = 0.04) {
+  compact <- label_number(scale_cut = cut_short_scale())
+  zero_y_scale(max_value, labels = \(x) if_else(x == 0, "?", paste0("+", compact(x))), top = top)
+}
+
+### the "?" in bold text color, for the same max_value; goes after theme_slide(),
+### which would replace it. ggtext's element_markdown() doesn't style axis labels
+### under ggplot2 4, so this uses per-label element_text(), which ggplot2 warns
+### is unsupported
+backlog_axis_theme <- function(max_value) {
+  zero <- pretty(c(0, max_value)) == 0
+  suppressWarnings(theme(axis.text.y = element_text(
+    face = if_else(zero, "bold", "plain"),
+    color = if_else(zero, site_colors[["text"]], site_colors[["muted"]])
+  )))
+}
+
+### the site's "not starting at zero" note: text starting at x, centered on y,
+### in data units, with a dashed line from just under the text (line_top, a bit
+### right of x) down to line_bottom at x
+not_zero_note <- function(first_year, x, y, line_top, line_bottom, width = unit(1.9, "inch")) {
+  note <- tibble(
+    x = x, y = y,
+    label = paste0("**Not starting at zero:** added on top of unsolved crimes before ", first_year, ".")
+  )
+  list(
+    ggtext::geom_textbox(data = note, aes(x, y, label = label), inherit.aes = FALSE,
+                         family = chart_font, size = 3.6, color = site_colors[["text"]],
+                         fill = NA, box.colour = NA, hjust = 0, vjust = 0.5, halign = 0,
+                         width = width, box.padding = unit(c(2, 2, 2, 2), "pt")),
+    annotate("segment", x = x + 0.1, xend = x, y = line_top, yend = line_bottom, linetype = "22",
+             linewidth = 0.5, color = site_colors[["text"]])
+  )
+}
+
 ### labels like 1.31M, 563K, 25.3K or 840, same as the site
 compact_label <- function(x) {
   case_when(
