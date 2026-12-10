@@ -1988,10 +1988,13 @@ mo_band_labels <- mo_bands |>
 ### the revocation share at each end, above the stack
 mo_share_ends <- filter(mo_wide, year %in% mo_adm_years) |>
   mutate(x = if_else(year == mo_adm_years[1], year, year + 0.2))
+### the law line stops at the top of the 2018 stack so it clears the share label
+mo_law_top <- sum(filter(mo_bands, year == 2018)$value)
 
 mo_adm_chart <- ggplot(mo_bands, aes(year, value)) +
   geom_area(aes(fill = series), position = "stack", color = "white", linewidth = 0.4) +
-  geom_vline(xintercept = 2018, color = site_colors[["baseline"]], linetype = "22") +
+  annotate("segment", x = 2018, xend = 2018, y = 0, yend = mo_law_top,
+           color = site_colors[["baseline"]], linetype = "22") +
   annotate("text", x = 2018, y = 0, label = "JR law, 2018", angle = 90, hjust = -0.1, vjust = -0.5,
            family = chart_font, size = 3 * label_scale, color = site_colors[["muted"]]) +
   geom_text(data = mo_band_labels, aes(year, mid, label = label, color = series),
