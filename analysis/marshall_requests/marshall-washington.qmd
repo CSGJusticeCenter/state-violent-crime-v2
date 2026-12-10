@@ -73,17 +73,17 @@ source("R/cde-api.R")
 source("R/local-map-data.R")
 source("analysis/marshall_requests/helpers.R")
 
-### larger on-chart labels than the main deck, for legibility on slides
+### larger on-chart labels than the helpers' default, for legibility on slides
 label_scale <- 1.3
 
 ### larger titles and axis text than the deck's base theme, for legibility on
 ### slides. the helpers' charts look theme_slide() up here, so they get it too
 base_theme_slide <- theme_slide
-wa_name_size <- 11.5
+wa_name_size <- 12.5
 theme_slide <- function(...) {
   base_theme_slide(...) +
     theme(plot.title = element_text(size = 18), plot.subtitle = element_text(size = 12.5),
-          axis.text = element_text(size = 11.5), strip.text = element_text(size = 12.5))
+          axis.text = element_text(size = 12.5), strip.text = element_text(size = 13.5))
 }
 
 wa_abbr <- "WA"
@@ -911,7 +911,7 @@ change_chart <- ggplot(agency_change, aes(y = label, color = direction)) +
   theme(panel.grid.major.y = element_blank(), panel.grid.major.x = element_line(color = site_colors[["border"]], linewidth = 0.3),
         axis.text.y = element_text(color = site_colors[["text"]], size = wa_name_size),
         legend.position = "top", legend.justification = "left",
-        legend.text = element_text(color = site_colors[["text"]], size = 11.5),
+        legend.text = element_text(color = site_colors[["text"]], size = 12.5),
         plot.margin = margin(14, 14, 10, 14))
 save_wa(change_chart, "wa-agency-solve-rate-change", height = 6.4)
 change_chart
@@ -1112,7 +1112,7 @@ county_chart <- ggplot(county_map_data) +
   theme_slide() +
   theme(panel.grid.major.y = element_blank(), axis.line.x = element_blank(), axis.ticks.x = element_blank(),
         axis.text = element_blank(), legend.position = "top", legend.justification = "left",
-        legend.text = element_text(color = site_colors[["text"]], size = 11),
+        legend.text = element_text(color = site_colors[["text"]], size = 12.5),
         ### title, legend and caption run the full width, not just the map's
         plot.title.position = "plot", plot.caption.position = "plot",
         plot.margin = margin(14, 14, 10, 14))

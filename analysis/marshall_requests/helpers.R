@@ -910,7 +910,7 @@ hex_measure_map <- function(map_data, fills, title, subtitle, caption, dark = na
     geom_sf(data = filter(map_data, status == "No data"), fill = NA, color = site_colors[["border"]],
             linewidth = if (single) 0.7 else 0.4) +
     geom_text(data = label_points, aes(x, y, label = state_abbr, color = dark),
-              family = chart_font, fontface = "bold", size = if (single) 3.4 else 2) +
+              family = chart_font, fontface = "bold", size = (if (single) 3.4 else 2) * label_scale) +
     (if (!single) facet_wrap(~measure, ncol = 3)) +
     ### outline the legend keys so the white "no data" key shows
     scale_fill_manual(values = fills, drop = FALSE, name = NULL,

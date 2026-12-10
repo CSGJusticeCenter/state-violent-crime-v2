@@ -94,6 +94,17 @@ source("R/page-data.R")
 source("R/cde-api.R")
 source("analysis/marshall_requests/helpers.R")
 
+### larger on-chart labels than the helpers' default, for legibility on slides
+label_scale <- 1.3
+
+### larger axis and panel text than the base theme to match. the helpers' charts
+### look theme_slide() up here, so they get it too
+base_theme_slide <- theme_slide
+theme_slide <- function(...) {
+  base_theme_slide(...) +
+    theme(axis.text = element_text(size = 12.5), strip.text = element_text(size = 13.5))
+}
+
 ### inputs that several slides share
 pop <- read_us_population()
 nps <- read_nps()
@@ -253,7 +264,7 @@ rri_label <- \(x) paste0(number(x, accuracy = 0.1), "x")
 rri_chart <- trend_panels(mutate(rri, panel = rri_panel), rri_colors, label_fn = rri_label) +
   geom_hline(yintercept = 1, color = site_colors[["baseline"]], linetype = "22") +
   annotate("text", x = rri_from, y = 1, label = "Equal rates", vjust = -0.6, hjust = 0,
-           family = chart_font, size = 3.2, color = site_colors[["muted"]]) +
+           family = chart_font, size = 3.2 * label_scale, color = site_colors[["muted"]]) +
   labs(
     title = paste0("Black-to-White Arrest Relative Rate Index, ", rri_from, "–", rri_latest),
     subtitle = "Black residents' arrest rate divided by White residents' arrest rate",
@@ -334,13 +345,13 @@ total_change <- pct_change(first(total_ends$value), last(total_ends$value))
 admissions_chart <- ggplot(admission_bands, aes(year, value)) +
   geom_area(aes(fill = series), position = "stack", color = "white", linewidth = 0.4) +
   geom_text(data = admission_band_labels, aes(year, mid, label = label, color = series),
-            hjust = 0, nudge_x = 0.5, lineheight = 0.95, family = chart_font, fontface = "bold", size = 3.6) +
+            hjust = 0, nudge_x = 0.5, lineheight = 0.95, family = chart_font, fontface = "bold", size = 3.6 * label_scale) +
   slide_text(data = slice_min(total_ends, year, n = 1), aes(year, value, label = compact_label(value)),
              vjust = -0.8, size = 3.6, fontface = "bold", color = site_colors[["text"]]) +
   ### the latest total sits right of the stack's top edge, above the band labels
   annotate("text", x = admissions_latest + 0.5, y = last(total_ends$value), vjust = -0.6,
            label = paste0("Total: ", compact_label(last(total_ends$value)), " (", pct_label(total_change), ")"),
-           hjust = 0, family = chart_font, fontface = "bold", size = 3.6, color = site_colors[["text"]]) +
+           hjust = 0, family = chart_font, fontface = "bold", size = 3.6 * label_scale, color = site_colors[["text"]]) +
   scale_fill_manual(values = admission_colors, guide = "none") +
   scale_color_manual(values = admission_colors, guide = "none") +
   scale_x_continuous(breaks = seq(first_year, admissions_latest, 5), expand = expansion(add = c(0.6, 0))) +
@@ -424,7 +435,7 @@ mclc_chart <- ggplot(mclc_plot) +
     )
   ) +
   theme_slide() +
-  theme(plot.margin = margin(14, 150, 10, 14))
+  theme(plot.margin = margin(14, 200, 10, 14))
 save_slide(mclc_chart, "slide-06b-probation-parole-violations")
 mclc_chart
 ```
@@ -472,7 +483,7 @@ adm_rri_colors <- setNames(site_colors[["navy"]], adm_rri_panel)
 adm_rri_chart <- trend_panels(mutate(adm_rri, panel = adm_rri_panel), adm_rri_colors, label_fn = rri_label) +
   geom_hline(yintercept = 1, color = site_colors[["baseline"]], linetype = "22") +
   annotate("text", x = ncrp_from, y = 1, label = "Equal rates", vjust = -0.6, hjust = 0,
-           family = chart_font, size = 3.2, color = site_colors[["muted"]]) +
+           family = chart_font, size = 3.2 * label_scale, color = site_colors[["muted"]]) +
   scale_x_continuous(breaks = seq(ncrp_from, adm_rri_latest, 3),
                      expand = expansion(add = c(0.6, 0.12 * (adm_rri_latest - ncrp_from) + 0.6))) +
   labs(
@@ -620,12 +631,12 @@ prison_chart <- ggplot(prison_rate, aes(year, value)) +
   geom_area(fill = site_colors[["navy"]], color = "white", linewidth = 0.4) +
   slide_text(data = prison_first, aes(label = round(value)), vjust = -0.8, size = 3.6, fontface = "bold",
              color = site_colors[["text"]]) +
-  slide_text(data = peak, aes(label = paste0("Peak, ", year, ": ", round(value))), vjust = -0.8, size = 3.4,
+  slide_text(data = peak, aes(label = paste0("Peak, ", year, ": ", round(value))), vjust = -0.8, hjust = 0.2, size = 3.4,
              color = site_colors[["muted"]]) +
   ### the latest value and change from the peak sit right of the area's last edge
   annotate("text", x = prison_latest$year + 0.5, y = prison_latest$value, hjust = 0, vjust = 0.5,
            label = paste0(round(prison_latest$value), "\n", pct_label(prison_change), " from peak"),
-           family = chart_font, fontface = "bold", size = 3.6, lineheight = 0.95, color = site_colors[["navy"]]) +
+           family = chart_font, fontface = "bold", size = 3.6 * label_scale, lineheight = 0.95, color = site_colors[["navy"]]) +
   scale_x_continuous(breaks = seq(first_year, prison_latest$year, 5), expand = expansion(add = c(0.6, 0))) +
   zero_y_scale(max(prison_rate$value), top = 0.15) +
   coord_cartesian(clip = "off") +
@@ -704,7 +715,7 @@ recid_chart <- ggplot(panel_line) +
              size = 3.6, fontface = "bold", color = site_colors[["orange"]]) +
   slide_text(data = bjs_2005, aes(cohort_year, rate,
                                   label = paste0("BJS, 2005 releases\n", states, " states (different states)")),
-             vjust = 1.6, size = 3, lineheight = 0.95, color = site_colors[["orange"]]) +
+             vjust = 1.6, hjust = 0.3, size = 3, lineheight = 0.95, color = site_colors[["orange"]]) +
   scale_x_continuous(breaks = c(2005, seq(recid_first, recid_last, 2)), expand = expansion(add = 0.8)) +
   scale_y_continuous(labels = \(x) paste0(x, "%"), expand = line_y_expand) +
   coord_cartesian(clip = "off") +
@@ -725,7 +736,7 @@ recid_chart <- ggplot(panel_line) +
   ) +
   theme_slide() +
   theme(plot.margin = margin(14, 190, 10, 14),
-        axis.title.x = element_text(color = site_colors[["muted"]], size = 9.5))
+        axis.title.x = element_text(color = site_colors[["muted"]], size = 11))
 save_slide(recid_chart, "slide-09-reincarceration")
 recid_chart
 ```
@@ -784,9 +795,9 @@ state_chart <- ggplot(state_change, aes(y = state_name, color = direction)) +
   ) +
   theme_slide() +
   theme(panel.grid.major.y = element_blank(), panel.grid.major.x = element_line(color = site_colors[["border"]], linewidth = 0.3),
-        axis.text.y = element_text(color = site_colors[["text"]], size = 8.5),
+        axis.text.y = element_text(color = site_colors[["text"]], size = 10),
         legend.position = "top", legend.justification = "left",
-        legend.text = element_text(color = site_colors[["text"]], size = 10),
+        legend.text = element_text(color = site_colors[["text"]], size = 12.5),
         plot.margin = margin(14, 14, 10, 14))
 save_slide(state_chart, "slide-09a-states-reincarceration-by-state", height = 7)
 state_chart
@@ -837,10 +848,10 @@ csg_caption <- slide_caption(
 
 ### arrows for a set of rows, in csg's order, with the u.s. average row shaded;
 ### the full chart and the fell / rose splits share it
-csg_arrow_chart <- function(rows, title, subtitle, text_size = 2.3, axis_size = 7.5) {
+csg_arrow_chart <- function(rows, title, subtitle, text_size = 2.3, axis_size = 8.5) {
   rows <- mutate(rows, y = n() - rank(row) + 1)
   us_row <- filter(rows, us)
-  header_y <- nrow(rows) + 1
+  header_y <- nrow(rows) + 1.4
   ### the legend lists only the states' directions, not the u.s. row's
   shown <- intersect(c("Fell", "Rose", "No change"), rows$direction[!rows$us])
   states_text <- \(d) paste0(csg_count(d), if_else(csg_count(d) == 1, " state", " states"))
@@ -859,10 +870,10 @@ csg_arrow_chart <- function(rows, title, subtitle, text_size = 2.3, axis_size = 
     slide_text(aes(x = x_end, label = paste0(to_rate, "%"), hjust = if_else(pct_change <= 0, 1.3, -0.3)),
                size = text_size, fontface = "bold", show.legend = FALSE) +
     slide_text(aes(x = csg_pct_x, label = pct_label), hjust = 1, size = text_size + 0.1, show.legend = FALSE) +
-    annotate("text", x = csg_pct_x, y = header_y, label = "Rate % change", hjust = 1, size = text_size + 0.3,
+    annotate("text", x = csg_pct_x, y = header_y, label = "Rate % change", hjust = 1, size = (text_size + 0.3) * label_scale,
              family = chart_font, fontface = "italic", color = site_colors[["muted"]]) +
     annotate("text", x = mean(range(csg_change$to_rate, csg_change$from_rate)), y = header_y,
-             label = "Reincarceration rate, earlier → latest cohort", size = text_size + 0.3, family = chart_font,
+             label = "Reincarceration rate, earlier → latest cohort", size = (text_size + 0.3) * label_scale, family = chart_font,
              fontface = "italic", color = site_colors[["muted"]]) +
     ### a large legend with thick arrows, so fell and rose read from the back of a room
     scale_color_manual(values = csg_colors, name = NULL, breaks = shown,
@@ -872,7 +883,7 @@ csg_arrow_chart <- function(rows, title, subtitle, text_size = 2.3, axis_size = 
                        guide = guide_legend(override.aes = list(
                          linewidth = 2.2, linetype = if_else(steady, "blank", "solid"), size = if_else(steady, 4, 0)
                        ))) +
-    scale_y_continuous(breaks = rows$y, labels = rows$label, expand = expansion(add = c(0.6, 1.2))) +
+    scale_y_continuous(breaks = rows$y, labels = rows$label, expand = expansion(add = c(0.6, 1.8))) +
     ### every version shares one x range, so arrows compare across them
     scale_x_continuous(limits = range(csg_change$from_rate, csg_change$to_rate, csg_pct_x),
                        expand = expansion(mult = c(0.06, 0.02))) +
@@ -904,15 +915,15 @@ csg_fell_chart <- csg_arrow_chart(
   filter(csg_change, us | direction == "Fell"),
   title = paste0("States Where the Reincarceration Rate Fell (", csg_count("Fell"), " States)"),
   subtitle = paste0("Latest cohort vs. 10 years earlier. ", csg_us_text),
-  text_size = 3.6, axis_size = 11
+  text_size = 3.6, axis_size = 11.5
 )
-save_slide(csg_fell_chart, "slide-09a-states-csg-fell", height = 8.4)
+save_slide(csg_fell_chart, "slide-09a-states-csg-fell", height = 9.5)
 csg_rose_chart <- csg_arrow_chart(
   filter(csg_change, us | direction != "Fell"),
   title = paste0("States Where the Reincarceration Rate Rose or Held Steady (",
                  csg_count("Rose") + csg_count("No change"), " States)"),
   subtitle = paste0("Latest cohort vs. 10 years earlier. ", csg_us_text),
-  text_size = 4, axis_size = 13
+  text_size = 3.6, axis_size = 13
 )
 save_slide(csg_rose_chart, "slide-09a-states-csg-rose", height = 5.6)
 ```
@@ -962,7 +973,7 @@ s1g_chart <- ggplot(s1g_bars, aes(label, value)) +
     )
   ) +
   theme_slide() +
-  theme(axis.text.x = element_text(color = site_colors[["text"]], size = 10.5, lineheight = 1.1),
+  theme(axis.text.x = element_text(color = site_colors[["text"]], size = 12.5, lineheight = 1.1),
         plot.margin = margin(14, 14, 10, 14))
 save_slide(s1g_chart, "slide-09a-alt-reincarceration-50s1g")
 s1g_chart
@@ -1000,7 +1011,7 @@ bjs_chart <- ggplot(bjs, aes(cohort, rate)) +
     )
   ) +
   theme_slide() +
-  theme(axis.text.x = element_text(color = site_colors[["text"]], size = 10.5, lineheight = 1.1),
+  theme(axis.text.x = element_text(color = site_colors[["text"]], size = 12.5, lineheight = 1.1),
         plot.margin = margin(14, 14, 10, 14))
 save_slide(bjs_chart, "slide-09b-bjs-studies")
 bjs_chart
@@ -1075,7 +1086,7 @@ timeline_chart <- ggplot() +
   ) +
   theme_slide() +
   theme(legend.position = "top", legend.justification = "left",
-        legend.text = element_text(color = site_colors[["text"]], size = 10),
+        legend.text = element_text(color = site_colors[["text"]], size = 12.5),
         plot.margin = margin(14, 40, 10, 14))
 save_slide(timeline_chart, "slide-09c-recidivism-timeline")
 timeline_chart
@@ -1181,7 +1192,9 @@ wage_top <- tibble(panel = wage_panel, year = min(staffing$year),
 staff_chart <- trend_panels(staff_panels, staff_colors, label_fn = staff_label,
                             years = range(staff_panels$year)) +
   geom_blank(data = wage_top) +
-  scale_x_continuous(breaks = seq(2010, wage_year, 2), expand = expansion(add = 0.8)) +
+  scale_x_continuous(breaks = seq(2010, wage_year, 4), expand = expansion(add = c(0.8, 2.5))) +
+  ### the long workload title needs a smaller strip to fit its panel
+  theme(strip.text = element_text(size = 12)) +
   labs(
     title = paste0("Correctional Officers and Jailers: Pay and Workload, 2010–", wage_year),
     caption = slide_caption(
@@ -1301,7 +1314,7 @@ cla_chart <- ggplot(cla_pay, aes(factor(year), mean_wage)) +
     )
   ) +
   theme_slide() +
-  theme(axis.text.x = element_text(color = site_colors[["text"]], size = 10.5),
+  theme(axis.text.x = element_text(color = site_colors[["text"]], size = 12.5),
         plot.margin = margin(14, 14, 10, 14))
 save_slide(cla_chart, "slide-13c-officer-pay-cla")
 cla_chart
@@ -1411,8 +1424,10 @@ spend_label <- \(x) if_else(x >= 1e9, paste0("$", number(x / 1e9, accuracy = 0.1
 ### a tick every two years, so the axis runs to the last year of data
 spend_years <- c(spend_first, spend_year)
 spend_chart <- trend_panels(spend_panels, spend_colors, label_fn = spend_label) +
-  scale_x_continuous(breaks = seq(spend_first, spend_year, 2),
+  ### a tick every four years, so the larger year labels don't crowd
+  scale_x_continuous(breaks = seq(spend_first, spend_year, 4),
                      expand = expansion(add = c(1, 0.12 * diff(spend_years) + 1))) +
+  theme(strip.text = element_text(size = 12)) +
   labs(
     title = paste0("State Corrections Spending, Total and per Person in Prison, ", spend_first, "–", spend_year),
     subtitle = paste0("In ", spend_year, " dollars"),
@@ -1811,9 +1826,10 @@ nj_stats <- tibble(
 nj_all_down <- all(nj_stats$change < 0)
 
 nj_chart <- ggplot(nj_stats, aes(x = x)) +
-  slide_text(aes(y = 3, label = big), size = 22, fontface = "bold", color = site_colors[["navy"]]) +
-  slide_text(aes(y = 1.9, label = headline), size = 6, fontface = "bold", color = site_colors[["text"]]) +
-  slide_text(aes(y = 1.2, label = detail), size = 3.6, lineheight = 1.1, color = site_colors[["muted"]]) +
+  ### the tiles fill the slide, so they keep their size instead of growing with label_scale
+  slide_text(aes(y = 3, label = big), size = 22 / label_scale, fontface = "bold", color = site_colors[["navy"]]) +
+  slide_text(aes(y = 1.9, label = headline), size = 6 / label_scale, fontface = "bold", color = site_colors[["text"]]) +
+  slide_text(aes(y = 1.2, label = detail), size = 3.6 / label_scale, lineheight = 1.1, color = site_colors[["muted"]]) +
   scale_x_continuous(limits = c(0.5, 3.5)) +
   scale_y_continuous(limits = c(0.7, 3.6)) +
   coord_cartesian(clip = "off") +
@@ -1896,7 +1912,7 @@ mo_chart <- trend_panels(missouri, mo_colors, years = mo_years) +
   ### label doesn't pull the y axis to zero
   geom_vline(xintercept = 2018, color = site_colors[["baseline"]], linetype = "22") +
   annotate("text", x = 2018, y = -Inf, label = "JR law, 2018", angle = 90, hjust = -0.1, vjust = -0.5,
-           family = chart_font, size = 3, color = site_colors[["muted"]]) +
+           family = chart_font, size = 3 * label_scale, color = site_colors[["muted"]]) +
   ### a short series needs a tick every couple of years, not every five
   scale_x_continuous(breaks = seq(mo_years[1], mo_years[2], if (diff(mo_years) < 12) 3 else 5),
                      expand = expansion(add = c(1, 0.12 * diff(mo_years) + 1))) +
@@ -1977,9 +1993,9 @@ mo_adm_chart <- ggplot(mo_bands, aes(year, value)) +
   geom_area(aes(fill = series), position = "stack", color = "white", linewidth = 0.4) +
   geom_vline(xintercept = 2018, color = site_colors[["baseline"]], linetype = "22") +
   annotate("text", x = 2018, y = 0, label = "JR law, 2018", angle = 90, hjust = -0.1, vjust = -0.5,
-           family = chart_font, size = 3, color = site_colors[["muted"]]) +
+           family = chart_font, size = 3 * label_scale, color = site_colors[["muted"]]) +
   geom_text(data = mo_band_labels, aes(year, mid, label = label, color = series),
-            hjust = 0, nudge_x = 0.2, lineheight = 0.95, family = chart_font, fontface = "bold", size = 3.4) +
+            hjust = 0, nudge_x = 0.2, lineheight = 0.95, family = chart_font, fontface = "bold", size = 3.4 * label_scale) +
   slide_text(data = mo_share_ends,
              aes(x, `All admissions`, label = paste0(percent(share, accuracy = 1), " revocations\n",
                                                          comma(`All admissions`), " admissions")), hjust = 0,
