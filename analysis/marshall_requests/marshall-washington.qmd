@@ -73,6 +73,9 @@ source("R/cde-api.R")
 source("R/local-map-data.R")
 source("analysis/marshall_requests/helpers.R")
 
+### larger on-chart labels than the main deck, for legibility on slides
+label_scale <- 1.3
+
 ### larger titles and axis text than the deck's base theme, for legibility on
 ### slides. the helpers' charts look theme_slide() up here, so they get it too
 base_theme_slide <- theme_slide
@@ -287,7 +290,7 @@ rri_chart <- ggplot(rri_bars, aes(value, geo, fill = geo)) +
   ### its label sits in the gap between the bars
   geom_vline(xintercept = 1, color = site_colors[["text"]], linetype = "22", linewidth = 0.8) +
   annotate("text", x = 1, y = 1.5, label = "White residents = 1.0", hjust = -0.05,
-           family = chart_font, fontface = "bold", size = 4, color = site_colors[["text"]]) +
+           family = chart_font, fontface = "bold", size = 4 * label_scale, color = site_colors[["text"]]) +
   slide_text(aes(label = rri_label(value), color = geo), hjust = -0.2, fontface = "bold", size = 5) +
   scale_fill_manual(values = geo_colors, guide = "none") +
   scale_color_manual(values = geo_colors, guide = "none") +
@@ -357,13 +360,13 @@ total_change <- pct_change(first(total_ends$value), last(total_ends$value))
 admissions_chart <- ggplot(admission_bands, aes(year, value)) +
   geom_area(aes(fill = series), position = "stack", color = "white", linewidth = 0.4) +
   geom_text(data = admission_band_labels, aes(year, mid, label = label, color = series),
-            hjust = 0, nudge_x = 0.5, lineheight = 0.95, family = chart_font, fontface = "bold", size = 3.6) +
+            hjust = 0, nudge_x = 0.5, lineheight = 0.95, family = chart_font, fontface = "bold", size = 3.6 * label_scale) +
   ### left of the first year's edge, clear of the violations band
   slide_text(data = slice_min(total_ends, year, n = 1), aes(year - 0.2, value, label = compact_label(value)),
              hjust = 1, size = 3.8, fontface = "bold", color = site_colors[["text"]]) +
   annotate("text", x = admissions_latest + 0.5, y = last(total_ends$value), vjust = -0.6,
            label = paste0("Total: ", compact_label(last(total_ends$value)), " (", pct_label(total_change), ")"),
-           hjust = 0, family = chart_font, fontface = "bold", size = 3.6, color = site_colors[["text"]]) +
+           hjust = 0, family = chart_font, fontface = "bold", size = 3.6 * label_scale, color = site_colors[["text"]]) +
   scale_fill_manual(values = admission_colors, guide = "none") +
   scale_color_manual(values = admission_colors, guide = "none") +
   scale_x_continuous(breaks = seq(first_year, admissions_latest, 5), expand = expansion(add = c(1.6, 0))) +
@@ -658,7 +661,7 @@ rs_end_label <- \(name, n) paste0(name, "\n", comma(round(n)))
 reported_chart <- ggplot(reported_solved, aes(year)) +
   geom_ribbon(aes(ymin = incidents_solved, ymax = incidents_reported), fill = site_colors[["pale_blue"]]) +
   geom_text(data = gap_mid, aes(y = mid), label = "Unsolved", family = chart_font, fontface = "bold",
-            size = 4, color = site_colors[["text"]]) +
+            size = 4 * label_scale, color = site_colors[["text"]]) +
   geom_line(aes(y = incidents_reported), color = site_colors[["navy"]], linewidth = 1.1) +
   geom_line(aes(y = incidents_solved), color = site_colors[["blue"]], linewidth = 1.1, linetype = "22") +
   geom_point(aes(y = incidents_reported), shape = 21, size = 2.4, stroke = 0.7, fill = site_colors[["navy"]], color = "white") +
@@ -669,10 +672,10 @@ reported_chart <- ggplot(reported_solved, aes(year)) +
              vjust = 2, size = 3.4, fontface = "bold", color = site_colors[["blue"]]) +
   annotate("text", x = latest_year + 0.4, y = last(reported_solved$incidents_reported),
            label = rs_end_label("Reported", last(reported_solved$incidents_reported)),
-           hjust = 0, lineheight = 0.95, family = chart_font, fontface = "bold", size = 4, color = site_colors[["navy"]]) +
+           hjust = 0, lineheight = 0.95, family = chart_font, fontface = "bold", size = 4 * label_scale, color = site_colors[["navy"]]) +
   annotate("text", x = latest_year + 0.4, y = last(reported_solved$incidents_solved),
            label = rs_end_label("Solved", last(reported_solved$incidents_solved)),
-           hjust = 0, lineheight = 0.95, family = chart_font, fontface = "bold", size = 4, color = site_colors[["blue"]]) +
+           hjust = 0, lineheight = 0.95, family = chart_font, fontface = "bold", size = 4 * label_scale, color = site_colors[["blue"]]) +
   scale_x_continuous(breaks = backlog_first_year:latest_year, expand = expansion(add = 0.3)) +
   scale_y_continuous(labels = comma, expand = line_y_expand) +
   coord_cartesian(clip = "off") +
@@ -720,10 +723,10 @@ backlog_total <- filter(wa_totals, year == latest_year)$backlog
 backlog_chart <- ggplot(backlog_bands, aes(year, backlog)) +
   geom_area(aes(fill = group), position = "stack", color = "white", linewidth = 0.4) +
   geom_text(data = backlog_labels, aes(year, mid, label = label, color = group),
-            hjust = 0, nudge_x = 0.12, family = chart_font, fontface = "bold", size = 3.5) +
+            hjust = 0, nudge_x = 0.12, family = chart_font, fontface = "bold", size = 3.5 * label_scale) +
   annotate("text", x = latest_year + 0.12, y = backlog_total, vjust = -0.8, hjust = 0,
            label = paste0("Total: ", comma(round(backlog_total))),
-           family = chart_font, fontface = "bold", size = 3.8, color = site_colors[["text"]]) +
+           family = chart_font, fontface = "bold", size = 3.8 * label_scale, color = site_colors[["text"]]) +
   scale_fill_manual(values = offense_colors, guide = "none") +
   scale_color_manual(values = offense_colors, guide = "none") +
   scale_x_continuous(breaks = backlog_first_year:latest_year, expand = expansion(add = c(0.15, 0))) +
@@ -830,10 +833,10 @@ agency_chart <- ggplot(top_agencies, aes(rate, fct_reorder(label, rate))) +
   geom_segment(aes(x = 0, xend = rate, yend = fct_reorder(label, rate)), color = site_colors[["grid"]], linewidth = 0.8) +
   geom_vline(xintercept = wa_rate_latest, color = site_colors[["text"]], linetype = "22", linewidth = 0.8) +
   annotate("text", x = wa_rate_latest, y = Inf, label = paste0("Washington: ", pct_fmt(wa_rate_latest)),
-           hjust = -0.05, vjust = -0.5, family = chart_font, fontface = "bold", size = 4.2, color = site_colors[["text"]]) +
+           hjust = -0.05, vjust = -0.5, family = chart_font, fontface = "bold", size = 4.2 * label_scale, color = site_colors[["text"]]) +
   geom_point(aes(color = side), size = 3.8) +
   ### rates below the state line sit left of their dot, so no label crosses it
-  slide_text(aes(x = rate + if_else(side == "above", 2.6, -2.6), label = pct_fmt(rate), color = side,
+  slide_text(aes(x = rate + if_else(side == "above", 3.4, -3.4), label = pct_fmt(rate), color = side,
                  hjust = if_else(side == "above", 0, 1)), fontface = "bold", size = 4.3) +
   scale_color_manual(values = pill_text, guide = "none") +
   scale_x_continuous(labels = \(x) paste0(x, "%"), limits = c(0, 100), expand = expansion(0)) +
@@ -886,9 +889,9 @@ n_dir <- \(d) sum(change_counts$n[change_counts$direction == d])
 change_chart <- ggplot(agency_change, aes(y = label, color = direction)) +
   geom_segment(aes(x = from, xend = rate, yend = label), linewidth = 0.9,
                arrow = arrow(length = unit(0.12, "cm"), type = "closed")) +
-  slide_text(aes(x = from, label = pct_fmt(from), hjust = if_else(solved_rate_change < 0, -0.35, 1.35)),
+  slide_text(aes(x = from, label = pct_fmt(from), hjust = if_else(solved_rate_change < 0, -0.55, 1.55)),
              size = 3.8, color = site_colors[["muted"]], show.legend = FALSE) +
-  slide_text(aes(x = rate, label = pct_fmt(rate), hjust = if_else(solved_rate_change < 0, 1.35, -0.35)),
+  slide_text(aes(x = rate, label = pct_fmt(rate), hjust = if_else(solved_rate_change < 0, 1.55, -0.55)),
              size = 3.8, fontface = "bold", show.legend = FALSE) +
   scale_color_manual(values = c(Fell = site_colors[["orange"]], Rose = site_colors[["navy"]]), name = NULL,
                      labels = c(Fell = paste0("Fell (", n_dir("Fell"), ")"), Rose = paste0("Rose (", n_dir("Rose"), ")"))) +
@@ -963,7 +966,7 @@ offense_grid <- ggplot(filter(agency_offense, !is.na(rate)), aes(rate, label)) +
              color = site_colors[["text"]], linetype = "22", linewidth = 0.7) +
   geom_point(aes(color = side), size = 3.4) +
   ### rates below the state line sit left of their dot, so no label crosses it
-  slide_text(aes(x = rate + if_else(side == "below", -4, 4), label = pct_fmt(rate), color = side,
+  slide_text(aes(x = rate + if_else(side == "below", -6, 6), label = pct_fmt(rate), color = side,
                  hjust = if_else(side == "below", 1, 0)), size = 3.6, fontface = "bold", show.legend = FALSE) +
   facet_wrap(~strip, nrow = 1) +
   scale_color_manual(values = c(pill_text, few = site_colors[["baseline"]]), guide = "none") +
@@ -1060,7 +1063,7 @@ callout_labels <- filter(county_points, !is.na(label_x))
 cities <- tribble(
   ~city,         ~county,     ~lon,      ~lat,    ~dx,  ~dy, ~hjust,
   "Seattle",     "King",      -122.3321, 47.6062,    0,  190,    0.5,
-  "Tacoma",      "Pierce",    -122.4443, 47.2529, -110,    0,      1,
+  "Tacoma",      "Pierce",    -122.4443, 47.2529,  110, -100,      0,
   "Olympia",     "Thurston",  -122.9007, 47.0379, -110,    0,      1,
   "Vancouver",   "Clark",     -122.6615, 45.6387, -110,    0,      1,
   "Yakima",      "Yakima",    -120.5059, 46.6021,  110,    0,      0,
@@ -1078,15 +1081,15 @@ if (!identical(city_county, cities$county)) stop("A city marker falls outside it
 county_chart <- ggplot(county_map_data) +
   geom_sf(aes(fill = class), color = site_colors[["text"]], linewidth = 0.2) +
   geom_text(data = inside_labels, aes(x, y, label = paste0(rate, "%"), color = dark),
-            family = chart_font, fontface = "bold", size = 2.4) +
+            family = chart_font, fontface = "bold", size = 2.4 * label_scale) +
   geom_segment(data = callout_labels, aes(x = x, y = y, xend = label_x, yend = label_y),
                color = site_colors[["text"]], linewidth = 0.3) +
   geom_point(data = callout_labels, aes(x, y), size = 0.8, color = site_colors[["text"]]) +
   geom_text(data = callout_labels, aes(label_x, label_y, label = paste0(rate, "%"), hjust = hjust),
             vjust = if_else(callout_labels$hjust == 0.5, -0.4, 0.5), nudge_x = if_else(callout_labels$hjust == 1, -80, 0),
-            family = chart_font, fontface = "bold", size = 2.6, color = site_colors[["text"]]) +
+            family = chart_font, fontface = "bold", size = 2.6 * label_scale, color = site_colors[["text"]]) +
   geom_point(data = cities, aes(x, y), shape = 21, size = 1.8, stroke = 0.6, fill = site_colors[["text"]], color = "white") +
-  geom_label(data = cities, aes(x + dx, y + dy, label = city, hjust = hjust), family = chart_font, size = 2.6,
+  geom_label(data = cities, aes(x + dx, y + dy, label = city, hjust = hjust), family = chart_font, size = 2.6 * label_scale,
              color = site_colors[["text"]], fill = "white", linewidth = 0, label.padding = unit(0.08, "lines"),
              label.r = unit(0.05, "lines")) +
   scale_fill_manual(values = county_fill, drop = FALSE, name = NULL,

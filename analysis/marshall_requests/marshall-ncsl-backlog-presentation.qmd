@@ -48,6 +48,9 @@ library(scales)
 
 source("R/page-data.R")
 source("analysis/marshall_requests/helpers.R")
+
+### larger on-chart labels than the main deck, for legibility on slides
+label_scale <- 1.3
 source("analysis/crime_wo_conseq/helpers.R")
 
 png_dir <- file.path(marshall_png_dir, "backlog")
@@ -226,9 +229,9 @@ reported_chart <- ggplot(us, aes(year)) +
   slide_text(aes(y = incidents_solved, label = compact_label(incidents_solved)),
              vjust = 2, size = 3.4, color = site_colors[["blue"]]) +
   annotate("text", x = latest_year + 0.25, y = last(us$incidents_reported), label = "Reported",
-           hjust = 0, family = chart_font, fontface = "bold", size = 3.9, color = site_colors[["navy"]]) +
+           hjust = 0, family = chart_font, fontface = "bold", size = 3.9 * label_scale, color = site_colors[["navy"]]) +
   annotate("text", x = latest_year + 0.25, y = last(us$incidents_solved), label = "Solved",
-           hjust = 0, family = chart_font, fontface = "bold", size = 3.9, color = site_colors[["blue"]]) +
+           hjust = 0, family = chart_font, fontface = "bold", size = 3.9 * label_scale, color = site_colors[["blue"]]) +
   scale_x_continuous(breaks = us$year, expand = expansion(add = 0.4)) +
   zero_y_scale(max(us$incidents_reported) * 1.1, labels = label_number(scale_cut = cut_short_scale())) +
   coord_cartesian(clip = "off") +
@@ -320,7 +323,7 @@ offense_backlog_chart <- ggplot(offense_backlog, aes(year, backlog, fill = group
   ) +
   theme_slide() +
   backlog_axis_theme(sum(band_ends$backlog)) +
-  theme(plot.margin = margin(14, 150, 10, 14))
+  theme(plot.margin = margin(14, 200, 10, 14))
 save_backlog_slide(offense_backlog_chart, "slide-04-backlog-by-offense")
 offense_backlog_chart
 ```
@@ -353,7 +356,7 @@ offense_rate_chart <- ggplot(offense_rates, aes(year, value, color = series)) +
     caption = slide_caption(nibrs_note, illinois_note, source = source_text)
   ) +
   theme_slide() +
-  theme(plot.margin = margin(14, 150, 10, 14))
+  theme(plot.margin = margin(14, 200, 10, 14))
 save_backlog_slide(offense_rate_chart, "slide-04b-solve-rate-by-offense")
 offense_rate_chart
 ```

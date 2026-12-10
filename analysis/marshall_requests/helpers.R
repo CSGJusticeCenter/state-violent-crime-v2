@@ -105,14 +105,14 @@ backlog_axis_theme <- function(max_value) {
 ### the site's "not starting at zero" note: text starting at x, centered on y,
 ### in data units, with a dashed line from just under the text (line_top, a bit
 ### right of x) down to line_bottom at x
-not_zero_note <- function(first_year, x, y, line_top, line_bottom, width = unit(1.9, "inch")) {
+not_zero_note <- function(first_year, x, y, line_top, line_bottom, width = unit(1.9 * label_scale, "inch")) {
   note <- tibble(
     x = x, y = y,
     label = paste0("**Not starting at zero:** added on top of unsolved crimes before ", first_year, ".")
   )
   list(
     ggtext::geom_textbox(data = note, aes(x, y, label = label), inherit.aes = FALSE,
-                         family = chart_font, size = 3.6, color = site_colors[["text"]],
+                         family = chart_font, size = 3.6 * label_scale, color = site_colors[["text"]],
                          fill = NA, box.colour = NA, hjust = 0, vjust = 0.5, halign = 0,
                          width = width, box.padding = unit(c(2, 2, 2, 2), "pt")),
     annotate("segment", x = x + 0.1, xend = x, y = line_top, yend = line_bottom, linetype = "22",
@@ -138,8 +138,12 @@ pct_change <- function(from, to) 100 * (to - from) / from
 ### "-48%" or "+12%"
 pct_label <- function(x) paste0(if_else(x > 0, "+", ""), round(x), "%")
 
+### every on-chart label's size is multiplied by label_scale. a deck raises it
+### after sourcing this file for larger labels on slides
+label_scale <- 1
+
 ### text geoms need the chart font spelled out each time
-slide_text <- function(...) geom_text(family = chart_font, ...)
+slide_text <- function(..., size = 3.88) geom_text(family = chart_font, size = size * label_scale, ...)
 
 ### chart caption from plain sentences: notes wrap to the chart width, and the
 ### source always gets its own line, so the qmd can list sentences one per line
@@ -162,7 +166,7 @@ labeled_lines <- function(df, colors, label_df = NULL, digits_fn = compact_label
     geom_line(aes(year, value, color = series, linetype = series), linewidth = 1.1, na.rm = TRUE),
     geom_point(aes(year, value, fill = series), shape = 21, size = 2.2, stroke = 0.7, color = "white", na.rm = TRUE),
     geom_text(data = ends, aes(year, value, label = series, color = series), hjust = 0, nudge_x = nudge_x,
-              family = chart_font, fontface = "bold", size = 3.9),
+              family = chart_font, fontface = "bold", size = 3.9 * label_scale),
     scale_color_manual(values = colors),
     scale_fill_manual(values = colors),
     scale_linetype_manual(values = linetypes %||% setNames(rep("solid", length(colors)), names(colors)))
@@ -187,7 +191,7 @@ end_value_labels <- function(df, label_fn = compact_label, size = 3.4) {
     filter(year %in% range(year)) |>
     ungroup()
   geom_text(data = ends, aes(year, value, label = label_fn(value), color = series),
-            vjust = -1.1, family = chart_font, size = size)
+            vjust = -1.1, family = chart_font, size = size * label_scale)
 }
 
 ### small multiples of single trend lines, one panel per measure, each on its own
@@ -214,10 +218,10 @@ trend_panels <- function(df, colors, label_fn = count_or_rate, ncol = NULL, year
   ggplot(df, aes(year, value, color = panel)) +
     geom_line(linewidth = 1.1, na.rm = TRUE) +
     geom_point(aes(fill = panel), shape = 21, size = 2, stroke = 0.6, color = "white", na.rm = TRUE) +
-    geom_text(data = firsts, aes(label = label_fn(value), vjust = vjust, hjust = hjust), family = chart_font, size = 3.4,
-              fontface = "bold") +
+    geom_text(data = firsts, aes(label = label_fn(value), vjust = vjust, hjust = hjust), family = chart_font,
+              size = 3.4 * label_scale, fontface = "bold") +
     geom_text(data = lasts, aes(label = label_fn(value)), hjust = 0, nudge_x = 0.5, family = chart_font,
-              size = 3.4, fontface = "bold") +
+              size = 3.4 * label_scale, fontface = "bold") +
     facet_wrap(~panel, scales = "free_y", ncol = ncol) +
     scale_color_manual(values = colors) +
     scale_fill_manual(values = colors) +
@@ -265,7 +269,7 @@ compare_panels <- function(df, colors, label_fn = count_or_rate, ncol = NULL, ye
   spread <- df |>
     filter(!is.na(value)) |>
     group_by(panel) |>
-    summarise(gap = label_gap * diff(range(value)), .groups = "drop")
+    summarise(gap = label_gap * label_scale * diff(range(value)), .groups = "drop")
   ends <- ends |>
     left_join(spread, by = "panel") |>
     arrange(value, .by_group = TRUE) |>
@@ -275,16 +279,19 @@ compare_panels <- function(df, colors, label_fn = count_or_rate, ncol = NULL, ye
     geom_line(linewidth = 1.1, na.rm = TRUE) +
     geom_point(aes(fill = geo), shape = 21, size = 2, stroke = 0.6, color = "white", na.rm = TRUE) +
     geom_text(data = ends, aes(y = label_y, label = label), hjust = 0, nudge_x = 0.6, lineheight = 0.95,
-              family = chart_font, fontface = "bold", size = 3.3) +
+              family = chart_font, fontface = "bold", size = 3.3 * label_scale) +
     facet_wrap(~panel, scales = "free_y", ncol = ncol) +
     scale_color_manual(values = colors) +
     scale_fill_manual(values = colors) +
-    scale_x_continuous(breaks = breaks, expand = expansion(add = c(1, 0.25 * diff(years) + 1))) +
+    ### room on the right for the end labels, more when they are scaled up
+    scale_x_continuous(breaks = breaks,
+                       expand = expansion(add = c(1, (0.25 + 0.4 * (label_scale - 1)) * diff(years) + 1))) +
     scale_y_continuous(labels = label_fn, expand = line_y_expand) +
     coord_cartesian(clip = "off") +
     labs(x = NULL, y = NULL) +
     theme_slide() +
-    theme(plot.margin = margin(14, 24, 10, 14), panel.spacing.x = unit(2.2, "lines"))
+    theme(plot.margin = margin(14, 24 + 120 * (label_scale - 1), 10, 14),
+          panel.spacing.x = unit(2.2 + 6 * (label_scale - 1), "lines"))
 }
 
 ### save the pngs for the deck, sized for a 16:9 slide: one with the caption and
