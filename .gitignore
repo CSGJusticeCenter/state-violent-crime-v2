@@ -18,3 +18,7 @@
 /_site/
 /.deploy-password
 /libs/
+Rplots.pdf
+
+# victim-level model input, rebuilt by analysis/nibrs_solve_rate/01-prep-nibrs-relationship.R
+analysis/nibrs_solve_rate/data/nibrs_model_victims_*.rds
