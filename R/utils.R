@@ -261,7 +261,7 @@ state_map_chart <- function(data, map, spec) {
   chart <- highchart() |>
     hc_add_series_map(
       map = map, df = data, joinBy = c("state_abb", "state_abbr"),
-      value = spec$value, nullColor = site_colors[["map_null"]],
+      value = spec$value, nullColor = site_colors[["grid"]],
       nullInteraction = isTRUE(spec$null_interaction),
       dataLabels = list(
         enabled = TRUE, format = "{point.state_abb}",

@@ -172,7 +172,7 @@ shr_us <- function(category) {
 }
 ```
 
-# Most Violent Crimes Don’t Get Solved. They Pile Up, Year After Year.
+# Most violent crimes don’t get solved. They pile up, year after year.
 
 ```{r}
 crime_ball_stream_chart(srs_us_solve, place = "the U.S.")
@@ -187,7 +187,7 @@ us_backlog_charts <- backlog_charts(
 )
 ```
 
-### Even as Violent Crime Has Declined, Most New Crimes Still Go Unsolved.
+### Even as violent crime has declined, most new crimes still go unsolved.
 
 ```{r}
 #| fig-height: 5.5
@@ -196,7 +196,7 @@ us_backlog_charts$trend |>
   hc_chart_subtitle("")
 ```
 
-### The Backlog of Unsolved Violent Crime Has Grown by 4.3 Million Since 2020.
+### The backlog of unsolved violent crime has grown by 4.3 million since 2020.
 
 ```{r}
 #| fig-height: 5.5
@@ -205,7 +205,7 @@ us_backlog_charts$backlog |>
   hc_chart_subtitle("")
 ```
 
-## Violent Crime Has Been Going Down in Almost Every State Since `r base_year`.
+## Violent crime has been going down in almost every state since `r base_year`.
 
 The national violent crime rate was `r percent(abs(us_rate_change), 1)` `r if_else(us_rate_change < 0, "lower", "higher")` in `r latest_year` than in `r base_year`. In `r latest_year`, rates of `r knitr::combine_words(offenses_lower)` were lower than in `r base_year``r if (length(offenses_higher) > 0) paste0(", while the rate of ", knitr::combine_words(offenses_higher), " was higher")`.
 
@@ -278,7 +278,7 @@ solve_drop_text <- paste0(
 )
 ```
 
-## `r title_case(paste0("In ", solve_drop_text, ", the likelihood of violent crime being solved dropped from ", base_year, " to ", latest_year, "."))`
+## In `r solve_drop_text`, the likelihood of violent crime being solved dropped from `r base_year` to `r latest_year`.
 
 Between `r base_year` and `r latest_year`, the percentage of violent crimes solved by law enforcement increased in `r describe_states(states_solved_up)` and decreased in `r describe_states(states_solved_down)`.
 
@@ -304,7 +304,7 @@ state_map_chart(srs_state_to_map, hex_gj, state_map_specs$solve_rate)
 
 :::
 
-## Homicides Are Least Likely to Be Solved If the Victim Is Black, Male, and/or Under the Age of 35. {.no-rule}
+## Homicides are least likely to be solved if the victim is Black, male, and/or under the age of 35. {.no-rule}
 
 ::: {.panel-tabset}
 

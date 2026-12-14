@@ -128,10 +128,9 @@ site_colors <- c(
   map_null = "#E8E8E8"
 )
 
-### map palettes, diverging for changes (blue to orange) and sequential for rates
-change_colors <- unname(site_colors[c("map_dark_blue", "map_blue", "map_light_blue", "white",
-                                      "map_light_orange", "map_orange", "map_dark_orange")])
-rate_colors <- unname(site_colors[c("map_pale_blue", "map_light_blue", "map_blue", "map_dark_blue")])
+### national map palettes, diverging for changes (navy to teal) and sequential for rates
+change_colors <- unname(site_colors[c("navy", "blue", "pale_blue", "white", "light_teal", "teal", "dark_teal")])
+rate_colors <- unname(site_colors[c("pale_blue", "slate", "blue", "navy")])
 
 ### county map solve-rate classes, in whole percents
 ### the breaks split 2025 counties with 25 or more incidents into groups of similar size
@@ -139,7 +138,7 @@ county_map_breaks <- c(35, 45, 55, 65)
 county_map_colors <- unname(site_colors[c("map_pale_blue", "map_light_blue", "map_mid_blue",
                                           "map_blue", "map_dark_blue")])
 
-### counties without a rate are gray, as states without one are on the national maps
+### counties without a rate are gray, so they stand apart from every class
 county_map_null_color <- site_colors[["map_null"]]
 county_map_border <- list(color = site_colors[["text"]], width = 0.45)
 

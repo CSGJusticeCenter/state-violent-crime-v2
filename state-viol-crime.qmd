@@ -160,7 +160,7 @@ us_state_rate_text_crime <- change_phrase((state_total$rate_100k - us_total$rate
 change_text_clear <- if (show_solved) change_phrase(state_total$solve_change / 100, "point") else ""
 ```
 
-## Most Violent Crimes Don’t Get Solved. They Pile Up, Year After Year.
+## Most violent crimes don’t get solved. They pile up, year after year.
 
 ```{r}
 crime_ball_stream_chart(srs_state, place = state_name_text)

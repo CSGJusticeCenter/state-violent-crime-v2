@@ -83,10 +83,10 @@ quarto::quarto_render("index-agency-level-analysis.qmd",
 - Never delete project files. Move retired code and outputs to `_archive/` with `git mv`. Quarto ignores `_`-prefixed folders.
 - Shared chart and table helpers go in `R/utils.R`, with tests in `tests/`.
 - Chart titles and subtitles go through `hc_chart_title()` and `hc_chart_subtitle()`. Titles are in title case, and so is a subtitle on a chart with an empty title.
-- Page titles and section headings are in title case too, by the rules of `title_case()`. Write static headings that way by hand; build headings with computed text in R and pass them through `title_case()`. Tab labels stay in sentence case.
+- A heading that is a full sentence, ending in a period, is in sentence case. Other page titles and section headings are in title case, by the rules of `title_case()`: write static ones that way by hand, and pass computed page titles through `title_case()`. Tab labels stay in sentence case.
 - On the national and state pages, a paragraph that describes a chart goes above it, under the section heading, so it can't read as belonging to the next chart.
 - Charts draw no vertical grid lines (`hc_theme_jc`). Horizontal y-axis grid lines stay; without them the y-axis tick marks look like cut-off lines.
-- Shared data reads, prep and page settings (base year, excluded states, palettes) go in `R/page-data.R`. Every color is named once in `site_colors` there. The state and county maps use the `map_*` blues and oranges of the site's earlier versions. Source `R/page-data.R` before `R/utils.R`, whose chart themes use those colors.
+- Shared data reads, prep and page settings (base year, excluded states, palettes) go in `R/page-data.R`. Every color is named once in `site_colors` there. The county maps use the `map_*` blues of the site's earlier versions. The national maps use navy and teal (`change_colors`, `rate_colors`); the `map_*` oranges are kept as the alternative palette for their change maps. Source `R/page-data.R` before `R/utils.R`, whose chart themes use those colors.
 - Match the existing tidyverse style: native pipe `|>`, snake_case.
 - Keep comments short and about present behavior. Don't leave commented-out code; git history has it.
 - After adding or upgrading packages, run `renv::snapshot()` and commit `renv.lock`.

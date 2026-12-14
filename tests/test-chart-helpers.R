@@ -662,9 +662,10 @@ test_that("charts draw no vertical grid lines", {
   expect_equal(hc_theme_microsite$xAxis$gridLineWidth, 0)
 })
 
-test_that("maps use the restored blue and orange palettes", {
-  expect_equal(change_colors, c("#00475D", "#007392", "#9ED4EF", "#FFFFFF", "#EDB799", "#D25E2D", "#7B3014"))
-  expect_equal(rate_colors, c("#D4E9F8", "#9ED4EF", "#007392", "#00475D"))
+test_that("national maps use the navy and teal palettes and county maps the blue one", {
+  expect_equal(change_colors, unname(site_colors[c("navy", "blue", "pale_blue", "white", "light_teal", "teal", "dark_teal")]))
+  expect_equal(rate_colors, unname(site_colors[c("pale_blue", "slate", "blue", "navy")]))
+  expect_equal(county_map_colors, c("#D4E9F8", "#9ED4EF", "#4FA6C8", "#007392", "#00475D"))
   expect_length(county_map_colors, length(county_map_breaks) + 1)
   expect_equal(county_map_null_color, site_colors[["map_null"]])
 })
