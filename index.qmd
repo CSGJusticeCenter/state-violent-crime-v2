@@ -1,5 +1,5 @@
 ---
-pagetitle: "Trends in violent crime and accountability"
+pagetitle: "Trends in Violent Crime and Accountability"
 ---
 
 ```{r}
@@ -172,7 +172,7 @@ shr_us <- function(category) {
 }
 ```
 
-# Most violent crimes don’t get solved. They pile up, year after year.
+# Most Violent Crimes Don’t Get Solved. They Pile Up, Year After Year.
 
 ```{r}
 crime_ball_stream_chart(srs_us_solve, place = "the U.S.")
@@ -187,7 +187,7 @@ us_backlog_charts <- backlog_charts(
 )
 ```
 
-### Even as violent crime has declined—most new crimes still go unsolved.
+### Even as Violent Crime Has Declined, Most New Crimes Still Go Unsolved.
 
 ```{r}
 #| fig-height: 5.5
@@ -196,7 +196,7 @@ us_backlog_charts$trend |>
   hc_chart_subtitle("")
 ```
 
-### The backlog of unsolved violent crime has grown by 4.3 million since 2020.
+### The Backlog of Unsolved Violent Crime Has Grown by 4.3 Million Since 2020.
 
 ```{r}
 #| fig-height: 5.5
@@ -205,7 +205,11 @@ us_backlog_charts$backlog |>
   hc_chart_subtitle("")
 ```
 
-## Violent crime has been going down in almost every state since `r base_year`.
+## Violent Crime Has Been Going Down in Almost Every State Since `r base_year`.
+
+The national violent crime rate was `r percent(abs(us_rate_change), 1)` `r if_else(us_rate_change < 0, "lower", "higher")` in `r latest_year` than in `r base_year`. In `r latest_year`, rates of `r knitr::combine_words(offenses_lower)` were lower than in `r base_year``r if (length(offenses_higher) > 0) paste0(", while the rate of ", knitr::combine_words(offenses_higher), " was higher")`.
+
+Trends in violent crime also varied by state. Between `r base_year` and `r latest_year`, violent crime rates decreased in `r describe_states(states_rate_down)` and increased in `r describe_states(states_rate_up)`.
 
 ::: {.panel-tabset}
 
@@ -222,7 +226,7 @@ state_map_specs <- list(
     caption = "FBI UCR Program, state crime estimates",
     colors = change_colors, label_format = "{value}%", legend_width = 250,
     accessibility = "state: {point.state_name}, % change: {point.value:.1f}",
-    symmetric = TRUE, case = "sentence"
+    symmetric = TRUE
   ),
   crime_rate = list(
     value = "viol_crime_rate_100k_latest", tooltip = "tooltip_crime_rate",
@@ -230,8 +234,7 @@ state_map_specs <- list(
     subtitle = "Crime reported to police per 100,000 residents",
     caption = "FBI UCR Program, state crime estimates",
     colors = rate_colors, label_format = "{value:,.0f}", legend_width = 250,
-    accessibility = "state: {point.state_name}, violent crime rate: {point.rate_label}",
-    case = "sentence"
+    accessibility = "state: {point.state_name}, violent crime rate: {point.rate_label}"
   ),
   solve_change = list(
     value = "solved_rate_percent_point_change", tooltip = "tooltip_solve_change",
@@ -240,7 +243,7 @@ state_map_specs <- list(
     caption = "FBI UCR Program, state crime estimates and clearances",
     colors = rev(change_colors), label_format = "{value}", legend_width = 300,
     accessibility = "state: {point.state_name}, percentage point change: {point.value:.1f}",
-    symmetric = TRUE, null_interaction = TRUE, case = "sentence"
+    symmetric = TRUE, null_interaction = TRUE
   ),
   solve_rate = list(
     value = "solved_rate_latest", tooltip = "tooltip_solve_rate",
@@ -249,7 +252,7 @@ state_map_specs <- list(
     caption = "FBI UCR Program, state crime estimates and clearances",
     colors = rate_colors, label_format = "{value}%", legend_width = 400,
     accessibility = "state: {point.state_name}, solve rate: {point.value:.1f}%",
-    null_interaction = TRUE, case = "sentence"
+    null_interaction = TRUE
   )
 )
 
@@ -266,10 +269,6 @@ state_map_chart(srs_state_to_map, hex_gj, state_map_specs$crime_rate)
 
 :::
 
-The national violent crime rate was `r percent(abs(us_rate_change), 1)` `r if_else(us_rate_change < 0, "lower", "higher")` in `r latest_year` than in `r base_year`. In `r latest_year`, rates of `r knitr::combine_words(offenses_lower)` were lower than in `r base_year``r if (length(offenses_higher) > 0) paste0(", while the rate of ", knitr::combine_words(offenses_higher), " was higher")`.
-
-Trends in violent crime also varied by state. Between `r base_year` and `r latest_year`, violent crime rates decreased in `r describe_states(states_rate_down)` and increased in `r describe_states(states_rate_up)`.
-
 ```{r}
 ### states whose solve rate fell from base_year to latest_year, as the change map shows
 n_solve_drop <- sum(states_solved_down != "DC")
@@ -279,7 +278,11 @@ solve_drop_text <- paste0(
 )
 ```
 
-## In `r solve_drop_text`, the likelihood of violent crime being solved dropped from `r base_year` to `r latest_year`.
+## `r title_case(paste0("In ", solve_drop_text, ", the likelihood of violent crime being solved dropped from ", base_year, " to ", latest_year, "."))`
+
+Between `r base_year` and `r latest_year`, the percentage of violent crimes solved by law enforcement increased in `r describe_states(states_solved_up)` and decreased in `r describe_states(states_solved_down)`.
+
+`r knitr::combine_words(states_to_exclude_from_solved_rate_viz)` did not report enough data to the FBI on whether crimes were solved to make reliable estimates.
 
 ::: {.panel-tabset}
 
@@ -301,11 +304,7 @@ state_map_chart(srs_state_to_map, hex_gj, state_map_specs$solve_rate)
 
 :::
 
-Between `r base_year` and `r latest_year`, the percentage of violent crimes solved by law enforcement increased in `r describe_states(states_solved_up)` and decreased in `r describe_states(states_solved_down)`.
-
-`r knitr::combine_words(states_to_exclude_from_solved_rate_viz)` did not report enough data to the FBI on whether crimes were solved to make reliable estimates.
-
-## Homicides are least likely to be solved if the victim is Black, male, and/or under the age of 35. {.no-rule}
+## Homicides Are Least Likely to Be Solved If the Victim Is Black, Male, and/or Under the Age of 35. {.no-rule}
 
 ::: {.panel-tabset}
 
@@ -313,7 +312,7 @@ Between `r base_year` and `r latest_year`, the percentage of violent crimes solv
 ### Race and ethnicity
 
 ```{r}
-shr_panel_chart(shr_panels$race, shr_us, shr_years, case = "sentence")
+shr_panel_chart(shr_panels$race, shr_us, shr_years)
 ```
 
 
@@ -321,7 +320,7 @@ shr_panel_chart(shr_panels$race, shr_us, shr_years, case = "sentence")
 ### Gender
 
 ```{r}
-shr_panel_chart(shr_panels$gender, shr_us, shr_years, case = "sentence")
+shr_panel_chart(shr_panels$gender, shr_us, shr_years)
 ```
 
 
@@ -330,26 +329,30 @@ shr_panel_chart(shr_panels$gender, shr_us, shr_years, case = "sentence")
 
 
 ```{r}
-shr_panel_chart(shr_panels$age, shr_us, shr_years, case = "sentence")
+shr_panel_chart(shr_panels$age, shr_us, shr_years)
 ```
 
 
 ### Weapon
 
 ```{r}
-shr_panel_chart(shr_panels$weapon, shr_us, shr_years, case = "sentence")
+shr_panel_chart(shr_panels$weapon, shr_us, shr_years)
 ```
 
 
 ### Number of victims
 
 ```{r}
-shr_panel_chart(shr_panels$victims, shr_us, shr_years, case = "sentence")
+shr_panel_chart(shr_panels$victims, shr_us, shr_years)
 ```
 
 :::
 
-## Longer term trends (`r first_year`–`r latest_year`) {.teal-header}
+## Longer-Term Trends (`r first_year`–`r latest_year`) {.teal-header}
+
+Data regarding crime and solve rates come from the FBI's [Uniform Crime Reporting Program](https://www.fbi.gov/how-we-can-help-you/need-an-fbi-service-or-more-information/ucr). Violent crime includes homicide, aggravated assault, robbery, and rape. Crime rates are calculated by dividing the number of estimated incidents by the total population for a given geography. Solve rates are the number of reported crimes cleared by arrest or by exceptional means divided by the number of reported crimes. For more information, see the [data sources and methodology](#methodology) section below.
+
+In `r latest_year`, `r format_rate_100k(us_total$rate_100k)` violent crime incidents per 100,000 residents were reported to police in the United States.
 
 ::: {.panel-tabset}
 
@@ -437,7 +440,7 @@ offense_column_chart(
 
 :::
 
-In `r latest_year`, `r format_rate_100k(us_total$rate_100k)` violent crime incidents per 100,000 residents were reported to police in the United States.
+In `r latest_year`, `r solve_rate_text(us_total$solve_rate)` of violent crime incidents reported to police in the United States were solved. The percentage of violent crimes that law enforcement solved fell from 2019 to 2021 and rose each year from 2022 to `r max(srs_by_cat_us_solve$year)`, reaching its highest level since at least `r min(srs_by_cat_us_solve$year)`.
 
 ::: {.panel-tabset}
 
@@ -509,8 +512,6 @@ us_offense_solve_rates |>
 ```
 
 :::
-
-In `r latest_year`, `r solve_rate_text(us_total$solve_rate)` of violent crime incidents reported to police in the United States were solved. The percentage of violent crimes that law enforcement solved fell from 2019 to 2021 and rose each year from 2022 to `r max(srs_by_cat_us_solve$year)`, reaching its highest level since at least `r min(srs_by_cat_us_solve$year)`.
 
 ::: {.panel-tabset}
 
@@ -616,8 +617,6 @@ srs_state_by_offense_latest |>
 
 :::
 
-Data regarding crime and solve rates come from the FBI's [Uniform Crime Reporting Program](https://www.fbi.gov/how-we-can-help-you/need-an-fbi-service-or-more-information/ucr). Violent crime includes homicide, aggravated assault, robbery, and rape. Crime rates are calculated by dividing the number of estimated incidents by the total population for a given geography. Solve rates are the number of reported crimes cleared by arrest or by exceptional means divided by the number of reported crimes. For more information, see the [data sources and methodology](#methodology) section below. 
-
 <br>
 
 ```{r}
@@ -634,6 +633,8 @@ pct_change_staffing <- with(ucr_employee_data_national_clean, pct_change_between
 
 pct_change_staffing_per_violent_offense <- with(ucr_employee_data_national_clean, pct_change_between(officer_per_violent_offense_1k, year, base_year, lee_max_year))
 ```
+
+State and local expenditures include spending on police, sheriffs, and highway patrols. The charts below also show staffing per 10,000 residents and per 1,000 violent crimes. These factors may show the level of policing a community receives, potentially influencing both crime and solve rates and providing insight into how law enforcement resources impact violent crime.
 
 ::: {.panel-tabset}
 
@@ -700,8 +701,6 @@ ucr_employee_data_national_clean |>
 
 :::
 
-State and local expenditures include spending on police, sheriffs, and highway patrols. The charts above also include staffing per 10,000 residents and per 1,000 violent crimes. These factors may show the level of policing a community receives, potentially influencing both crime and solve rates and providing insight into how law enforcement resources impact violent crime.
-
 ```{r}
 ### states where agencies reporting at least one month cover less than
 ### low_coverage_threshold of the population, from R/01-prep-agency-county-data.R
@@ -727,7 +726,7 @@ low_coverage_text <- if (length(low_coverage_states) > 0) {
 
 ::: {#methodology .callout-note icon=false collapse=true}
 
-## Data sources and methodology
+## Data Sources and Methodology
 
 Data on crime and solve rates come from the FBI's [Uniform Crime Reporting Program](https://www.fbi.gov/how-we-can-help-you/need-an-fbi-service-or-more-information/ucr){target="_parent"}. Counts of reported violent crime from `r min(srs_by_cat_us$year)` through `r latest_year` come from the Summary Reporting System (SRS) and the National Incident-Based Reporting System (NIBRS). The FBI estimates reported crime for each state from agency-level reports, accounting for agencies that did not report, and publishes these estimates on its [Crime Data Explorer](https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/downloads){target="_parent"}.
 

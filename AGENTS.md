@@ -82,8 +82,11 @@ quarto::quarto_render("index-agency-level-analysis.qmd",
 
 - Never delete project files. Move retired code and outputs to `_archive/` with `git mv`. Quarto ignores `_`-prefixed folders.
 - Shared chart and table helpers go in `R/utils.R`, with tests in `tests/`.
-- Chart titles and subtitles go through `hc_chart_title()` and `hc_chart_subtitle()`. Titles are in title case, and so is a subtitle on a chart with an empty title. The exception is the national page above "Longer term trends", whose charts pass `case = "sentence"` (in `state_map_chart()` specs and `shr_panel_chart()`) to keep the text as written.
-- Shared data reads, prep and page settings (base year, excluded states, palettes) go in `R/page-data.R`. Every color is named once in `site_colors` there. Source `R/page-data.R` before `R/utils.R`, whose chart themes use those colors.
+- Chart titles and subtitles go through `hc_chart_title()` and `hc_chart_subtitle()`. Titles are in title case, and so is a subtitle on a chart with an empty title.
+- Page titles and section headings are in title case too, by the rules of `title_case()`. Write static headings that way by hand; build headings with computed text in R and pass them through `title_case()`. Tab labels stay in sentence case.
+- On the national and state pages, a paragraph that describes a chart goes above it, under the section heading, so it can't read as belonging to the next chart.
+- Charts draw no vertical grid lines (`hc_theme_jc`). Horizontal y-axis grid lines stay; without them the y-axis tick marks look like cut-off lines.
+- Shared data reads, prep and page settings (base year, excluded states, palettes) go in `R/page-data.R`. Every color is named once in `site_colors` there. The state and county maps use the `map_*` blues and oranges of the site's earlier versions. Source `R/page-data.R` before `R/utils.R`, whose chart themes use those colors.
 - Match the existing tidyverse style: native pipe `|>`, snake_case.
 - Keep comments short and about present behavior. Don't leave commented-out code; git history has it.
 - After adding or upgrading packages, run `renv::snapshot()` and commit `renv.lock`.

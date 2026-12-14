@@ -640,25 +640,43 @@ test_that("subtitles are in title case only on charts with an empty title", {
   expect_equal(emptied$x$hc_opts$subtitle$text, "Rate per 100,000 Residents")
 })
 
-test_that("sentence case keeps chart titles and subtitles as written", {
-  chart <- highchart() |>
-    hc_chart_title("", case = "sentence") |>
-    hc_chart_subtitle("rate per 100,000 residents", case = "sentence")
-  expect_equal(chart$x$hc_opts$subtitle$text, "rate per 100,000 residents")
-
-  titled <- highchart() |> hc_chart_title("Violent crime rate, 2025", case = "sentence")
-  expect_equal(titled$x$hc_opts$title$text, "Violent crime rate, 2025")
-
-  spec <- list(value = "rate", title = "Solved violent crime", subtitle = "", caption = "",
-               colors = c("white", "blue"), label_format = "{value}", legend_width = 250,
-               accessibility = "", case = "sentence")
+test_that("map and homicide panel titles are in title case", {
+  spec <- list(value = "rate", title = "", subtitle = "% change in crime per 100,000 residents",
+               caption = "", colors = c("white", "blue"), label_format = "{value}",
+               legend_width = 250, accessibility = "")
   data <- tibble(state_abbr = "AA", rate = 5, url = "a", tooltip = "a")
   map <- state_map_chart(data, list(type = "FeatureCollection", features = list()), spec)
-  expect_equal(map$x$hc_opts$title$text, "Solved violent crime")
+  expect_equal(map$x$hc_opts$subtitle$text, "% Change in Crime per 100,000 Residents")
+
+  spec$title <- "Solved violent crime, 2025"
+  map <- state_map_chart(data, list(type = "FeatureCollection", features = list()), spec)
+  expect_equal(map$x$hc_opts$title$text, "Solved Violent Crime, 2025")
 
   prep <- function(category) function_shr_grouping_for_national_plot(shr_weapons(), category, 2022)
-  panel <- shr_panel_chart(shr_panels$weapon, prep, "2022-2024", case = "sentence")
-  expect_equal(panel$x$hc_opts$title$text, "Homicide solve rates by weapon")
   expect_equal(shr_panel_chart(shr_panels$weapon, prep, "2022-2024")$x$hc_opts$title$text,
                "Homicide Solve Rates by Weapon")
 })
+
+test_that("charts draw no vertical grid lines", {
+  expect_equal(hc_theme_jc$xAxis$gridLineWidth, 0)
+  expect_equal(hc_theme_microsite$xAxis$gridLineWidth, 0)
+})
+
+test_that("maps use the restored blue and orange palettes", {
+  expect_equal(change_colors, c("#00475D", "#007392", "#9ED4EF", "#FFFFFF", "#EDB799", "#D25E2D", "#7B3014"))
+  expect_equal(rate_colors, c("#D4E9F8", "#9ED4EF", "#007392", "#00475D"))
+  expect_length(county_map_colors, length(county_map_breaks) + 1)
+  expect_equal(county_map_null_color, site_colors[["map_null"]])
+})
+
+test_that("the crime ball chart shows a one-sentence caption and a title-case table summary", {
+  source("../R/crime_ball_stream_chart.R")
+  data <- expand_grid(year = 2015:2016, group = stream_offense_order) |>
+    mutate(incidents_reported = 1000, incidents_solved = 400)
+  html <- as.character(crime_ball_stream_chart(data, place = "State A", crimes_per_ball = 100))
+  caption <- regmatches(html, regexpr("<p class=\"ballstream-caption\">[^<]*</p>", html))
+  expect_equal(caption, "<p class=\"ballstream-caption\">Each ball is about 100 violent crimes reported in State A from 2015–2016.</p>")
+  expect_match(html, "aria-label=\"Each ball is about 100 violent crimes reported in State A from 2015–2016. Filled balls", fixed = TRUE)
+  expect_match(html, "<summary>Data Table: Violent Crimes Reported, Solved and Unsolved, 2015–2016</summary>", fixed = TRUE)
+})
+

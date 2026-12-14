@@ -89,11 +89,11 @@ srs_solved_by_agency_and_offense_to_table <- read_rds("data/agency_offense_table
   filter(state_abbr == state_abbr_params)
 
 ### pages without solve-rate data drop "and solve rates" from the title
-doc_title <- if_else(
+doc_title <- title_case(if_else(
   show_solved,
   paste(state, "data on violent crime and solve rates"),
   paste(state, "data on violent crime")
-)
+))
 
 no_solve_data_text <- no_solve_data_sentence(state_name_text)
 ```
@@ -160,7 +160,7 @@ us_state_rate_text_crime <- change_phrase((state_total$rate_100k - us_total$rate
 change_text_clear <- if (show_solved) change_phrase(state_total$solve_change / 100, "point") else ""
 ```
 
-## Most violent crimes don’t get solved. They pile up, year after year.
+## Most Violent Crimes Don’t Get Solved. They Pile Up, Year After Year.
 
 ```{r}
 crime_ball_stream_chart(srs_state, place = state_name_text)
@@ -169,7 +169,7 @@ crime_ball_stream_chart(srs_state, place = state_name_text)
 
 {{< include _backlog-charts.qmd >}}
 
-## Violent crime in `r state_name_text`
+## Violent Crime in `r state_name_text`
 
 In `r latest_year`, `r format_rate_100k(state_total$rate_100k)` violent crime incidents per 100,000 residents were reported to police in `r state_name_text`. This is `r change_text_crime` the violent crime rate in `r base_year`.
 
@@ -268,7 +268,7 @@ offense_rates |>
 
 :::
 
-## Solved violent crime in `r state_name_text`
+## Solved Violent Crime in `r state_name_text`
 
 ::: {.content-hidden when-meta="show-solved"}
 `r no_solve_data_text`
@@ -377,7 +377,7 @@ offense_solve_rates |>
 
 :::
 
-## Solved violent crime by county in `r state_name_text`
+## Solved Violent Crime by County in `r state_name_text`
 
 ::: {.content-hidden when-meta="show-solved"}
 `r no_solve_data_text`
@@ -461,7 +461,7 @@ hcmap_local(
 
 :::
 
-## Solved violent crime by agency in `r state_name_text`
+## Solved Violent Crime by Agency in `r state_name_text`
 
 ::: {.content-hidden when-meta="show-solved"}
 `r no_solve_data_text`
@@ -580,7 +580,7 @@ agency_offense_rows |>
 :::
 
 
-## Law enforcement resources in `r state_name_text`
+## Law Enforcement Resources in `r state_name_text`
 
 ```{r}
 ### chart years, and inflation-adjusted percent change since base_year for spending text
@@ -698,7 +698,7 @@ officer_trend |>
 :::
 
 
-## Exploration of homicide solve rates in `r state_name_text`
+## Exploration of Homicide Solve Rates in `r state_name_text`
 
 
 Explore homicide solve rates by available victim demographics and case characteristics for `r state_name_text` and other states in the [`r csg_region_full`](https://www.csg.org/regional-offices). Grouping states by region allows policymakers to compare their state to others that may be similar. Solve rates are included by race and ethnicity, gender, age, weapon type, and number of victims. For more information, see the [data sources and methodology](#methodology) section below.
@@ -754,7 +754,7 @@ shr_panel_chart(shr_panels$victims, shr_state_region, shr_years, series = "group
 
 ::: {#methodology .callout-note icon=false collapse=true}
 
-## Data sources and methodology
+## Data Sources and Methodology
 
 Data on crime and solve rates come from the FBI's [Uniform Crime Reporting Program](https://www.fbi.gov/how-we-can-help-you/need-an-fbi-service-or-more-information/ucr){target="_parent"}. Statewide counts of reported violent crime from `r first_year` through `r latest_year` come from the Summary Reporting System (SRS) and the National Incident-Based Reporting System (NIBRS). The FBI estimates reported crime for each state from agency-level reports, accounting for agencies that did not report, and publishes these estimates on its [Crime Data Explorer](https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/downloads){target="_parent"}. State solve rates are calculated by dividing crimes cleared by crimes reported among agencies that reported to the FBI. Solved crimes are estimated by multiplying the state's solve rate by the FBI's estimate of its reported crimes. The county and agency sections use agency-level data from the Crime Data Explorer for `r agency_year`, which combines NIBRS and SRS reports converted to the SRS format.
 

@@ -67,9 +67,10 @@ hc_theme_jc <- hc_theme_merge(
                               fontSize = "24px")),
     subtitle = list(style = list(fontFamily = default_fonts, fontSize = "16px",
                                  color = site_colors[["muted"]])),
-    ### hc_theme_smpl() sets light gray axis lines; these replace them
+    ### hc_theme_smpl() sets light gray axis lines and a vertical grid line at
+    ### every x value; these replace them, leaving only the y-axis grid lines
     xAxis = list(lineColor = site_colors[["baseline"]], tickColor = site_colors[["baseline"]],
-                 gridLineColor = site_colors[["grid"]], minorGridLineColor = site_colors[["grid"]],
+                 gridLineWidth = 0, gridLineColor = site_colors[["grid"]], minorGridLineColor = site_colors[["grid"]],
                  labels = list(style = list(color = site_colors[["muted"]]))),
     yAxis = list(gridLineColor = site_colors[["grid"]], lineColor = site_colors[["grid"]],
                  minorGridLineColor = site_colors[["grid"]], tickColor = site_colors[["grid"]],
@@ -143,22 +144,17 @@ title_case <- function(x) {
 ### every chart title and subtitle goes through these; titles are in title case,
 ### and so is a subtitle on a chart with an empty title, which stands in for it.
 ### Either can be set first: an empty title also recases a subtitle already set.
-### case = "sentence" keeps the text as written, for the national page's charts
-### above "Longer term trends"
 has_empty_title <- function(hc) identical(hc$x$hc_opts$title$text, "")
 
-hc_chart_title <- function(hc, text, ..., case = c("title", "sentence")) {
-  case <- match.arg(case)
-  if (case == "sentence") return(hc_title(hc, text = text, ...))
+hc_chart_title <- function(hc, text, ...) {
   hc <- hc_title(hc, text = if (is.null(text)) text else title_case(text), ...)
   subtitle <- hc$x$hc_opts$subtitle$text
   if (has_empty_title(hc) && !is.null(subtitle)) hc$x$hc_opts$subtitle$text <- title_case(subtitle)
   hc
 }
 
-hc_chart_subtitle <- function(hc, text, ..., case = c("title", "sentence")) {
-  case <- match.arg(case)
-  if (case == "title" && !is.null(text) && has_empty_title(hc)) text <- title_case(text)
+hc_chart_subtitle <- function(hc, text, ...) {
+  if (!is.null(text) && has_empty_title(hc)) text <- title_case(text)
   hc_subtitle(hc, text = text, ...)
 }
 
@@ -265,7 +261,7 @@ state_map_chart <- function(data, map, spec) {
   chart <- highchart() |>
     hc_add_series_map(
       map = map, df = data, joinBy = c("state_abb", "state_abbr"),
-      value = spec$value, nullColor = site_colors[["grid"]],
+      value = spec$value, nullColor = site_colors[["map_null"]],
       nullInteraction = isTRUE(spec$null_interaction),
       dataLabels = list(
         enabled = TRUE, format = "{point.state_abb}",
@@ -274,8 +270,8 @@ state_map_chart <- function(data, map, spec) {
       ),
       accessibility = list(point = list(valueDescriptionFormat = spec$accessibility))
     ) |>
-    hc_chart_title(spec$title, case = spec$case %||% "title") |>
-    hc_chart_subtitle(spec$subtitle, case = spec$case %||% "title") |>
+    hc_chart_title(spec$title) |>
+    hc_chart_subtitle(spec$subtitle) |>
     hc_colorAxis(
       min = if (is.null(bounds)) 0 else bounds[1],
       max = if (is.null(bounds)) NULL else bounds[2],
@@ -934,8 +930,7 @@ shr_series_colors <- unname(site_colors[c("blue", "muted")])
 ### column chart of solve rates by group
 ### series names a column that splits the bars into series shown in a legend,
 ### colored in order by shr_series_colors
-shr_rate_chart <- function(data, title, years, caption, categories = NULL, series = NULL,
-                           case = "title") {
+shr_rate_chart <- function(data, title, years, caption, categories = NULL, series = NULL) {
   chart <- if (is.null(series)) {
     hchart(data, "column", hcaes(group, clearance_rate),
            accessibility = list(point = list(
@@ -950,8 +945,8 @@ shr_rate_chart <- function(data, title, years, caption, categories = NULL, serie
   }
 
   chart <- chart |>
-    hc_chart_title(title, case = case) |>
-    hc_chart_subtitle(years, case = case) |>
+    hc_chart_title(title) |>
+    hc_chart_subtitle(years) |>
     hc_caption(text = caption) |>
     hc_yAxis(min = 0, max = 100, endOnTick = FALSE) |>
     hc_legend(enabled = !is.null(series)) |>
@@ -995,7 +990,7 @@ shr_hidden_note <- function(data, series = NULL) {
 
 ### one panel from shr_panels
 ### prep takes a group_cat value and returns grouped solve rates
-shr_panel_chart <- function(spec, prep, years, series = NULL, case = "title") {
+shr_panel_chart <- function(spec, prep, years, series = NULL) {
   data <- prep(spec$category)
   if (!is.null(spec$exclude)) data <- dplyr::filter(data, !group %in% spec$exclude)
 
@@ -1015,8 +1010,7 @@ shr_panel_chart <- function(spec, prep, years, series = NULL, case = "title") {
   }
 
   caption <- paste(c(spec$note, hidden_note, shr_source(years)), collapse = "<br>")
-  shr_rate_chart(data, spec$title, years, caption, categories = categories, series = series,
-                 case = case)
+  shr_rate_chart(data, spec$title, years, caption, categories = categories, series = series)
 }
 
 ### text and pill fill colors for solve rates at or above and below a

@@ -324,9 +324,13 @@ crime_ball_stream_chart <- function(data, place = "the U.S.", balls_target = 150
   total_unsolved <- sum(by_off$unsolved)
   and_list <- function(x) knitr::combine_words(x)
 
-  caption <- paste0(
+  ### the page shows only the first sentence; screen readers hear all of it
+  caption_short <- paste0(
     "Each ball is about ", comma(crimes_per_ball, 1), " violent crimes reported in ", place,
-    " from ", year_range, ". Filled balls are crimes that went unsolved; hollow rings were solved. ",
+    " from ", year_range, "."
+  )
+  caption <- paste0(
+    caption_short, " Filled balls are crimes that went unsolved; hollow rings were solved. ",
     percent(total_unsolved / total_reported, 1), " of all violent crimes went unsolved: ",
     and_list(paste0(tolower(by_off$group), " ", percent(by_off$pct_unsolved, 1))), "."
   )
@@ -375,14 +379,14 @@ crime_ball_stream_chart <- function(data, place = "the U.S.", balls_target = 150
     )
   details <- tags$details(
     class = "ballstream-details",
-    tags$summary("Data table: violent crimes reported, solved and unsolved, ", year_range),
+    tags$summary(title_case(paste0("Data table: violent crimes reported, solved and unsolved, ", year_range))),
     htmltools::HTML(knitr::kable(table_df, format = "html", align = "lrrrr", escape = TRUE))
   )
 
   htmltools::browsable(tags$div(
     id = paste0(element_id, "-wrap"), class = "ballstream",
     tags$style(htmltools::HTML(stream_css)),
-    canvas, controls, key, tags$p(class = "ballstream-caption", caption), details,
+    canvas, controls, key, tags$p(class = "ballstream-caption", caption_short), details,
     tags$script(htmltools::HTML(script_text))
   ))
 }

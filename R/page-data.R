@@ -120,20 +120,27 @@ site_colors <- c(
   frame = "#DEDEDF",
   orange = "#9A4A0A", light_orange = "#FBE8DA",
   ### handout charts: black, white and grays, since teal and blue carry meaning elsewhere
-  gray_dark = "#4D4D4D", gray_mid = "#9E9E9E", gray_light = "#D9D9D9", gray_pale = "#F0F0F0"
+  gray_dark = "#4D4D4D", gray_mid = "#9E9E9E", gray_light = "#D9D9D9", gray_pale = "#F0F0F0",
+  ### state and county maps, in the palettes of the site's earlier versions
+  map_dark_blue = "#00475D", map_blue = "#007392", map_mid_blue = "#4FA6C8",
+  map_light_blue = "#9ED4EF", map_pale_blue = "#D4E9F8",
+  map_light_orange = "#EDB799", map_orange = "#D25E2D", map_dark_orange = "#7B3014",
+  map_null = "#E8E8E8"
 )
 
-### map palettes, diverging for changes (navy to teal) and sequential for rates
-change_colors <- unname(site_colors[c("navy", "blue", "pale_blue", "white", "light_teal", "teal", "dark_teal")])
-rate_colors <- unname(site_colors[c("pale_blue", "slate", "blue", "navy")])
+### map palettes, diverging for changes (blue to orange) and sequential for rates
+change_colors <- unname(site_colors[c("map_dark_blue", "map_blue", "map_light_blue", "white",
+                                      "map_light_orange", "map_orange", "map_dark_orange")])
+rate_colors <- unname(site_colors[c("map_pale_blue", "map_light_blue", "map_blue", "map_dark_blue")])
 
 ### county map solve-rate classes, in whole percents
 ### the breaks split 2025 counties with 25 or more incidents into groups of similar size
 county_map_breaks <- c(35, 45, 55, 65)
-county_map_colors <- unname(site_colors[c("pale_blue", "baseline", "slate", "blue", "navy")])
+county_map_colors <- unname(site_colors[c("map_pale_blue", "map_light_blue", "map_mid_blue",
+                                          "map_blue", "map_dark_blue")])
 
-### counties without a rate are white, so they stand apart from every class
-county_map_null_color <- site_colors[["white"]]
+### counties without a rate are gray, as states without one are on the national maps
+county_map_null_color <- site_colors[["map_null"]]
 county_map_border <- list(color = site_colors[["text"]], width = 0.45)
 
 ### backlog charts sum unsolved crime from this year through the latest year

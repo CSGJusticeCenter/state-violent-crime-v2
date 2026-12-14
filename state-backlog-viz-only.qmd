@@ -31,7 +31,7 @@ srs_state_new <- read_srs_state()
 srs_state <- violent_by_offense(srs_state_new, backlog_first_year, state)
 solve_coverage <- read_solve_coverage()
 
-page_title <- paste0(state, ": backlog of unsolved violent crime")
+page_title <- title_case(paste0(state, ": backlog of unsolved violent crime"))
 ```
 
 ---
