@@ -822,7 +822,7 @@ wa_rate_latest <- 100 * filter(violent_totals(srs, agency_year, wa_name), year =
 ### the comparison rate, orange below
 agency_side <- \(rate) if_else(round(rate) >= round(wa_rate_latest), "above", "below")
 top_agencies <- mutate(top_agencies, side = agency_side(rate))
-### same pair as solve_rate_colors in R/utils.R
+### same pair as agency_pill_look in R/utils.R
 pill_text <- c(above = site_colors[["dark_blue"]], below = site_colors[["orange"]])
 color_word <- \(word, color) paste0("<span style='color:", color, "'>**", word, "**</span>")
 

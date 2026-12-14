@@ -224,7 +224,8 @@ chart_bounds <- function(values, expansion = 0.5, floor = NULL, ceiling = NULL) 
 round_change <- function(x) dplyr::if_else(round(x) == 0, x, round(x))
 
 ### colorAxis dataClasses from the breaks between classes, one color per class
-### breaks sit at the low end of each class, so 45 falls in "45–55%"
+### breaks sit at the low end of each class, so 45 falls in "45–55%"; Highcharts
+### does that only with the classes in ascending order
 ### labels default to the class ranges
 map_data_classes <- function(breaks, colors, suffix = "", labels = NULL) {
   n <- length(breaks)
@@ -274,11 +275,11 @@ scale_map_stripes <- JS("
   }")
 
 ### an empty series that gives places without data a striped legend entry
-add_no_data_legend <- function(chart, label) {
+add_no_data_legend <- function(chart, label, ...) {
   hc_add_series(
     chart, type = "map", name = label, data = list(), color = map_stripes(),
     borderColor = map_border$color, borderWidth = map_border$width,
-    colorAxis = FALSE, accessibility = list(enabled = FALSE)
+    colorAxis = FALSE, accessibility = list(enabled = FALSE), ...
   )
 }
 
@@ -302,8 +303,9 @@ hc_map_finish <- function(chart) {
 ### spec$colors run from the lowest value to the highest. spec$breaks and
 ### spec$class_labels make them classes of rounded changes; without breaks they
 ### blend into a gradient from zero
-### spec$no_data labels the striped states in the legend of a map with classes;
-### a gradient legend has no room for it, so those maps say it in the caption
+### spec$class_suffix ends the default class labels, and spec$high_first lists the
+### highest class first in the legend
+### spec$no_data labels the striped states in the legend of a map with classes
 state_map_chart <- function(data, map, spec) {
   if (!is.null(spec$tooltip)) {
     data$tooltip <- data[[spec$tooltip]]
@@ -342,8 +344,9 @@ state_map_chart <- function(data, map, spec) {
 
   chart <- if (classed) {
     chart |>
-      hc_colorAxis(dataClasses = map_data_classes(spec$breaks, spec$colors, labels = spec$class_labels)) |>
-      hc_class_legend()
+      hc_colorAxis(dataClasses = map_data_classes(spec$breaks, spec$colors, spec$class_suffix %||% "", spec$class_labels)) |>
+      hc_class_legend() |>
+      hc_legend(reversed = isTRUE(spec$high_first))
   } else {
     chart |>
       hc_colorAxis(
@@ -357,7 +360,10 @@ state_map_chart <- function(data, map, spec) {
       hc_legend(align = "center", verticalAlign = "bottom", layout = "horizontal",
                 symbolHeight = 25, symbolWidth = spec$legend_width, x = 0, y = 0)
   }
-  if (!is.null(spec$no_data)) chart <- add_no_data_legend(chart, spec$no_data)
+  if (!is.null(spec$no_data)) {
+    ### a reversed legend lists the lowest index last
+    chart <- add_no_data_legend(chart, spec$no_data, legendIndex = if (isTRUE(spec$high_first)) -1 else 1)
+  }
   hc_map_finish(chart)
 }
 
@@ -1075,20 +1081,34 @@ shr_panel_chart <- function(spec, prep, years, series = NULL) {
   shr_rate_chart(data, spec$title, years, caption, categories = categories, series = series)
 }
 
-### text and pill fill colors for solve rates at or above and below a
-### comparison rate; each text color reaches at least 4.5:1 contrast on its fill
+### agency-level page chart colors for solve rates at or above and below a
+### comparison rate
+solve_rate_colors <- c(above = site_colors[["dark_blue"]], below = site_colors[["orange"]])
+
+### solve rate pills in tables: text and fill colors and the legend's color words,
+### by side of the comparison rate; agency_pill_look matches the agency-level
+### page's charts
+### each text color reaches at least 4.5:1 contrast on its fill
 ### below pills are filled and above pills are outlined, so the two differ
 ### without color; the outline is in styles.css
-solve_rate_colors <- c(above = site_colors[["dark_blue"]], below = site_colors[["orange"]])
-solve_rate_fills <- c(above = site_colors[["white"]], below = site_colors[["light_orange"]])
+pill_look <- list(
+  text = c(above = site_colors[["csg_blue"]], below = site_colors[["text"]]),
+  fill = c(above = site_colors[["white"]], below = site_colors[["gray_light"]]),
+  name = c(above = "Blue", below = "Black")
+)
+agency_pill_look <- list(
+  text = solve_rate_colors,
+  fill = c(above = site_colors[["white"]], below = site_colors[["light_orange"]]),
+  name = c(above = "Blue", below = "Orange")
+)
 
 ### text in a pill styled for one side of the comparison rate
 ### sr_text adds words that only screen readers announce; title shows on hover
-solve_rate_pill <- function(text, side, sr_text = NULL, title = NULL) {
+solve_rate_pill <- function(text, side, sr_text = NULL, title = NULL, look = pill_look) {
   paste0(
     '<span class="solve-rate-pill solve-rate-pill-', side,
-    '" style="color:', solve_rate_colors[[side]],
-    ";background-color:", solve_rate_fills[[side]], '"',
+    '" style="color:', look$text[[side]],
+    ";background-color:", look$fill[[side]], '"',
     title_attr(title), ">",
     if (!is.null(sr_text)) paste0('<span class="visually-hidden">', sr_text, "</span>"),
     text, "</span>"
@@ -1170,7 +1190,7 @@ solve_rate_side <- function(value, rate) {
 ### min_reported incidents show as gray text without a pill
 ### index is unused without reported, so tests can call cell(value)
 solve_rate_column <- function(rate, reported = NULL, solved = NULL,
-                              min_reported = min_rate_reported) {
+                              min_reported = min_rate_reported, look = pill_look) {
   sr_text <- c(above = "at or above, ", below = "below, ")
   colDef(
     name = "Solve rate",
@@ -1182,15 +1202,14 @@ solve_rate_column <- function(rate, reported = NULL, solved = NULL,
       title <- if (is.na(value) || is.null(solved)) NULL else solved_count_text(solved[index], n)
       if (isTRUE(n < min_reported)) return(small_n_text(text, min_reported, title))
       side <- solve_rate_side(value, rate)
-      if (is.na(side)) text else solve_rate_pill(text, side, sr_text[[side]], title)
+      if (is.na(side)) text else solve_rate_pill(text, side, sr_text[[side]], title, look)
     }
   )
 }
 
-### legend line for a solve-rate table, e.g., "[Orange] indicates ..."
-solve_rate_legend <- function(side, text) {
-  name <- c(above = "Blue", below = "Orange")[[side]]
-  paste(solve_rate_pill(name, side), text)
+### legend line for a solve-rate table, e.g., "[Black] indicates ..."
+solve_rate_legend <- function(side, text, look = pill_look) {
+  paste(solve_rate_pill(look$name[[side]], side, look = look), text)
 }
 
 ### violent offenses in table column order, named by snake_case offense
@@ -1217,7 +1236,7 @@ offense_column_names <- function(offenses = table_offenses) {
 ### counts, when given, is the table's data with n_reported_<offense> and
 ### n_solved_<offense> columns
 offense_columns <- function(rates, crime_rates = NULL, offenses = table_offenses,
-                            counts = NULL) {
+                            counts = NULL, look = pill_look) {
   columns <- purrr::imap(offenses, \(label, offense) {
     rate_cell <- if (offense == "homicide") homicide_rate_100k_cell else rate_100k_cell
     footer <- if (!is.null(crime_rates)) rate_cell(unname(crime_rates[offense]))
@@ -1226,7 +1245,8 @@ offense_columns <- function(rates, crime_rates = NULL, offenses = table_offenses
       solve_rate_column(
         rates[[offense]],
         reported = counts[[paste0("n_reported_", offense)]],
-        solved = counts[[paste0("n_solved_", offense)]]
+        solved = counts[[paste0("n_solved_", offense)]],
+        look = look
       )
     ) |>
       rlang::set_names(offense_pair(offense))

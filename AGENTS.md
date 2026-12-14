@@ -39,7 +39,7 @@ quarto::quarto_render("index-agency-level-analysis.qmd",
 - Single-county agencies use their CDE county.
 - Multi-county agencies use the county with the largest share of the agency's place or county subdivision population (PEP 2025), falling back to the largest listed county. `county_fips_all` keeps every county.
 - NYC boroughs merge into one map feature (`36NYC`) at load time in `R/local-map-data.R`. No other city is merged.
-- Every map runs black to white (`map_shades`), with white as the good outcome: low or falling crime, high or rising solve rates. Striped places (`map_stripes()`) have no reliable rate. The national change maps use classes with a break at zero, and classes use the whole numbers the tooltips show.
+- Every map runs black to white (`map_shades`), with white as the good outcome: low or falling crime, high or rising solve rates. Striped places (`map_stripes()`) have no reliable rate. The national change maps use classes with a break at zero, and classes use the whole numbers the tooltips show. The national solve rate map uses `county_map_breaks`, so a shade means the same rate on the county maps. National map legends list the best class first.
 - Give each striped map on a page its own `map_stripes()` id. A pattern inside a hidden tab doesn't draw.
 - Highcharts maps lack AK 02063 and VA 51678, so those agencies appear in tables but not on the map.
 - Solve-rate change compares each agency with itself against `base_year` (2020). It shows a dash unless the agency has full reporting in both years.
@@ -75,6 +75,7 @@ quarto::quarto_render("index-agency-level-analysis.qmd",
 ## Table rules
 
 - Build tables with `reactable_template()`. Its default cell shows missing values as `na_text`, a dash that screen readers hear as "not available", and sorts them last. Use cell functions, not `colFormat()` or `na`, which can't render that HTML.
+- Solve rate pills are CSG blue and black (`pill_look`). The agency-level page passes `agency_pill_look`, the blue and orange of its charts.
 - Each table's note lists every reason a cell shows a dash. Update the note when a new reason appears.
 - Footer rows hold state or U.S. totals from the state estimates, not sums of agency rows. Page text and footers read the same `total_rate_benchmark()` values, so they always match.
 - State pages stop rendering when the agency year differs from the latest estimate year, since the footers and text would then disagree.
@@ -82,6 +83,7 @@ quarto::quarto_render("index-agency-level-analysis.qmd",
 
 ## Conventions
 
+- State pages have no visible page title. A raw `<h1 class="visually-hidden">` names the page for screen readers. A Markdown heading with that class would hide the sections under it.
 - Never delete project files. Move retired code and outputs to `_archive/` with `git mv`. Quarto ignores `_`-prefixed folders.
 - Shared chart and table helpers go in `R/utils.R`, with tests in `tests/`.
 - Chart titles and subtitles go through `hc_chart_title()` and `hc_chart_subtitle()`. Titles are in title case, and so is a subtitle on a chart with an empty title.

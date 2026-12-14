@@ -135,17 +135,19 @@ shr_region_label <- paste0("Other ", csg_region, " States")
 ```
 
 ---
-title: "`r doc_title`"
+pagetitle: "`r doc_title`"
 ---
 
 ```{r}
 #| output: asis
 
 ### when show-solved is false or missing, the pages show no_solve_data_text
-### the title stays in the title block because a title written from a chunk
+### the page title stays in the title block because one written from a chunk
 ### doesn't reach the page's <title>
 show_solved_meta(show_solved)
 ```
+
+<h1 class="visually-hidden">`r doc_title`</h1>
 
 ```{r}
 ### text and the agency tables' state total rows share these values, comparing

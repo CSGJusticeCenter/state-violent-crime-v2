@@ -406,9 +406,9 @@ The following tables list each department's crime rates and solve rates. Search 
 
 ### Overall rates
 
-`r solve_rate_legend("below", "indicates a solve rate less than the U.S. rate.")`
+`r solve_rate_legend("below", "indicates a solve rate less than the U.S. rate.", agency_pill_look)`
 
-`r solve_rate_legend("above", "indicates a solve rate greater than or equal to the U.S. rate.")`
+`r solve_rate_legend("above", "indicates a solve rate greater than or equal to the U.S. rate.", agency_pill_look)`
 
 [Gray solve rates and changes are based on fewer than `r min_rate_reported` reported incidents in a year.]{.small-n-note}
 
@@ -435,7 +435,8 @@ city_rows |>
       ),
       n_reported = colDef(name = "Incidents", footer = comma(us_total$incidents)),
       solved_rate = solve_rate_column(
-        us_total$solve_rate, reported = city_rows$n_reported, solved = city_rows$n_solved
+        us_total$solve_rate, reported = city_rows$n_reported, solved = city_rows$n_solved,
+        look = agency_pill_look
       ),
       solved_rate_change = colDef(
         name = "Solve rate (points)",
@@ -452,9 +453,9 @@ city_rows |>
 
 ### By offense
 
-`r solve_rate_legend("below", "indicates a solve rate less than the U.S. rate.")`
+`r solve_rate_legend("below", "indicates a solve rate less than the U.S. rate.", agency_pill_look)`
 
-`r solve_rate_legend("above", "indicates a solve rate greater than or equal to the U.S. rate.")`
+`r solve_rate_legend("above", "indicates a solve rate greater than or equal to the U.S. rate.", agency_pill_look)`
 
 [Gray solve rates are based on fewer than `r min_rate_reported` reported incidents. Solve rates above 100% mean the department solved more incidents in `r agency_year` than were reported that year, because it also solved incidents from earlier years.]{.small-n-note}
 
@@ -473,7 +474,8 @@ city_rows |>
           footer = comma(us_total$population)
         )
       ),
-      offense_columns(us_solved_rate_latest, crime_rates = us_offense_rates, counts = city_rows)
+      offense_columns(us_solved_rate_latest, crime_rates = us_offense_rates, counts = city_rows,
+                      look = agency_pill_look)
     )
   )
 ```

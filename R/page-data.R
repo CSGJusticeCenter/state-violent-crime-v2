@@ -109,8 +109,8 @@ axis_expansion_mult <- 0.5
 inflation_index_path <- "data/annual-index-value_annual-percent-change_2025.xls"
 
 ### every chart and map color, from the Crime Without Consequence microsite's
-### 50-state crime data page, plus orange for solve rates below the comparison
-### rate; muted text keeps 4.5:1 contrast on white
+### 50-state crime data page, plus CSG blue and an orange for solve rates compared
+### with another rate; muted text keeps 4.5:1 contrast on white
 site_colors <- c(
   navy = "#001E35", dark_blue = "#004270", blue = "#005DA6", slate = "#7397B0",
   teal = "#2DEBC3", dark_teal = "#17B894", pale_blue = "#D7E3EE",
@@ -118,7 +118,7 @@ site_colors <- c(
   baseline = "#9FB0C0", border = "#C9D3DC", grid = "#DDE3E9",
   ### the gray of Bootstrap's tab boxes, so untabbed charts get the same frame
   frame = "#DEDEDF",
-  orange = "#9A4A0A", light_orange = "#FBE8DA",
+  csg_blue = "#0055B8", orange = "#9A4A0A", light_orange = "#FBE8DA",
   ### handout charts: black, white and grays, since teal and blue carry meaning elsewhere
   gray_dark = "#4D4D4D", gray_mid = "#9E9E9E", gray_light = "#D9D9D9", gray_pale = "#F0F0F0",
   ### the website's maps, black to white in even steps of lightness

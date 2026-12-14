@@ -44,18 +44,21 @@ test_that("solve rate pill styles by side and hides screen reader words", {
   expect_equal(
     solve_rate_pill("40%", "below", "below, "),
     paste0(
-      '<span class="solve-rate-pill solve-rate-pill-below" style="color:#9A4A0A;background-color:#FBE8DA">',
+      '<span class="solve-rate-pill solve-rate-pill-below" style="color:#000000;background-color:#D9D9D9">',
       '<span class="visually-hidden">below, </span>40%</span>'
     )
   )
   expect_no_match(solve_rate_pill("Blue", "above"), "visually-hidden")
+  expect_match(solve_rate_pill("60%", "above"), "color:#0055B8", fixed = TRUE)
 })
 
 test_that("above and below pills differ by more than color", {
   ### only above pills get the outline class, and only below pills a tinted fill
   expect_match(solve_rate_pill("60%", "above"), "solve-rate-pill-above", fixed = TRUE)
-  expect_equal(unname(solve_rate_fills[["above"]]), "#FFFFFF")
-  expect_false(solve_rate_fills[["below"]] == "#FFFFFF")
+  for (look in list(pill_look, agency_pill_look)) {
+    expect_equal(look$fill[["above"]], "#FFFFFF")
+    expect_false(look$fill[["below"]] == "#FFFFFF")
+  }
 
   css <- readLines("../styles.css")
   outline <- grep("^\\.solve-rate-pill-above", css)
@@ -73,7 +76,7 @@ test_that("solve rates compare at the whole percents the table shows", {
 
   definition <- solve_rate_column(0.362)
   expect_equal(definition$footer, "36%")
-  expect_match(definition$cell(0.357), solve_rate_fills[["above"]], fixed = TRUE)
+  expect_match(definition$cell(0.357), pill_look$fill[["above"]], fixed = TRUE)
 })
 
 test_that("solve rate cells, footers and page text round halves up the same way", {
@@ -105,9 +108,18 @@ test_that("solve rate column shows plain text when its rate is missing", {
 test_that("solve rate legend shows the color name in the table's pill", {
   expect_equal(
     solve_rate_legend("below", "indicates a lower rate."),
-    paste(solve_rate_pill("Orange", "below"), "indicates a lower rate.")
+    paste(solve_rate_pill("Black", "below"), "indicates a lower rate.")
   )
   expect_match(solve_rate_legend("above", "x"), "Blue</span> x", fixed = TRUE)
+})
+
+test_that("the agency-level page's pills keep the colors of its charts", {
+  expect_equal(agency_pill_look$text, solve_rate_colors)
+  orange <- 'color:#9A4A0A;background-color:#FBE8DA'
+  expect_match(solve_rate_legend("below", "x", agency_pill_look), paste0(orange, '">Orange</span> x'), fixed = TRUE)
+  expect_match(solve_rate_column(0.5, look = agency_pill_look)$cell(0.4), orange, fixed = TRUE)
+  columns <- offense_columns(c(rape = 0.5), offenses = c(rape = "Rape"), look = agency_pill_look)
+  expect_match(columns$solved_rate_rape$cell(0.4), orange, fixed = TRUE)
 })
 
 test_that("solve rate text colors reach 4.5:1 contrast on their pill fills", {
@@ -116,11 +128,13 @@ test_that("solve rate text colors reach 4.5:1 contrast on their pill fills", {
     v <- ifelse(v <= 0.04045, v / 12.92, ((v + 0.055) / 1.055)^2.4)
     sum(c(0.2126, 0.7152, 0.0722) * v)
   }
-  contrast <- mapply(
-    \(text, fill) (luminance(fill) + 0.05) / (luminance(text) + 0.05),
-    solve_rate_colors, solve_rate_fills[names(solve_rate_colors)]
-  )
-  expect_true(all(contrast >= 4.5))
+  for (look in list(pill_look, agency_pill_look)) {
+    contrast <- mapply(
+      \(text, fill) (luminance(fill) + 0.05) / (luminance(text) + 0.05),
+      look$text, look$fill[names(look$text)]
+    )
+    expect_true(all(contrast >= 4.5))
+  }
 })
 
 test_that("offense columns pair each offense's rate with its solve rate", {
@@ -350,6 +364,15 @@ test_that("state change map uses classes that break at zero and preserves null i
   expect_equal(series[[2]]$name, "Not enough data")
   expect_true(chart$x$hc_opts$plotOptions$series$accessibility$enabled)
   expect_true(chart$x$hc_opts$plotOptions$series$accessibility$keyboardNavigation$enabled)
+
+  spec[c("high_first", "class_labels")] <- list(TRUE, NULL)
+  spec$class_suffix <- "%"
+  chart <- state_map_chart(data, list(type = "FeatureCollection", features = list()), spec)
+  expect_equal(vapply(chart$x$hc_opts$colorAxis$dataClasses, `[[`, character(1), "name"),
+               c("Under 0%", "0–3%", "3% or more"))
+  ### the legend reverses, not the classes, so a value on a break stays in the higher class
+  expect_true(chart$x$hc_opts$legend$reversed)
+  expect_equal(chart$x$hc_opts$series[[2]]$legendIndex, -1)
 })
 
 test_that("state map shows the tooltip column its spec names", {
