@@ -1,6 +1,7 @@
 ---
 params:
   state: "NY"
+  map_palette: "blue"
 ---
 
 ```{r}
@@ -423,16 +424,19 @@ srs_solved_by_county_to_map_tooltip <- local_county_features(map_name) |>
     )
   )
 
+map_look <- county_map_palettes[[params$map_palette]]
+if (is.null(map_look)) stop("Unknown map_palette: ", params$map_palette)
+
 hcmap_local(
   map_name,
   data = srs_solved_by_county_to_map_tooltip,
   value = "solved_rate_map",
   joinBy = c("fips", "county_fips"),
   name = "Solve rate",
-  nullColor = county_map_null_color,
+  nullColor = map_null_fill(map_look$null_color),
   nullInteraction = TRUE,
-  borderColor = county_map_border$color,
-  borderWidth = county_map_border$width,
+  borderColor = map_look$border$color,
+  borderWidth = map_look$border$width,
   accessibility = list(
     point = list(
       valueDescriptionFormat = "county: {point.county_label}, solve rate: {point.rate_description}"
@@ -444,19 +448,20 @@ hcmap_local(
     type = "map",
     name = "Fewer than 25 incidents or no data",
     data = list(),
-    color = county_map_null_color,
-    borderColor = county_map_border$color,
-    borderWidth = county_map_border$width,
+    color = map_look$null_color,
+    borderColor = map_look$border$color,
+    borderWidth = map_look$border$width,
     colorAxis = FALSE,
     accessibility = list(enabled = FALSE)
   ) |>
   hc_chart_title(paste("Violent crime solve rate,", agency_year)) |>
   hc_caption(text = paste("FBI UCR Program, agency crime and clearance data,", agency_year)) |>
-  hc_colorAxis(dataClasses = map_data_classes(county_map_breaks, county_map_colors, "%")) |>
+  hc_colorAxis(dataClasses = map_data_classes(county_map_breaks, map_look$colors, "%")) |>
   hc_legend(align = "center", verticalAlign = "bottom", layout = "horizontal",
             symbolRadius = 0, symbolHeight = 14, symbolWidth = 14) |>
   hc_setup() |>
-  hc_chart(events = list(render = outline_legend_symbols))
+  hc_chart(events = list(render = outline_legend_symbols)) |>
+  add_map_hatch(map_look$null_color)
 ```
 
 :::

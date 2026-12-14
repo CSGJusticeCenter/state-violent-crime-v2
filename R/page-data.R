@@ -113,7 +113,7 @@ inflation_index_path <- "data/annual-index-value_annual-percent-change_2025.xls"
 ### rate; muted text keeps 4.5:1 contrast on white
 site_colors <- c(
   navy = "#001E35", dark_blue = "#004270", blue = "#005DA6", slate = "#7397B0",
-  teal = "#2DEBC3", dark_teal = "#17B894", light_teal = "#C8F5EA", pale_blue = "#D7E3EE",
+  teal = "#2DEBC3", dark_teal = "#17B894", light_teal = "#8FE8D2", pale_blue = "#D7E3EE",
   white = "#FFFFFF", text = "#000000", dark_gray = "#33404D", muted = "#5A6470",
   baseline = "#9FB0C0", border = "#C9D3DC", grid = "#DDE3E9",
   ### the gray of Bootstrap's tab boxes, so untabbed charts get the same frame
@@ -125,7 +125,11 @@ site_colors <- c(
   map_dark_blue = "#00475D", map_blue = "#007392", map_mid_blue = "#4FA6C8",
   map_light_blue = "#9ED4EF", map_pale_blue = "#D4E9F8",
   map_light_orange = "#EDB799", map_orange = "#D25E2D", map_dark_orange = "#7B3014",
-  map_null = "#E8E8E8"
+  map_null = "#E8E8E8",
+  ### white-to-black county map, in even steps of lightness
+  map_black = "#1B1B1B", map_gray_dark = "#4D4D4D", map_gray = "#868686", map_gray_light = "#C4C4C4",
+  ### blue-to-black county map, around the CSG blue
+  map_csg_dark = "#003257", map_csg_mid = "#5B9BD0", map_csg_pale = "#C9DDEF"
 )
 
 ### national map palettes, diverging for changes (navy to teal) and sequential for rates
@@ -141,6 +145,32 @@ county_map_colors <- unname(site_colors[c("map_pale_blue", "map_light_blue", "ma
 ### counties without a rate are gray, so they stand apart from every class
 county_map_null_color <- site_colors[["map_null"]]
 county_map_border <- list(color = site_colors[["text"]], width = 0.45)
+
+### diagonal lines on white, for counties without a rate
+map_hatch <- function(stroke) {
+  list(pattern = list(
+    path = list(d = "M 0 6 L 6 0 M -1 1 L 1 -1 M 5 7 L 7 5", stroke = stroke, strokeWidth = 1.2),
+    width = 6, height = 6, backgroundColor = site_colors[["white"]]
+  ))
+}
+
+### county map looks for state-viol-crime.qmd's map_palette param, with colors
+### from the lowest solve-rate class to the highest
+### gray runs from black to white and csg from black to pale blue, so lighter is
+### better; both hatch counties without a rate, since gray or white would blend in
+county_map_palettes <- list(
+  blue = list(colors = county_map_colors, null_color = county_map_null_color, border = county_map_border),
+  gray = list(
+    colors = unname(site_colors[c("map_black", "map_gray_dark", "map_gray", "map_gray_light", "white")]),
+    null_color = map_hatch(site_colors[["slate"]]),
+    border = list(color = site_colors[["gray_mid"]], width = 0.7)
+  ),
+  csg = list(
+    colors = unname(site_colors[c("text", "map_csg_dark", "blue", "map_csg_mid", "map_csg_pale")]),
+    null_color = map_hatch(site_colors[["gray_mid"]]),
+    border = list(color = site_colors[["gray_mid"]], width = 0.7)
+  )
+)
 
 ### backlog charts sum unsolved crime from this year through the latest year
 backlog_first_year <- 2020

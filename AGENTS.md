@@ -39,6 +39,7 @@ quarto::quarto_render("index-agency-level-analysis.qmd",
 - Single-county agencies use their CDE county.
 - Multi-county agencies use the county with the largest share of the agency's place or county subdivision population (PEP 2025), falling back to the largest listed county. `county_fips_all` keeps every county.
 - NYC boroughs merge into one map feature (`36NYC`) at load time in `R/local-map-data.R`. No other city is merged.
+- The state page's `map_palette` param picks the county map's look from `county_map_palettes` in `R/page-data.R`. The default, `blue`, is what `R/02-render-site.R` renders. `gray` (black to white) and `csg` (black to pale CSG blue) are trials where lighter means a higher solve rate and counties without a rate are hatched. Render them alone, to their own file names; a full render empties `_site/` and drops them.
 - Highcharts maps lack AK 02063 and VA 51678, so those agencies appear in tables but not on the map.
 - Solve-rate change compares each agency with itself against `base_year` (2020). It shows a dash unless the agency has full reporting in both years.
 

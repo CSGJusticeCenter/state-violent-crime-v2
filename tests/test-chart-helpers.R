@@ -670,6 +670,22 @@ test_that("national maps use the navy and teal palettes and county maps the blue
   expect_equal(county_map_null_color, site_colors[["map_null"]])
 })
 
+test_that("every county map palette has one color per class and the gray one ends in white", {
+  for (look in county_map_palettes) expect_length(look$colors, length(county_map_breaks) + 1)
+  expect_equal(county_map_palettes$blue$colors, county_map_colors)
+  expect_equal(last(county_map_palettes$gray$colors), site_colors[["white"]])
+  for (look in county_map_palettes[c("gray", "csg")]) {
+    expect_equal(map_null_fill(look$null_color)$pattern$id, map_hatch_id)
+  }
+  expect_equal(map_null_fill(county_map_null_color), county_map_null_color)
+
+  ### hatching keeps the load event hc_setup() sets
+  chart <- highchart() |> hc_chart(events = list(load = JS("function() {}")))
+  expect_identical(add_map_hatch(chart, county_map_null_color), chart)
+  hatched <- add_map_hatch(chart, county_map_palettes$gray$null_color)
+  expect_named(hatched$x$hc_opts$chart$events, c("load", "render"))
+})
+
 test_that("the crime ball chart shows a one-sentence caption and a title-case table summary", {
   source("../R/crime_ball_stream_chart.R")
   data <- expand_grid(year = 2015:2016, group = stream_offense_order) |>

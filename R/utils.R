@@ -249,6 +249,37 @@ outline_legend_symbols <- JS(paste0("
     });
   }"))
 
+### a hatched map fill shrinks and flips with the map's own scaling, so this draws
+### it as the legend does; it finds the fill by map_hatch_id, which the legend doesn't share
+map_hatch_id <- "map-hatch"
+scale_map_hatch <- JS(paste0("
+  function() {
+    var pattern = this.container.querySelector('#", map_hatch_id, "');
+    var shape = this.container.querySelector('path[fill*=\"", map_hatch_id, "\"]');
+    if (!pattern || !shape) return;
+    var drawn = shape.getCTM(), page = this.container.querySelector('svg').getCTM();
+    if (!drawn.a || !drawn.d) return;
+    pattern.setAttribute('patternTransform', 'scale(' + page.a / drawn.a + ',' + page.d / drawn.d + ')');
+  }"))
+
+### null color for the map itself; a hatched one gets map_hatch_id
+map_null_fill <- function(color) {
+  if (is.list(color)) color$pattern$id <- map_hatch_id
+  color
+}
+
+### load the hatch module and rescale the hatch on each render, after outlining
+### the legend; a map with a plain null color is returned as is
+### this uses the render event because hc_setup() sets the load event
+add_map_hatch <- function(chart, null_color) {
+  if (!is.list(null_color)) return(chart)
+  chart |>
+    hc_add_dependency("modules/pattern-fill.js") |>
+    hc_chart(events = list(render = JS(paste0(
+      "function() { (", outline_legend_symbols, ").call(this); (", scale_map_hatch, ").call(this); }"
+    ))))
+}
+
 ### spec$tooltip names the tooltip_* column this map shows
 state_map_chart <- function(data, map, spec) {
   if (!is.null(spec$tooltip)) {
