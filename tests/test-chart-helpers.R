@@ -27,8 +27,7 @@ test_that("map data classes leave the end classes open and label each class", {
 })
 
 test_that("change maps center their scale on zero", {
-  expect_equal(change_map_bounds(c(-4, 2)), c(-4, 4))
-  expect_equal(change_map_bounds(c(NA, -2, 5)), c(-5, 5))
+  expect_equal(round_change(c(-9.9, -0.4, 0.3, 2.8, NA)), c(-10, -0.4, 0.3, 3, NA))
 })
 
 test_that("solve rate column tints pills against its rate and shows it in the footer", {
@@ -274,9 +273,8 @@ test_that("compare trend draws the state solid and the US dashed in gray", {
                        color = "#123456", compare = TRUE)
   series <- chart$x$hc_opts$series
   expect_equal(vapply(series, `[[`, character(1), "name"), c("State A", "United States"))
-  expect_equal(vapply(series, `[[`, character(1), "color"), c("#123456", site_colors[["muted"]]))
+  expect_equal(vapply(series, `[[`, character(1), "color"), c("#123456", site_colors[["text"]]))
   expect_equal(vapply(series, `[[`, character(1), "dashStyle"), c("solid", "dash"))
-  expect_equal(vapply(series, `[[`, numeric(1), "opacity"), c(1, 0.75))
   expect_equal(chart$x$hc_opts$yAxis$min, 0)
   expect_equal(chart$x$hc_opts$yAxis$max, 40)
 })
@@ -332,19 +330,24 @@ test_that("trend y format replaces the default axis label format", {
   expect_null(chart$x$hc_opts$subtitle)
 })
 
-test_that("state change map uses a symmetric scale and preserves null interaction", {
-  data <- tibble(state_abbr = c("AA", "BB"), change = c(-4, 2),
-                 tooltip = c("a", "b"), url = c("a", "b"))
+test_that("state change map uses classes that break at zero and preserves null interaction", {
+  data <- tibble(state_abbr = c("AA", "BB", "CC"), change = c(-4.2, -0.3, 2.6),
+                 tooltip = c("a", "b", "c"), url = c("a", "b", "c"))
   spec <- list(value = "change", title = "Change", subtitle = "Rate change",
-               caption = "Source", colors = c("blue", "white", "orange"),
-               label_format = "{value}%", legend_width = 250,
+               caption = "Source", colors = c("black", "gray", "white"),
+               breaks = c(0, 3), class_labels = c("Down", "Up less than 3", "Up 3 or more"),
                accessibility = "state: {point.state_abb}, change: {point.value:.1f}",
-               symmetric = TRUE, null_interaction = TRUE)
+               null_interaction = TRUE, no_data = "Not enough data")
   chart <- state_map_chart(data, list(type = "FeatureCollection", features = list()), spec)
-  expect_equal(chart$x$hc_opts$colorAxis$min, -4)
-  expect_equal(chart$x$hc_opts$series[[1]]$data[[1]]$tooltip, "a")
-  expect_equal(chart$x$hc_opts$colorAxis$max, 4)
-  expect_true(chart$x$hc_opts$series[[1]]$nullInteraction)
+  series <- chart$x$hc_opts$series
+  classes <- chart$x$hc_opts$colorAxis$dataClasses
+  expect_equal(classes[[1]], list(to = 0, color = "black", name = "Down"))
+  expect_equal(classes[[3]], list(from = 3, color = "white", name = "Up 3 or more"))
+  ### values match their tooltips, and a small drop stays below zero
+  expect_equal(vapply(series[[1]]$data, `[[`, numeric(1), "value"), c(-4, -0.3, 3))
+  expect_equal(series[[1]]$data[[1]]$tooltip, "a")
+  expect_true(series[[1]]$nullInteraction)
+  expect_equal(series[[2]]$name, "Not enough data")
   expect_true(chart$x$hc_opts$plotOptions$series$accessibility$enabled)
   expect_true(chart$x$hc_opts$plotOptions$series$accessibility$keyboardNavigation$enabled)
 })
@@ -662,33 +665,34 @@ test_that("charts draw no vertical grid lines", {
   expect_equal(hc_theme_microsite$xAxis$gridLineWidth, 0)
 })
 
-test_that("national maps use the navy and teal palettes and county maps the blue one", {
-  expect_equal(change_colors, unname(site_colors[c("navy", "blue", "pale_blue", "white", "light_teal", "teal", "dark_teal")]))
-  expect_equal(rate_colors, unname(site_colors[c("pale_blue", "slate", "blue", "navy")]))
-  expect_equal(county_map_colors, c("#D4E9F8", "#9ED4EF", "#4FA6C8", "#007392", "#00475D"))
-  expect_length(county_map_colors, length(county_map_breaks) + 1)
-  expect_equal(county_map_null_color, site_colors[["map_null"]])
+test_that("map shades run from black to white with one per county class", {
+  expect_equal(map_shades, c("#1B1B1B", "#4D4D4D", "#868686", "#C4C4C4", "#FFFFFF"))
+  expect_length(map_shades, length(county_map_breaks) + 1)
+  expect_error(map_data_classes(c(0, 3), c("black", "white")))
 })
 
-test_that("national rate map palettes default to the blues and have matching lengths", {
-  expect_equal(rate_map_palettes$blue, rate_colors)
-  expect_length(rate_map_palettes$teal, length(rate_colors))
-})
+test_that("map stripes use the second-lightest shade and an id per map", {
+  expect_equal(map_stripes()$pattern$path$stroke, map_shades[4])
+  expect_null(map_stripes()$pattern$id)
 
-test_that("every county map palette has one color per class and the gray one ends in white", {
-  for (look in county_map_palettes) expect_length(look$colors, length(county_map_breaks) + 1)
-  expect_equal(county_map_palettes$blue$colors, county_map_colors)
-  expect_equal(last(county_map_palettes$gray$colors), site_colors[["white"]])
-  for (look in county_map_palettes[c("gray", "csg")]) {
-    expect_equal(map_null_fill(look$null_color)$pattern$id, map_hatch_id)
+  data <- tibble(state_abbr = "AA", rate = 5, solve = 5, url = "a", tooltip = "a")
+  stripe_id <- function(value) {
+    spec <- list(value = value, title = "", subtitle = "", caption = "", colors = map_shades,
+                 label_format = "{value}", legend_width = 250, accessibility = "")
+    chart <- state_map_chart(data, list(type = "FeatureCollection", features = list()), spec)
+    chart$x$hc_opts$series[[1]]$nullColor$pattern$id
   }
-  expect_equal(map_null_fill(county_map_null_color), county_map_null_color)
+  expect_false(stripe_id("rate") == stripe_id("solve"))
+})
 
-  ### hatching keeps the load event hc_setup() sets
-  chart <- highchart() |> hc_chart(events = list(load = JS("function() {}")))
-  expect_identical(add_map_hatch(chart, county_map_null_color), chart)
-  hatched <- add_map_hatch(chart, county_map_palettes$gray$null_color)
-  expect_named(hatched$x$hc_opts$chart$events, c("load", "render"))
+test_that("finishing a map keeps the load event hc_setup() sets", {
+  chart <- highchart() |> hc_chart(events = list(load = JS("function() {}"))) |> hc_map_finish()
+  expect_named(chart$x$hc_opts$chart$events, c("load", "render"))
+})
+
+test_that("the backlog trend chart is black with a gray gap", {
+  expect_equal(unname(backlog_colors[c("reported", "solved")]), rep(site_colors[["text"]], 2))
+  expect_equal(backlog_colors[["unsolved"]], site_colors[["gray_pale"]])
 })
 
 test_that("the crime ball chart shows a one-sentence caption and a title-case table summary", {

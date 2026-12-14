@@ -219,21 +219,21 @@ chart_bounds <- function(values, expansion = 0.5, floor = NULL, ceiling = NULL) 
   bounds
 }
 
-change_map_bounds <- function(values) {
-  extent <- max(abs(values), na.rm = TRUE)
-  c(-extent, extent)
-}
+### changes as the whole numbers map tooltips show, so a state's class matches its
+### tooltip; a change that rounds to 0 stays as is, so it keeps its direction
+round_change <- function(x) dplyr::if_else(round(x) == 0, x, round(x))
 
 ### colorAxis dataClasses from the breaks between classes, one color per class
 ### breaks sit at the low end of each class, so 45 falls in "45–55%"
-map_data_classes <- function(breaks, colors, suffix = "") {
-  stopifnot(length(colors) == length(breaks) + 1)
+### labels default to the class ranges
+map_data_classes <- function(breaks, colors, suffix = "", labels = NULL) {
   n <- length(breaks)
-  labels <- c(
+  labels <- labels %||% c(
     paste0("Under ", breaks[1], suffix),
     paste0(breaks[-n], "–", breaks[-1], suffix),
     paste0(breaks[n], suffix, " or more")
   )
+  stopifnot(length(colors) == n + 1, length(labels) == n + 1)
   from <- c(NA, breaks)
   to <- c(breaks, NA)
   lapply(seq_along(colors), \(i) {
@@ -249,50 +249,74 @@ outline_legend_symbols <- JS(paste0("
     });
   }"))
 
-### a hatched map fill shrinks and flips with the map's own scaling, so this draws
-### it as the legend does; it finds the fill by map_hatch_id, which the legend doesn't share
-map_hatch_id <- "map-hatch"
-scale_map_hatch <- JS(paste0("
-  function() {
-    var pattern = this.container.querySelector('#", map_hatch_id, "');
-    var shape = this.container.querySelector('path[fill*=\"", map_hatch_id, "\"]');
-    if (!pattern || !shape) return;
-    var drawn = shape.getCTM(), page = this.container.querySelector('svg').getCTM();
-    if (!drawn.a || !drawn.d) return;
-    pattern.setAttribute('patternTransform', 'scale(' + page.a / drawn.a + ',' + page.d / drawn.d + ')');
-  }"))
-
-### null color for the map itself; a hatched one gets map_hatch_id
-map_null_fill <- function(color) {
-  if (is.list(color)) color$pattern$id <- map_hatch_id
-  color
+### stripes for places without data, in the second-lightest map shade
+### each map's own fill needs an id no other map on the page has, since a pattern
+### inside a hidden tab doesn't draw; a legend entry needs none
+map_stripes <- function(id = NULL) {
+  pattern <- list(
+    path = list(d = "M 0 6 L 6 0 M -1 1 L 1 -1 M 5 7 L 7 5", stroke = site_colors[["map_gray_light"]], strokeWidth = 1.8),
+    width = 6, height = 6, backgroundColor = site_colors[["white"]]
+  )
+  if (!is.null(id)) pattern$id <- paste0("map-stripes-", id)
+  list(pattern = pattern)
 }
 
-### load the hatch module and rescale the hatch on each render, after outlining
-### the legend; a map with a plain null color is returned as is
-### this uses the render event because hc_setup() sets the load event
-add_map_hatch <- function(chart, null_color) {
-  if (!is.list(null_color)) return(chart)
+### a striped map fill shrinks and flips with the map's own scaling, so this draws
+### it as the legend does
+scale_map_stripes <- JS("
+  function() {
+    var pattern = this.container.querySelector('pattern[id^=\"map-stripes\"]');
+    var shape = this.container.querySelector('path[fill*=\"map-stripes\"]');
+    if (!pattern || !shape) return;
+    var drawn = shape.getCTM(), page = this.container.querySelector('svg').getCTM();
+    if (!drawn || !drawn.a || !drawn.d) return;
+    pattern.setAttribute('patternTransform', 'scale(' + page.a / drawn.a + ',' + page.d / drawn.d + ')');
+  }")
+
+### an empty series that gives places without data a striped legend entry
+add_no_data_legend <- function(chart, label) {
+  hc_add_series(
+    chart, type = "map", name = label, data = list(), color = map_stripes(),
+    borderColor = map_border$color, borderWidth = map_border$width,
+    colorAxis = FALSE, accessibility = list(enabled = FALSE)
+  )
+}
+
+### legend squares for a map with classes
+hc_class_legend <- function(chart) {
+  hc_legend(chart, align = "center", verticalAlign = "bottom", layout = "horizontal",
+            symbolRadius = 0, symbolHeight = 14, symbolWidth = 14)
+}
+
+### outline the legend and size the stripes on each render; hc_setup() sets the
+### load event, so this leaves it alone
+hc_map_finish <- function(chart) {
   chart |>
     hc_add_dependency("modules/pattern-fill.js") |>
     hc_chart(events = list(render = JS(paste0(
-      "function() { (", outline_legend_symbols, ").call(this); (", scale_map_hatch, ").call(this); }"
+      "function() { (", outline_legend_symbols, ").call(this); (", scale_map_stripes, ").call(this); }"
     ))))
 }
 
 ### spec$tooltip names the tooltip_* column this map shows
+### spec$colors run from the lowest value to the highest. spec$breaks and
+### spec$class_labels make them classes of rounded changes; without breaks they
+### blend into a gradient from zero
+### spec$no_data labels the striped states in the legend of a map with classes;
+### a gradient legend has no room for it, so those maps say it in the caption
 state_map_chart <- function(data, map, spec) {
   if (!is.null(spec$tooltip)) {
     data$tooltip <- data[[spec$tooltip]]
     data <- dplyr::select(data, -dplyr::starts_with("tooltip_"))
   }
-  bounds <- if (isTRUE(spec$symmetric)) change_map_bounds(data[[spec$value]]) else NULL
-  axis_colors <- spec$colors
+  classed <- !is.null(spec$breaks)
+  if (classed) data[[spec$value]] <- round_change(data[[spec$value]])
 
   chart <- highchart() |>
     hc_add_series_map(
       map = map, df = data, joinBy = c("state_abb", "state_abbr"),
-      value = spec$value, nullColor = site_colors[["grid"]],
+      value = spec$value, nullColor = map_stripes(gsub("_", "-", spec$value)),
+      borderColor = map_border$color, borderWidth = map_border$width,
       nullInteraction = isTRUE(spec$null_interaction),
       dataLabels = list(
         enabled = TRUE, format = "{point.state_abb}",
@@ -303,16 +327,6 @@ state_map_chart <- function(data, map, spec) {
     ) |>
     hc_chart_title(spec$title) |>
     hc_chart_subtitle(spec$subtitle) |>
-    hc_colorAxis(
-      min = if (is.null(bounds)) 0 else bounds[1],
-      max = if (is.null(bounds)) NULL else bounds[2],
-      endOnTick = TRUE, startOnTick = TRUE,
-      stops = color_stops(length(axis_colors), axis_colors),
-      labels = list(format = spec$label_format,
-                    style = list(fontSize = "12px", fontFamily = default_fonts))
-    ) |>
-    hc_legend(align = "center", horizontalAlign = "bottom", layout = "horizontal",
-              symbolHeight = 25, symbolWidth = spec$legend_width, x = 0, y = 0) |>
     hc_caption(text = spec$caption, align = "right",
                style = list(fontFamily = default_fonts)) |>
     hc_setup() |>
@@ -326,11 +340,29 @@ state_map_chart <- function(data, map, spec) {
       )))
     ))
 
-  chart
+  chart <- if (classed) {
+    chart |>
+      hc_colorAxis(dataClasses = map_data_classes(spec$breaks, spec$colors, labels = spec$class_labels)) |>
+      hc_class_legend()
+  } else {
+    chart |>
+      hc_colorAxis(
+        min = 0, endOnTick = TRUE, startOnTick = TRUE,
+        stops = color_stops(length(spec$colors), spec$colors),
+        labels = list(format = spec$label_format,
+                      ### keeps the last label, such as "1,000", from being cut short
+                      style = list(fontSize = "12px", fontFamily = default_fonts,
+                                   textOverflow = "none", whiteSpace = "nowrap"))
+      ) |>
+      hc_legend(align = "center", verticalAlign = "bottom", layout = "horizontal",
+                symbolHeight = 25, symbolWidth = spec$legend_width, x = 0, y = 0)
+  }
+  if (!is.null(spec$no_data)) chart <- add_no_data_legend(chart, spec$no_data)
+  hc_map_finish(chart)
 }
 
 ### spline trend by year, padded with chart_bounds()
-### compare = TRUE draws one line per state_name, with the US dashed in gray,
+### compare = TRUE draws one line per state_name, with the US dashed in black,
 ### and labels each line's end with its name and label_format value in place
 ### of a legend
 ### value_label and value_format describe each point to screen readers
@@ -346,8 +378,8 @@ trend_chart <- function(data, value, title, subtitle = NULL, caption, value_labe
   chart <- if (compare) {
     data$state_name <- forcats::fct_relevel(data$state_name, "United States", after = Inf)
     hchart(data, "spline", hcaes(year, !!rlang::sym(value), group = state_name),
-           color = c(color, site_colors[["muted"]]), dashStyle = c("solid", "dash"),
-           opacity = c(1, 0.75), accessibility = accessibility)
+           color = c(color, site_colors[["text"]]), dashStyle = c("solid", "dash"),
+           accessibility = accessibility)
   } else {
     hchart(data, "spline", hcaes(year, !!rlang::sym(value)),
            color = color, accessibility = accessibility)
@@ -465,11 +497,11 @@ state_short_names <- c(rlang::set_names(state.abb, state.name), "District of Col
 
 ### custom options end_labels reads for a state and U.S. comparison; value is
 ### the format string for each label's second line
-### the U.S. reads "U.S." at every width, in a gray dark enough for text
+### the U.S. reads "U.S." at every width
 compare_end_labels <- function(chart, value) {
   chart$x$hc_opts$series <- lapply(chart$x$hc_opts$series, function(series) {
     series$custom <- if (series$name == "United States") {
-      list(label = "U.S.", value = value, color = site_colors[["muted"]])
+      list(label = "U.S.", value = value)
     } else {
       list(short = unname(state_short_names[series$name]), value = value)
     }
@@ -687,12 +719,10 @@ backlog_missing_note <- function(offenses, totals) {
 ### a reported, solved and unsolved trend and a backlog stacked by offense
 ### totals and offenses are add_backlog() output; place reads in titles, e.g.,
 ### "Ohio"; y_expansion is headroom above the largest value and x_pad the space
-### in years beside the first and last year; trend_colors sets the trend chart's
-### reported and solved lines and labels and its unsolved fill
+### in years beside the first and last year
 backlog_charts <- function(totals, offenses, place,
                            caption = "FBI UCR Program, state crime estimates and clearances",
-                           y_expansion = 0.2, x_pad = 0.4,
-                           trend_colors = backlog_colors[c("reported", "solved", "unsolved")]) {
+                           y_expansion = 0.2, x_pad = 0.4) {
   years <- totals$year
   first_year <- min(years)
   last_year <- max(years)
@@ -824,7 +854,7 @@ backlog_charts <- function(totals, offenses, place,
   ) |>
     hc_add_series(
       trend_data, "area", hcaes(year, incidents_unsolved),
-      name = "Unsolved", color = trend_colors[["unsolved"]], fillOpacity = 1, lineWidth = 0,
+      name = "Unsolved", color = backlog_colors[["unsolved"]], fillOpacity = 1, lineWidth = 0,
       stacking = "normal", marker = list(enabled = FALSE), enableMouseTracking = FALSE, zIndex = 0,
       accessibility = list(description = "Shaded area showing violent crimes left unsolved each year.",
                            point = point_format("violent crimes unsolved"))
@@ -841,30 +871,31 @@ backlog_charts <- function(totals, offenses, place,
     ) |>
     hc_add_series(
       trend_data, "line", hcaes(year, incidents_reported),
-      name = "Reported", color = trend_colors[["reported"]], lineWidth = 3, zIndex = 2,
+      name = "Reported", color = backlog_colors[["reported"]], lineWidth = 3, zIndex = 2,
       marker = list(symbol = "circle", radius = 4, lineColor = "#FFFFFF", lineWidth = 1.5),
-      dataLabels = line_labels(trend_colors[["reported"]], above = TRUE),
+      dataLabels = line_labels(backlog_colors[["reported"]], above = TRUE),
       accessibility = list(description = "Violent crimes reported each year.",
                            point = point_format("violent crimes reported"))
     ) |>
     ### dashes and diamonds set solved apart by more than color
     hc_add_series(
       trend_data, "line", hcaes(year, incidents_solved),
-      name = "Solved", color = trend_colors[["solved"]], lineWidth = 3, dashStyle = "ShortDash", zIndex = 2,
+      name = "Solved", color = backlog_colors[["solved"]], lineWidth = 3, dashStyle = "ShortDash", zIndex = 2,
       marker = list(symbol = "diamond", radius = 5, lineColor = "#FFFFFF", lineWidth = 1.5),
-      dataLabels = line_labels(trend_colors[["solved"]], above = FALSE),
+      dataLabels = line_labels(backlog_colors[["solved"]], above = FALSE),
       accessibility = list(description = "Violent crimes solved each year.",
                            point = point_format("violent crimes solved"))
     ) |>
     hc_chart_title(paste("Violent crime reported, solved, and unsolved in", place)) |>
-    hc_caption(text = caption) |>
+    hc_caption(text = caption, style = list(color = site_colors[["text"]])) |>
     hc_legend(enabled = FALSE) |>
     hc_setup() |>
     hc_add_theme(hc_theme_microsite) |>
     ### reversedStacks = FALSE keeps the invisible base at the bottom
-    hc_xAxis(tickPositions = years, min = first_year - x_pad, max = last_year + x_pad) |>
+    hc_xAxis(tickPositions = years, min = first_year - x_pad, max = last_year + x_pad,
+             labels = list(style = list(color = site_colors[["text"]]))) |>
     hc_yAxis(min = trend_bounds[1], max = trend_bounds[2], endOnTick = FALSE, reversedStacks = FALSE,
-             labels = list(formatter = compact_axis_labels())) |>
+             labels = list(formatter = compact_axis_labels(), style = list(color = site_colors[["text"]]))) |>
     hc_chart(marginRight = 70) |>
     hc_describe(desc_trend)
 
@@ -893,7 +924,7 @@ backlog_charts <- function(totals, offenses, place,
     hc_add_series(
       backlog_data, "line", hcaes(year, backlog),
       name = paste("Total backlog added since", first_year),
-      color = backlog_colors[["reported"]], lineWidth = 2, zIndex = 3, showInLegend = FALSE,
+      color = backlog_colors[["total"]], lineWidth = 2, zIndex = 3, showInLegend = FALSE,
       marker = list(enabled = TRUE, symbol = "circle", radius = 4,
                     fillColor = "#000000", lineColor = "#FFFFFF", lineWidth = 1.5),
       dataLabels = list(enabled = TRUE, align = "right", verticalAlign = "bottom", y = -8,
@@ -954,9 +985,9 @@ shr_source <- function(years) {
   paste0("FBI UCR Program, Supplementary Homicide Reports (", years, ")")
 }
 
-### state bars in the trend charts' state color, region bars in a muted gray
-### that keeps 3:1 contrast on white
-shr_series_colors <- unname(site_colors[c("blue", "muted")])
+### state bars in the trend charts' state color, region bars in black, like the
+### trend charts' U.S. lines
+shr_series_colors <- unname(site_colors[c("blue", "text")])
 
 ### column chart of solve rates by group
 ### series names a column that splits the bars into series shown in a legend,

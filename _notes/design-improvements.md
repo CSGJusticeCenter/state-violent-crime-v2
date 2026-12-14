@@ -47,9 +47,9 @@ Chart, table and page improvements from the October 2026 design audit. All fit t
 | --- | --- |
 | Color classes | Five fixed `dataClasses`: under 35%, 35–45%, 45–55%, 55–65%, 65% or more |
 | Breaks | Split the 1,890 counties with 25 or more incidents in 2025 into groups of similar size; the same in every state |
-| Settings | `county_map_breaks`, `county_map_colors`, `county_map_null_color` and `county_map_border` in `R/page-data.R`; `map_data_classes()` in `R/utils.R`, with a test |
+| Settings | `county_map_breaks`, `map_shades` and `map_border` in `R/page-data.R`; `map_stripes()` and `map_data_classes()` in `R/utils.R`, with a test |
 | Rounding | `solve_rate_percent()`, the same rounding as the tables, so a county's class matches its tooltip |
-| Counties without a rate | White with the black border. The old light gray was nearly identical to the lightest class (1.02:1 contrast) |
+| Counties without a rate | Striped in the second-lightest shade, so they stand apart from the white class |
 | No-rate legend entry | "Fewer than 25 incidents or no data", drawn by an empty map series |
 | Screen readers | Each county reads its rate, "not shown, fewer than 25 incidents" or "no agencies reported data" |
 | Point descriptions | `hc_setup()` describes every point on all charts. Highcharts skips charts with more than 200 points by default, which silenced the Texas map |

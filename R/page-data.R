@@ -113,7 +113,7 @@ inflation_index_path <- "data/annual-index-value_annual-percent-change_2025.xls"
 ### rate; muted text keeps 4.5:1 contrast on white
 site_colors <- c(
   navy = "#001E35", dark_blue = "#004270", blue = "#005DA6", slate = "#7397B0",
-  teal = "#2DEBC3", dark_teal = "#17B894", light_teal = "#8FE8D2", pale_blue = "#D7E3EE",
+  teal = "#2DEBC3", dark_teal = "#17B894", pale_blue = "#D7E3EE",
   white = "#FFFFFF", text = "#000000", dark_gray = "#33404D", muted = "#5A6470",
   baseline = "#9FB0C0", border = "#C9D3DC", grid = "#DDE3E9",
   ### the gray of Bootstrap's tab boxes, so untabbed charts get the same frame
@@ -121,65 +121,21 @@ site_colors <- c(
   orange = "#9A4A0A", light_orange = "#FBE8DA",
   ### handout charts: black, white and grays, since teal and blue carry meaning elsewhere
   gray_dark = "#4D4D4D", gray_mid = "#9E9E9E", gray_light = "#D9D9D9", gray_pale = "#F0F0F0",
-  ### state and county maps, in the palettes of the site's earlier versions
-  map_dark_blue = "#00475D", map_blue = "#007392", map_mid_blue = "#4FA6C8",
-  map_light_blue = "#9ED4EF", map_pale_blue = "#D4E9F8",
-  map_light_orange = "#EDB799", map_orange = "#D25E2D", map_dark_orange = "#7B3014",
-  map_null = "#E8E8E8",
-  ### white-to-black county map, in even steps of lightness
+  ### the website's maps, black to white in even steps of lightness
   map_black = "#1B1B1B", map_gray_dark = "#4D4D4D", map_gray = "#868686", map_gray_light = "#C4C4C4",
-  ### blue-to-black county map, around csg_blue in csgjcr
-  map_csg_dark = "#002E63", map_csg_blue = "#0055B8", map_csg_mid = "#5F97DB", map_csg_pale = "#CADCF3",
-  ### deep end of the teal national rate maps
-  map_deep_teal = "#0B6B63"
+  ### the Washington deck's county map
+  map_dark_blue = "#00475D", map_blue = "#007392", map_mid_blue = "#4FA6C8",
+  map_light_blue = "#9ED4EF", map_pale_blue = "#D4E9F8", map_null = "#E8E8E8"
 )
 
-### national map palettes, diverging for changes (navy to teal) and sequential for rates
-change_colors <- unname(site_colors[c("navy", "blue", "pale_blue", "white", "light_teal", "teal", "dark_teal")])
-rate_colors <- unname(site_colors[c("pale_blue", "slate", "blue", "navy")])
-
-### national rate map colors for index.qmd's map_palette param, lowest rate first
-### the change maps are navy to teal in both
-rate_map_palettes <- list(
-  blue = rate_colors,
-  teal = unname(site_colors[c("light_teal", "dark_teal", "map_deep_teal", "navy")])
-)
+### shades for every map on the site, worst outcome to best: white is the least
+### crime, the biggest drop in crime or the highest solve rate
+map_shades <- unname(site_colors[c("map_black", "map_gray_dark", "map_gray", "map_gray_light", "white")])
+map_border <- list(color = site_colors[["gray_mid"]], width = 0.7)
 
 ### county map solve-rate classes, in whole percents
 ### the breaks split 2025 counties with 25 or more incidents into groups of similar size
 county_map_breaks <- c(35, 45, 55, 65)
-county_map_colors <- unname(site_colors[c("map_pale_blue", "map_light_blue", "map_mid_blue",
-                                          "map_blue", "map_dark_blue")])
-
-### counties without a rate are gray, so they stand apart from every class
-county_map_null_color <- site_colors[["map_null"]]
-county_map_border <- list(color = site_colors[["text"]], width = 0.45)
-
-### diagonal lines on white, for counties without a rate
-map_hatch <- function(stroke) {
-  list(pattern = list(
-    path = list(d = "M 0 6 L 6 0 M -1 1 L 1 -1 M 5 7 L 7 5", stroke = stroke, strokeWidth = 1.2),
-    width = 6, height = 6, backgroundColor = site_colors[["white"]]
-  ))
-}
-
-### county map looks for state-viol-crime.qmd's map_palette param, with colors
-### from the lowest solve-rate class to the highest
-### gray runs from black to white and csg from black to pale blue, so lighter is
-### better; both hatch counties without a rate, since gray or white would blend in
-county_map_palettes <- list(
-  blue = list(colors = county_map_colors, null_color = county_map_null_color, border = county_map_border),
-  gray = list(
-    colors = unname(site_colors[c("map_black", "map_gray_dark", "map_gray", "map_gray_light", "white")]),
-    null_color = map_hatch(site_colors[["slate"]]),
-    border = list(color = site_colors[["gray_mid"]], width = 0.7)
-  ),
-  csg = list(
-    colors = unname(site_colors[c("text", "map_csg_dark", "map_csg_blue", "map_csg_mid", "map_csg_pale")]),
-    null_color = map_hatch(site_colors[["gray_mid"]]),
-    border = list(color = site_colors[["gray_mid"]], width = 0.7)
-  )
-)
 
 ### backlog charts sum unsolved crime from this year through the latest year
 backlog_first_year <- 2020
@@ -194,8 +150,11 @@ offense_colors <- c(
 offense_pal <- tibble(color = unname(offense_colors), crime = names(offense_colors))
 offense_color <- function(offense) unname(offense_colors[offense])
 
-backlog_colors <- c(reported = site_colors[["navy"]], solved = site_colors[["blue"]],
-                    unsolved = site_colors[["pale_blue"]], unsplit = site_colors[["baseline"]])
+### reported, solved and unsolved color the trend chart; total is the backlog
+### chart's total line
+backlog_colors <- c(reported = site_colors[["text"]], solved = site_colors[["text"]],
+                    unsolved = site_colors[["gray_pale"]], unsplit = site_colors[["baseline"]],
+                    total = site_colors[["navy"]])
 
 ### violent offenses in the order of the agency data columns and data exports
 ### page tables order offenses by table_offenses in R/utils.R

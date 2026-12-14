@@ -1,7 +1,6 @@
 ---
 params:
   state: "NY"
-  map_palette: "blue"
 ---
 
 ```{r}
@@ -424,44 +423,29 @@ srs_solved_by_county_to_map_tooltip <- local_county_features(map_name) |>
     )
   )
 
-map_look <- county_map_palettes[[params$map_palette]]
-if (is.null(map_look)) stop("Unknown map_palette: ", params$map_palette)
-
 hcmap_local(
   map_name,
   data = srs_solved_by_county_to_map_tooltip,
   value = "solved_rate_map",
   joinBy = c("fips", "county_fips"),
   name = "Solve rate",
-  nullColor = map_null_fill(map_look$null_color),
+  nullColor = map_stripes("county"),
   nullInteraction = TRUE,
-  borderColor = map_look$border$color,
-  borderWidth = map_look$border$width,
+  borderColor = map_border$color,
+  borderWidth = map_border$width,
   accessibility = list(
     point = list(
       valueDescriptionFormat = "county: {point.county_label}, solve rate: {point.rate_description}"
     )
   )
 ) |>
-  ### an empty series gives the counties without a rate a legend entry
-  hc_add_series(
-    type = "map",
-    name = "Fewer than 25 incidents or no data",
-    data = list(),
-    color = map_look$null_color,
-    borderColor = map_look$border$color,
-    borderWidth = map_look$border$width,
-    colorAxis = FALSE,
-    accessibility = list(enabled = FALSE)
-  ) |>
+  add_no_data_legend("Fewer than 25 incidents or no data") |>
   hc_chart_title(paste("Violent crime solve rate,", agency_year)) |>
   hc_caption(text = paste("FBI UCR Program, agency crime and clearance data,", agency_year)) |>
-  hc_colorAxis(dataClasses = map_data_classes(county_map_breaks, map_look$colors, "%")) |>
-  hc_legend(align = "center", verticalAlign = "bottom", layout = "horizontal",
-            symbolRadius = 0, symbolHeight = 14, symbolWidth = 14) |>
+  hc_colorAxis(dataClasses = map_data_classes(county_map_breaks, map_shades, "%")) |>
+  hc_class_legend() |>
   hc_setup() |>
-  hc_chart(events = list(render = outline_legend_symbols)) |>
-  add_map_hatch(map_look$null_color)
+  hc_map_finish()
 ```
 
 :::

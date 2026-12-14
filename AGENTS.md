@@ -39,8 +39,8 @@ quarto::quarto_render("index-agency-level-analysis.qmd",
 - Single-county agencies use their CDE county.
 - Multi-county agencies use the county with the largest share of the agency's place or county subdivision population (PEP 2025), falling back to the largest listed county. `county_fips_all` keeps every county.
 - NYC boroughs merge into one map feature (`36NYC`) at load time in `R/local-map-data.R`. No other city is merged.
-- The state page's `map_palette` param picks the county map's look from `county_map_palettes` in `R/page-data.R`. The default, `blue`, is what `R/02-render-site.R` renders. `gray` (black to white) and `csg` (black to pale CSG blue) are trials where lighter means a higher solve rate and counties without a rate are hatched. Render them alone, to their own file names; a full render empties `_site/` and drops them.
-- `index.qmd` has its own `map_palette` param, for the two rate maps: `blue` (the default) or the trial `teal`, from `rate_map_palettes`. Render trials the same way.
+- Every map runs black to white (`map_shades`), with white as the good outcome: low or falling crime, high or rising solve rates. Striped places (`map_stripes()`) have no reliable rate. The national change maps use classes with a break at zero, and classes use the whole numbers the tooltips show.
+- Give each striped map on a page its own `map_stripes()` id. A pattern inside a hidden tab doesn't draw.
 - Highcharts maps lack AK 02063 and VA 51678, so those agencies appear in tables but not on the map.
 - Solve-rate change compares each agency with itself against `base_year` (2020). It shows a dash unless the agency has full reporting in both years.
 
@@ -88,7 +88,7 @@ quarto::quarto_render("index-agency-level-analysis.qmd",
 - A heading that is a full sentence, ending in a period, is in sentence case. Other page titles and section headings are in title case, by the rules of `title_case()`: write static ones that way by hand, and pass computed page titles through `title_case()`. Tab labels stay in sentence case.
 - On the national and state pages, a paragraph that describes a chart goes above it, under the section heading, so it can't read as belonging to the next chart.
 - Charts draw no vertical grid lines (`hc_theme_jc`). Horizontal y-axis grid lines stay; without them the y-axis tick marks look like cut-off lines.
-- Shared data reads, prep and page settings (base year, excluded states, palettes) go in `R/page-data.R`. Every color is named once in `site_colors` there. The county maps use the `map_*` blues of the site's earlier versions. The national maps use navy and teal (`change_colors`, `rate_colors`); the `map_*` oranges are kept as the alternative palette for their change maps. Source `R/page-data.R` before `R/utils.R`, whose chart themes use those colors.
+- Shared data reads, prep and page settings (base year, excluded states, palettes) go in `R/page-data.R`. Every color is named once in `site_colors` there. Comparison series (the U.S. lines and other states' homicide bars) are black. Source `R/page-data.R` before `R/utils.R`, whose chart themes use those colors.
 - Match the existing tidyverse style: native pipe `|>`, snake_case.
 - Keep comments short and about present behavior. Don't leave commented-out code; git history has it.
 - After adding or upgrading packages, run `renv::snapshot()` and commit `renv.lock`.

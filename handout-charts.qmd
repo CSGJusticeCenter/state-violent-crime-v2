@@ -25,16 +25,14 @@ set.seed(2019)
 handout_source <- "CSG Justice Center analysis of FBI Uniform Crime Reporting (UCR) Program data"
 missing_2021_note <- "* Missing 2021 data. Illinois has no reliable clearance data."
 
-### page 1 uses the site's backlog charts, built as on index.qmd, with the
-### trend chart in black and gray
+### page 1 uses the site's backlog charts, built as on index.qmd
 srs_state_new <- read_srs_state()
 first_year <- max(srs_state_new$year) - 10
 solve_coverage <- read_solve_coverage()
 us_backlog_charts <- backlog_charts(
   add_backlog(us_solve_trend(srs_state_new, first_year), solve_coverage),
   add_backlog(us_solve_trend(srs_state_new, first_year, by_offense = TRUE), solve_coverage),
-  "the U.S.",
-  trend_colors = c(reported = site_colors[["text"]], solved = site_colors[["text"]], unsolved = site_colors[["gray_pale"]])
+  "the U.S."
 )
 
 ### pages 2-4 use the handout's own series, from analysis/crime_wo_conseq

@@ -1035,7 +1035,8 @@ county_rates <- read_rds("data/county_map.rds") |>
 county_map_data <- counties_sf |>
   left_join(county_rates, by = c(fips = "county_fips")) |>
   mutate(class = fct_na_value_to_level(factor(class, levels = county_classes), "Fewer than 25 incidents or no data"))
-county_fill <- c(setNames(county_map_colors, county_classes), `Fewer than 25 incidents or no data` = county_map_null_color)
+county_blues <- unname(site_colors[c("map_pale_blue", "map_light_blue", "map_mid_blue", "map_blue", "map_dark_blue")])
+county_fill <- c(setNames(county_blues, county_classes), `Fewer than 25 incidents or no data` = site_colors[["map_null"]])
 
 ### each label sits at the center of the largest circle inside its county.
 ### island and kitsap are too thin around puget sound for a label, so theirs

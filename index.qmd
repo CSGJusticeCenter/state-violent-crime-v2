@@ -1,7 +1,5 @@
 ---
 pagetitle: "Trends in Violent Crime and Accountability"
-params:
-  map_palette: "blue"
 ---
 
 ```{r}
@@ -42,7 +40,7 @@ us_solve_coverage <- solve_coverage$coverage[solve_coverage$state_name == "Unite
 
 ### violent crime counts and rates by state, one column per year
 ### solve rates are multiplied by 100 for highcharts formatting
-### excluded states get missing solve rates, so the maps gray them out
+### excluded states get missing solve rates, so the maps stripe them
 srs_state_to_map <- srs_state_new |>
   filter(crime_cat == "Violent", year %in% c(base_year, latest_year)) |>
   group_by(state_name, state_abbr, pop_total, year) |>
@@ -220,25 +218,24 @@ Trends in violent crime also varied by state. Between `r base_year` and `r lates
 ```{r}
 #| fig-height: 5.5
 
-rate_map_colors <- rate_map_palettes[[params$map_palette]]
-if (is.null(rate_map_colors)) stop("Unknown map_palette: ", params$map_palette)
-
+### white is the good outcome on every map: low or falling crime, high or rising
+### solve rates
 state_map_specs <- list(
   crime_change = list(
     value = "viol_crime_rate_percent_change", tooltip = "tooltip_crime_change",
     title = "",
     subtitle = "% change in crime reported to police per 100,000 residents",
     caption = "FBI UCR Program, state crime estimates",
-    colors = change_colors, label_format = "{value}%", legend_width = 250,
-    accessibility = "state: {point.state_name}, % change: {point.value:.1f}",
-    symmetric = TRUE
+    colors = rev(map_shades), breaks = c(-30, -20, -10, 0),
+    class_labels = c("Down 30% or more", "Down 20–30%", "Down 10–20%", "Down less than 10%", "Up"),
+    accessibility = "state: {point.state_name}, % change: {point.value:.1f}"
   ),
   crime_rate = list(
     value = "viol_crime_rate_100k_latest", tooltip = "tooltip_crime_rate",
     title = paste0("Violent crime rate, ", latest_year),
     subtitle = "Crime reported to police per 100,000 residents",
     caption = "FBI UCR Program, state crime estimates",
-    colors = rate_map_colors, label_format = "{value:,.0f}", legend_width = 250,
+    colors = rev(map_shades), label_format = "{value:,.0f}", legend_width = 300,
     accessibility = "state: {point.state_name}, violent crime rate: {point.rate_label}"
   ),
   solve_change = list(
@@ -246,16 +243,17 @@ state_map_specs <- list(
     title = "",
     subtitle = paste0("Percentage point change in rate of solved violent crimes from ", base_year, " to ", latest_year),
     caption = "FBI UCR Program, state crime estimates and clearances",
-    colors = rev(change_colors), label_format = "{value}", legend_width = 300,
+    colors = map_shades, breaks = c(0, 3, 6, 9),
+    class_labels = c("Down", "Up less than 3 points", "Up 3–6 points", "Up 6–9 points", "Up 9 points or more"),
     accessibility = "state: {point.state_name}, percentage point change: {point.value:.1f}",
-    symmetric = TRUE, null_interaction = TRUE
+    null_interaction = TRUE, no_data = "Not enough data"
   ),
   solve_rate = list(
     value = "solved_rate_latest", tooltip = "tooltip_solve_rate",
     title = paste0("Solved violent crime, ", latest_year),
     subtitle = "Percentage of violent crimes solved",
-    caption = "FBI UCR Program, state crime estimates and clearances",
-    colors = rate_map_colors, label_format = "{value}%", legend_width = 400,
+    caption = "Striped: not enough data<br>FBI UCR Program, state crime estimates and clearances",
+    colors = map_shades, label_format = "{value}%", legend_width = 400,
     accessibility = "state: {point.state_name}, solve rate: {point.value:.1f}%",
     null_interaction = TRUE
   )
