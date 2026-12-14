@@ -670,6 +670,11 @@ test_that("national maps use the navy and teal palettes and county maps the blue
   expect_equal(county_map_null_color, site_colors[["map_null"]])
 })
 
+test_that("national rate map palettes default to the blues and have matching lengths", {
+  expect_equal(rate_map_palettes$blue, rate_colors)
+  expect_length(rate_map_palettes$teal, length(rate_colors))
+})
+
 test_that("every county map palette has one color per class and the gray one ends in white", {
   for (look in county_map_palettes) expect_length(look$colors, length(county_map_breaks) + 1)
   expect_equal(county_map_palettes$blue$colors, county_map_colors)

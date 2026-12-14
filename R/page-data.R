@@ -128,13 +128,22 @@ site_colors <- c(
   map_null = "#E8E8E8",
   ### white-to-black county map, in even steps of lightness
   map_black = "#1B1B1B", map_gray_dark = "#4D4D4D", map_gray = "#868686", map_gray_light = "#C4C4C4",
-  ### blue-to-black county map, around the CSG blue
-  map_csg_dark = "#003257", map_csg_mid = "#5B9BD0", map_csg_pale = "#C9DDEF"
+  ### blue-to-black county map, around csg_blue in csgjcr
+  map_csg_dark = "#002E63", map_csg_blue = "#0055B8", map_csg_mid = "#5F97DB", map_csg_pale = "#CADCF3",
+  ### deep end of the teal national rate maps
+  map_deep_teal = "#0B6B63"
 )
 
 ### national map palettes, diverging for changes (navy to teal) and sequential for rates
 change_colors <- unname(site_colors[c("navy", "blue", "pale_blue", "white", "light_teal", "teal", "dark_teal")])
 rate_colors <- unname(site_colors[c("pale_blue", "slate", "blue", "navy")])
+
+### national rate map colors for index.qmd's map_palette param, lowest rate first
+### the change maps are navy to teal in both
+rate_map_palettes <- list(
+  blue = rate_colors,
+  teal = unname(site_colors[c("light_teal", "dark_teal", "map_deep_teal", "navy")])
+)
 
 ### county map solve-rate classes, in whole percents
 ### the breaks split 2025 counties with 25 or more incidents into groups of similar size
@@ -166,7 +175,7 @@ county_map_palettes <- list(
     border = list(color = site_colors[["gray_mid"]], width = 0.7)
   ),
   csg = list(
-    colors = unname(site_colors[c("text", "map_csg_dark", "blue", "map_csg_mid", "map_csg_pale")]),
+    colors = unname(site_colors[c("text", "map_csg_dark", "map_csg_blue", "map_csg_mid", "map_csg_pale")]),
     null_color = map_hatch(site_colors[["gray_mid"]]),
     border = list(color = site_colors[["gray_mid"]], width = 0.7)
   )

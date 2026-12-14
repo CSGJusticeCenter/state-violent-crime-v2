@@ -1,5 +1,7 @@
 ---
 pagetitle: "Trends in Violent Crime and Accountability"
+params:
+  map_palette: "blue"
 ---
 
 ```{r}
@@ -218,6 +220,9 @@ Trends in violent crime also varied by state. Between `r base_year` and `r lates
 ```{r}
 #| fig-height: 5.5
 
+rate_map_colors <- rate_map_palettes[[params$map_palette]]
+if (is.null(rate_map_colors)) stop("Unknown map_palette: ", params$map_palette)
+
 state_map_specs <- list(
   crime_change = list(
     value = "viol_crime_rate_percent_change", tooltip = "tooltip_crime_change",
@@ -233,7 +238,7 @@ state_map_specs <- list(
     title = paste0("Violent crime rate, ", latest_year),
     subtitle = "Crime reported to police per 100,000 residents",
     caption = "FBI UCR Program, state crime estimates",
-    colors = rate_colors, label_format = "{value:,.0f}", legend_width = 250,
+    colors = rate_map_colors, label_format = "{value:,.0f}", legend_width = 250,
     accessibility = "state: {point.state_name}, violent crime rate: {point.rate_label}"
   ),
   solve_change = list(
@@ -250,7 +255,7 @@ state_map_specs <- list(
     title = paste0("Solved violent crime, ", latest_year),
     subtitle = "Percentage of violent crimes solved",
     caption = "FBI UCR Program, state crime estimates and clearances",
-    colors = rate_colors, label_format = "{value}%", legend_width = 400,
+    colors = rate_map_colors, label_format = "{value}%", legend_width = 400,
     accessibility = "state: {point.state_name}, solve rate: {point.value:.1f}%",
     null_interaction = TRUE
   )
