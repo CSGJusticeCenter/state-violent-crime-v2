@@ -2,7 +2,11 @@
 
 Quarto site with one page per state plus DC (`state-viol-crime.qmd`), a backlog-charts-only page per state plus DC (`state-backlog-viz-only.qmd`) , a national page (`index.qmd`), an agency-level page comparing big-city police departments (`index-agency-level-analysis.qmd`), interactive versions of the Crime Without Consequence handout's charts (`handout-charts.qmd`) and a NIBRS page on solve rates by victim–offender relationship (`analysis/nibrs_solve_rate/nibrs-solve-rate-explore.qmd`). Pages render to `_site/`, which is uploaded to Netlify from a local machine. `_site/` is not committed.
 
-Site: https://csg-state-violent-crime.netlify.app/ (password-protected; ask the team for the password)
+Live site: https://csg-state-violent-crime.netlify.app/
+
+2026 update: https://csg-state-violent-crime-update-2026.netlify.app/, a separate Netlify site for the team, published from `main` while the live site stays as it was.
+
+Neither site has a password, so anyone with a link can open it.
 
 ### Setup
 
@@ -28,12 +32,15 @@ Run from the project root, in the R console or with `Rscript R/02-render-site.R`
 
 ### Deploy
 
-Pushing to GitHub does not update the site. Netlify builds are stopped, and `_site/` is uploaded from a local machine with `R/03-deploy-site.R`. The script picks the target from the current git branch.
+Pushing to GitHub does not update the site. Netlify builds are stopped, and `_site/` is uploaded from a local machine with `R/03-deploy-site.R`. The script picks the target from the current git branch, unless you name a separate site.
 
-| Branch | Deploys to |
+| Command | Deploys to |
 |---|---|
-| `main` | Live site, then deletes previews of branches no longer on GitHub |
-| Any other | Preview at `<branch>--csg-state-violent-crime.netlify.app` |
+| `Rscript R/03-deploy-site.R` on `main` | Live site, then deletes previews of branches no longer on GitHub |
+| `Rscript R/03-deploy-site.R` on any other branch | Preview at `<branch>--csg-state-violent-crime.netlify.app` |
+| `Rscript R/03-deploy-site.R update-2026` on any branch | https://csg-state-violent-crime-update-2026.netlify.app, deleting nothing |
+
+Add a site to `extra_sites` in the script to publish another update without replacing the live site.
 
 Workflow for an update:
 
