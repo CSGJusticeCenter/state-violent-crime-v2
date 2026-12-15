@@ -1,9 +1,22 @@
 ## upload the rendered _site folder to netlify
-## on main this updates the live site and deletes previews of branches that no
-## longer exist on github; on any other branch it makes a preview
+## with no argument: on main this updates the live site and deletes previews of
+## branches that no longer exist on github; on any other branch it makes a preview
+## with a target named in extra_sites, e.g. Rscript R/03-deploy-site.R update-2026,
+## it replaces that site from any branch and deletes nothing
 
 netlify_site <- "csg-state-violent-crime"
 netlify_site_id <- "73896f77-5251-423c-9da5-c47f6603905f"
+
+# separate sites for updates the team reviews while the live site stays as is
+extra_sites <- c(
+  "update-2026" = "csg-state-violent-crime-update-2026"  # 75fb88b6-47c2-4754-97cb-d4622e337f56
+)
+
+target <- commandArgs(trailingOnly = TRUE)
+if (length(target) > 1 || (length(target) == 1 && !target %in% names(extra_sites))) {
+  stop("Unknown target: ", paste(target, collapse = " "),
+       ". Use one of ", paste(names(extra_sites), collapse = ", "), ", or none.")
+}
 
 # netlify is a .cmd shim on windows, which needs cmd to run it
 netlify <- function(args, ...) {
@@ -60,10 +73,17 @@ delete_stale_previews <- function() {
 }
 
 # netlify replaces the whole site on each deploy, so a missing page would go
-# offline. stop unless every state page and the US page are present.
+# offline. stop unless the US page, the agency-level page, the handout charts
+# page, the nibrs relationship page and every state page of each type are present.
+page_prefixes <- c("state-viol-crime", "state-backlog-viz-only")
+abbs <- tolower(c(state.abb, "DC"))
+
 expected_pages <- c(
   "index.html",
-  paste0("state-viol-crime-", tolower(c(state.abb, "DC")), ".html")
+  "index-agency-level-analysis.html",
+  "handout-charts.html",
+  "analysis/nibrs_solve_rate/nibrs-solve-rate-explore.html",
+  unlist(lapply(page_prefixes, \(p) paste0(p, "-", abbs, ".html")))
 )
 
 missing_pages <- expected_pages[!file.exists(file.path("_site", expected_pages))]
@@ -78,18 +98,19 @@ if (length(missing_pages) > 0) {
 
 branch <- system2("git", c("branch", "--show-current"), stdout = TRUE)
 commit <- system2("git", c("rev-parse", "--short", "HEAD"), stdout = TRUE)
-is_main <- identical(branch, "main")
+is_main <- identical(branch, "main") && length(target) == 0
+site <- if (length(target) == 1) extra_sites[[target]] else netlify_site
 
 deploy_args <- c(
   "deploy",
   "--dir=_site",
   "--no-build",
-  paste0("--site=", netlify_site),
+  paste0("--site=", site),
   paste0("--message=\"", branch, " ", commit, "\"")
 )
 
 # previews get a stable url per branch: <alias>--csg-state-violent-crime.netlify.app
-if (is_main) {
+if (is_main || length(target) == 1) {
   deploy_args <- c(deploy_args, "--prod")
 } else {
   deploy_args <- c(deploy_args, paste0("--alias=", branch_alias(branch)))

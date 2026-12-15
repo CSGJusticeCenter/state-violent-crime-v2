@@ -44,16 +44,16 @@
 
 h1 {
   font-weight: 700;
-  color: #005FAD;
+  color: #000000;
 }
 
 h2, h3 {
   font-weight: 700;
-  color: #005FAD;
+  color: #000000;
 }
 
 h4 {
-  color: #005FAD;
+  color: #000000;
 }
 
 .nav-link {
@@ -100,14 +100,14 @@ h4 {
   }
 }
 
-/* gray for flagged agencies and rates from few incidents; 4.5:1 on white */
+/* gray for flagged agencies and rates from few incidents; 6:1 on white */
 .agency-flag {
   font-size: 0.85em;
-  color: #767676;
+  color: #5A6470;
 }
 
 .small-n-note {
-  color: #767676;
+  color: #5A6470;
 }
 
 /* sticky columns give wide tables phantom width, which adds a second scrollbar
@@ -119,4 +119,75 @@ h4 {
 .rt-align-right {
   text-align-last: right !important;
   text-align: -webkit-right !important;
+}
+
+/* the methodology box matches the microsite's state dropdown: teal border, light teal fill */
+#methodology.callout {
+  border: 2px solid #2DEBC3;
+  border-left: 2px solid #2DEBC3;
+  border-radius: 4px;
+  background-color: #E7FBF6;
+}
+
+#methodology .callout-header {
+  background-color: #E7FBF6;
+}
+
+/* the CSG site embeds pages in an iframe about 853px wide; below Bootstrap's lg
+   breakpoint, content fills the width with a 16px edge instead of Quarto's
+   752px column */
+@media (max-width: 991.98px) {
+  body.fullcontent:not(.floating):not(.docked) .page-columns {
+    grid-template-columns:
+      [screen-start] 16px
+      [screen-start-inset page-start page-start-inset body-start-outset body-start body-content-start]
+      minmax(0, 1fr)
+      [body-content-end body-end body-end-outset page-end-inset page-end screen-end-inset]
+      16px [screen-end];
+  }
+}
+
+/* where Quarto stacks side-by-side layouts on phones, each cell takes the full
+   width; otherwise a cell sizes to its chart, which then falls back to
+   Highcharts' 600px default and overflows the screen */
+@media (max-width: 767.98px) {
+  .quarto-layout-cell {
+    width: 100%;
+    margin-right: 0;
+  }
+}
+
+/* space between graphics */
+.cell-output-display,
+.panel-tabset {
+  margin-bottom: 2.5rem;
+}
+
+/* inside a tab the tab box already sets the graphic apart */
+.tab-pane .cell-output-display {
+  margin-bottom: 0;
+}
+
+/* headings without the rule Quarto draws under h2 */
+h2.no-rule,
+h2.teal-header {
+  border-bottom: none;
+}
+
+/* section heading on a teal band, as on the microsite */
+h2.teal-header {
+  background-color: #2DEBC3;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+}
+
+/* the handout page stacks its charts with no tabs, so they get more room */
+body.handout .cell-output-display {
+  margin-bottom: 4rem;
+}
+
+/* a table's note sits just under it, in italics */
+.table-note {
+  font-style: italic;
+  margin-top: 0.5rem;
 }

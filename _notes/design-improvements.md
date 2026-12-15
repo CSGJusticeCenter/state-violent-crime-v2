@@ -47,9 +47,9 @@ Chart, table and page improvements from the October 2026 design audit. All fit t
 | --- | --- |
 | Color classes | Five fixed `dataClasses`: under 35%, 35–45%, 45–55%, 55–65%, 65% or more |
 | Breaks | Split the 1,890 counties with 25 or more incidents in 2025 into groups of similar size; the same in every state |
-| Settings | `county_map_breaks`, `county_map_colors`, `county_map_null_color` and `county_map_border` in `R/page-data.R`; `map_data_classes()` in `R/utils.R`, with a test |
+| Settings | `county_map_breaks`, `map_shades` and `map_border` in `R/page-data.R`; `map_stripes()` and `map_data_classes()` in `R/utils.R`, with a test |
 | Rounding | `solve_rate_percent()`, the same rounding as the tables, so a county's class matches its tooltip |
-| Counties without a rate | White with the black border. The old light gray was nearly identical to the lightest class (1.02:1 contrast) |
+| Counties without a rate | Striped in the second-lightest shade, so they stand apart from the white class |
 | No-rate legend entry | "Fewer than 25 incidents or no data", drawn by an empty map series |
 | Screen readers | Each county reads its rate, "not shown, fewer than 25 incidents" or "no agencies reported data" |
 | Point descriptions | `hc_setup()` describes every point on all charts. Highcharts skips charts with more than 200 points by default, which silenced the Texas map |
@@ -108,6 +108,7 @@ Chart, table and page improvements from the October 2026 design audit. All fit t
   - The CSG site embeds pages in a cross-origin iframe 6,000px tall. Pages fit inside it, so the iframe never scrolls, and Chrome won't let an anchor jump inside it scroll the parent page.
   - The methodology links from PR #29 did nothing in the embed for this reason.
   - A script in `_quarto.yaml` handles every in-page link with `scrollIntoView()`, which does scroll the parent. Tested in a local cross-origin harness that copies the CSG embed.
+  - The iframe is about 853px wide. Below 992px, `styles.css` replaces Quarto's 752px content column with one that fills the width with a 16px edge (about 821px in the iframe).
 
 ### 3.2 Summary row — on hold
 
@@ -127,8 +128,8 @@ Chart, table and page improvements from the October 2026 design audit. All fit t
 ### 3.4 Titles — done in PR #29
 
 - State page titles read "[State] data on violent crime and solve rates". Pages without solve-rate data still read "[State] data on violent crime".
-- The U.S. page H1 reads "Trends in violent crime and accountability".
-- The U.S. page `<title>` uses the same text through `pagetitle`. It read "index" before.
+- The U.S. page has no "Trends in violent crime and accountability" H1; its first heading is the backlog header.
+- The U.S. page `<title>` reads "Trends in violent crime and accountability" through `pagetitle`. It read "index" before.
 
 ### 3.5 Resources section — done in PR #29
 

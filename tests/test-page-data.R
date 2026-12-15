@@ -378,3 +378,95 @@ test_that("state benchmarks use the state estimates and blank screened offenses"
   expect_true(is.na(state_solve_benchmark(screened, "State A", 2025)[["robbery"]]))
   expect_error(state_solve_benchmark(srs, "State A", 2030), "No 2030 solve rates")
 })
+
+### State A by year and offense from 2020 to 2022, two unsolved per row
+backlog_input <- function() {
+  expand_grid(year = 2019:2022, group = c("Homicide", "Robbery")) |>
+    mutate(state_name = "State A", incidents_reported = 10, incidents_unsolved = 2,
+           incidents_solved = 8, hide_offense_solve = FALSE)
+}
+backlog_coverage <- tibble(state_name = "State A", coverage = 0.9)
+
+test_that("backlog sums unsolved crime by group from the first backlog year", {
+  out <- add_backlog(backlog_input(), backlog_coverage)
+  expect_equal(min(out$year), backlog_first_year)
+  expect_equal(out$backlog[out$group == "Robbery"], c(2, 4, 6))
+})
+
+test_that("backlog skips hidden years and keeps their reported counts", {
+  df <- mutate(backlog_input(), hide_offense_solve = year == 2021 & group == "Homicide")
+  homicide <- filter(add_backlog(df, backlog_coverage), group == "Homicide")
+  expect_equal(homicide$incidents_unsolved, c(2, NA, 2))
+  expect_equal(homicide$incidents_solved, c(8, NA, 8))
+  expect_equal(homicide$incidents_reported, c(10, 10, 10))
+  expect_equal(homicide$backlog, c(2, 2, 4))
+})
+
+test_that("backlog totals without a group sum across years", {
+  totals <- summarize(backlog_input(), across(starts_with("incidents"), sum), .by = c(year, state_name))
+  expect_equal(add_backlog(totals, backlog_coverage)$backlog, c(4, 8, 12))
+})
+
+test_that("backlog totals sum offenses and hide a year whose total is hidden", {
+  df <- mutate(backlog_input(), hide_offense_solve = year == 2021 & group == "Homicide",
+               hide_total_solve = year == 2021)
+  out <- add_backlog(df, backlog_coverage)
+  expect_false(any(out$unsplit))
+  totals <- backlog_totals(out)
+  expect_equal(totals$incidents_reported, c(20, 20, 20))
+  expect_equal(totals$incidents_unsolved, c(4, NA, 4))
+  expect_equal(totals$backlog, c(4, 6, 10))
+})
+
+test_that("offenses hidden in a year whose total shows move into an unsplit row", {
+  df <- mutate(backlog_input(), hide_offense_solve = year == 2021 & group == "Homicide",
+               hide_total_solve = FALSE)
+  out <- add_backlog(df, backlog_coverage)
+  unsplit <- filter(out, unsplit)
+  expect_equal(unique(unsplit$group), "Homicide, not broken out")
+  expect_equal(unsplit$incidents_unsolved, c(NA, 2, NA))
+  expect_equal(unsplit$backlog, c(0, 2, 2))
+  expect_equal(filter(out, group == "Homicide")$backlog, c(2, 2, 4))
+
+  totals <- backlog_totals(out)
+  expect_equal(totals$incidents_reported, c(20, 20, 20))
+  expect_equal(totals$incidents_unsolved, c(4, 4, 4))
+  expect_equal(totals$incidents_solved, c(16, 16, 16))
+  expect_equal(totals$backlog, c(4, 8, 12))
+})
+
+test_that("jr_data_path finds the data library whatever its case", {
+  skip_if_not_installed("csgjcr")
+  root <- withr::local_tempdir()
+  withr::local_envvar(CSG_SP_PATH = root)
+  expect_error(jr_data_path("analysis"), "No Public_Data_Library folder")
+
+  dir.create(file.path(root, "PUBLIC_DATA_LIBRARY"))
+  expect_equal(jr_data_path("analysis", "x.rds"), file.path(root, "PUBLIC_DATA_LIBRARY", "analysis", "x.rds"))
+})
+
+test_that("state page setup names DC and flags states without solve rates", {
+  skip_if_not_installed("csgjcr")
+  expect_equal(state_place_text("DC"), "the District of Columbia")
+  expect_equal(state_place_text("NY"), "New York")
+  expect_false(shows_solve_rates("Illinois"))
+  expect_true(shows_solve_rates("New York"))
+  expect_match(no_solve_data_sentence("Illinois"), "^Illinois did not report enough data")
+  expect_output(show_solved_meta(FALSE), "---\nshow-solved: false\n---", fixed = TRUE)
+})
+
+test_that("handout map classes bin the share solved", {
+  expect_equal(
+    solved_share_class(c(0.404, 0.406, 0.494, 0.496, 0.594, 0.596, NA)),
+    c("40% or less", "41–49%", "41–49%", "50–59%", "50–59%", "60% or more", "No reliable data")
+  )
+  expect_equal(
+    unsolved_share_class(c(0.49, 0.5, 0.51, NA)),
+    c("More than half unsolved", "Half or fewer unsolved", "Half or fewer unsolved", "No reliable data")
+  )
+})
+
+test_that("SHR years name the skipped years inside the range", {
+  expect_equal(shr_years_text(2025, 2020, 2021), "2020–2025, excluding 2021")
+  expect_equal(shr_years_text(2025, 2022, 2021), "2022–2025")
+})

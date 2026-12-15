@@ -1,0 +1,662 @@
+state_abbr,offense,person,n_victims
+AL,Aggravated assault,TRUE,14355
+AL,Arson,FALSE,114
+AL,Arson,TRUE,530
+AL,Burglary,FALSE,2508
+AL,Burglary,TRUE,8661
+AL,Homicide,TRUE,434
+AL,Larceny,FALSE,20454
+AL,Larceny,TRUE,37254
+AL,Motor vehicle theft,FALSE,691
+AL,Motor vehicle theft,TRUE,6853
+AL,Rape,TRUE,1501
+AL,Robbery,FALSE,223
+AL,Robbery,TRUE,1696
+AK,Aggravated assault,TRUE,1836
+AK,Arson,FALSE,22
+AK,Arson,TRUE,52
+AK,Burglary,FALSE,315
+AK,Burglary,TRUE,522
+AK,Homicide,TRUE,21
+AK,Larceny,FALSE,1248
+AK,Larceny,TRUE,1908
+AK,Motor vehicle theft,FALSE,48
+AK,Motor vehicle theft,TRUE,508
+AK,Rape,TRUE,455
+AK,Robbery,FALSE,23
+AK,Robbery,TRUE,108
+AZ,Aggravated assault,TRUE,12078
+AZ,Arson,FALSE,212
+AZ,Arson,TRUE,291
+AZ,Burglary,FALSE,2342
+AZ,Burglary,TRUE,6072
+AZ,Homicide,TRUE,202
+AZ,Larceny,FALSE,32149
+AZ,Larceny,TRUE,29741
+AZ,Motor vehicle theft,FALSE,599
+AZ,Motor vehicle theft,TRUE,6201
+AZ,Rape,TRUE,1598
+AZ,Robbery,FALSE,361
+AZ,Robbery,TRUE,1438
+AR,Aggravated assault,TRUE,12928
+AR,Arson,FALSE,71
+AR,Arson,TRUE,302
+AR,Burglary,FALSE,1693
+AR,Burglary,TRUE,7794
+AR,Homicide,TRUE,190
+AR,Larceny,FALSE,13075
+AR,Larceny,TRUE,26224
+AR,Motor vehicle theft,FALSE,472
+AR,Motor vehicle theft,TRUE,3630
+AR,Rape,TRUE,2063
+AR,Robbery,FALSE,177
+AR,Robbery,TRUE,1039
+CA,Aggravated assault,TRUE,88990
+CA,Arson,FALSE,3570
+CA,Arson,TRUE,2265
+CA,Burglary,FALSE,39695
+CA,Burglary,TRUE,55313
+CA,Homicide,TRUE,955
+CA,Larceny,FALSE,141993
+CA,Larceny,TRUE,245411
+CA,Motor vehicle theft,FALSE,5982
+CA,Motor vehicle theft,TRUE,81573
+CA,Rape,TRUE,10287
+CA,Robbery,FALSE,6466
+CA,Robbery,TRUE,29346
+CO,Aggravated assault,TRUE,18481
+CO,Arson,FALSE,731
+CO,Arson,TRUE,666
+CO,Burglary,FALSE,5609
+CO,Burglary,TRUE,13015
+CO,Homicide,TRUE,200
+CO,Larceny,FALSE,38379
+CO,Larceny,TRUE,59307
+CO,Motor vehicle theft,FALSE,1360
+CO,Motor vehicle theft,TRUE,16214
+CO,Rape,TRUE,3225
+CO,Robbery,FALSE,576
+CO,Robbery,TRUE,3150
+CT,Aggravated assault,TRUE,2323
+CT,Arson,FALSE,76
+CT,Arson,TRUE,122
+CT,Burglary,FALSE,824
+CT,Burglary,TRUE,2697
+CT,Homicide,TRUE,70
+CT,Larceny,FALSE,15688
+CT,Larceny,TRUE,18707
+CT,Motor vehicle theft,FALSE,540
+CT,Motor vehicle theft,TRUE,5685
+CT,Rape,TRUE,566
+CT,Robbery,FALSE,200
+CT,Robbery,TRUE,1186
+DE,Aggravated assault,TRUE,3081
+DE,Arson,FALSE,36
+DE,Arson,TRUE,52
+DE,Burglary,FALSE,521
+DE,Burglary,TRUE,1146
+DE,Homicide,TRUE,42
+DE,Larceny,FALSE,6973
+DE,Larceny,TRUE,6705
+DE,Motor vehicle theft,FALSE,131
+DE,Motor vehicle theft,TRUE,1508
+DE,Rape,TRUE,179
+DE,Robbery,TRUE,432
+FL,Aggravated assault,TRUE,29300
+FL,Arson,FALSE,194
+FL,Arson,TRUE,393
+FL,Burglary,FALSE,5827
+FL,Burglary,TRUE,15967
+FL,Homicide,TRUE,489
+FL,Larceny,FALSE,60069
+FL,Larceny,TRUE,91748
+FL,Motor vehicle theft,FALSE,1085
+FL,Motor vehicle theft,TRUE,8963
+FL,Rape,TRUE,3969
+FL,Robbery,FALSE,441
+FL,Robbery,TRUE,5746
+GA,Aggravated assault,TRUE,22048
+GA,Arson,FALSE,203
+GA,Arson,TRUE,352
+GA,Burglary,FALSE,4406
+GA,Burglary,TRUE,12128
+GA,Homicide,TRUE,540
+GA,Larceny,FALSE,35630
+GA,Larceny,TRUE,79322
+GA,Motor vehicle theft,FALSE,1553
+GA,Motor vehicle theft,TRUE,13787
+GA,Rape,TRUE,2909
+GA,Robbery,FALSE,397
+GA,Robbery,TRUE,3584
+HI,Aggravated assault,TRUE,1890
+HI,Arson,FALSE,174
+HI,Arson,TRUE,141
+HI,Burglary,FALSE,823
+HI,Burglary,TRUE,2603
+HI,Homicide,TRUE,17
+HI,Larceny,FALSE,5698
+HI,Larceny,TRUE,11895
+HI,Motor vehicle theft,FALSE,295
+HI,Motor vehicle theft,TRUE,3284
+HI,Rape,TRUE,505
+HI,Robbery,FALSE,65
+HI,Robbery,TRUE,628
+ID,Aggravated assault,TRUE,3264
+ID,Arson,FALSE,49
+ID,Arson,TRUE,78
+ID,Burglary,FALSE,511
+ID,Burglary,TRUE,1524
+ID,Homicide,TRUE,40
+ID,Larceny,FALSE,3794
+ID,Larceny,TRUE,6174
+ID,Motor vehicle theft,FALSE,125
+ID,Motor vehicle theft,TRUE,824
+ID,Rape,TRUE,839
+ID,Robbery,FALSE,9
+ID,Robbery,TRUE,127
+IL,Aggravated assault,TRUE,16899
+IL,Arson,FALSE,423
+IL,Arson,TRUE,991
+IL,Burglary,FALSE,5825
+IL,Burglary,TRUE,16371
+IL,Homicide,TRUE,543
+IL,Larceny,FALSE,51474
+IL,Larceny,TRUE,91224
+IL,Motor vehicle theft,FALSE,2358
+IL,Motor vehicle theft,TRUE,26794
+IL,Rape,TRUE,5458
+IL,Robbery,FALSE,851
+IL,Robbery,TRUE,8417
+IN,Aggravated assault,TRUE,12262
+IN,Arson,FALSE,163
+IN,Arson,TRUE,372
+IN,Burglary,FALSE,1646
+IN,Burglary,TRUE,7236
+IN,Homicide,TRUE,256
+IN,Larceny,FALSE,19865
+IN,Larceny,TRUE,32450
+IN,Motor vehicle theft,FALSE,1022
+IN,Motor vehicle theft,TRUE,7888
+IN,Rape,TRUE,1805
+IN,Robbery,FALSE,209
+IN,Robbery,TRUE,1824
+IA,Aggravated assault,TRUE,5651
+IA,Arson,FALSE,66
+IA,Arson,TRUE,174
+IA,Burglary,FALSE,1269
+IA,Burglary,TRUE,4610
+IA,Homicide,TRUE,50
+IA,Larceny,FALSE,13914
+IA,Larceny,TRUE,15410
+IA,Motor vehicle theft,FALSE,389
+IA,Motor vehicle theft,TRUE,3209
+IA,Rape,TRUE,1107
+IA,Robbery,FALSE,71
+IA,Robbery,TRUE,536
+KS,Aggravated assault,TRUE,9839
+KS,Arson,FALSE,120
+KS,Arson,TRUE,368
+KS,Burglary,FALSE,1440
+KS,Burglary,TRUE,5564
+KS,Homicide,TRUE,114
+KS,Larceny,FALSE,15756
+KS,Larceny,TRUE,22084
+KS,Motor vehicle theft,FALSE,546
+KS,Motor vehicle theft,TRUE,5419
+KS,Rape,TRUE,1183
+KS,Robbery,FALSE,68
+KS,Robbery,TRUE,914
+KY,Aggravated assault,TRUE,6646
+KY,Arson,FALSE,73
+KY,Arson,TRUE,287
+KY,Burglary,FALSE,1702
+KY,Burglary,TRUE,6566
+KY,Homicide,TRUE,125
+KY,Larceny,FALSE,16618
+KY,Larceny,TRUE,27572
+KY,Motor vehicle theft,FALSE,687
+KY,Motor vehicle theft,TRUE,7581
+KY,Rape,TRUE,1528
+KY,Robbery,FALSE,270
+KY,Robbery,TRUE,1530
+LA,Aggravated assault,TRUE,13945
+LA,Arson,FALSE,52
+LA,Arson,TRUE,152
+LA,Burglary,FALSE,1945
+LA,Burglary,TRUE,9387
+LA,Homicide,TRUE,269
+LA,Larceny,FALSE,22191
+LA,Larceny,TRUE,28487
+LA,Motor vehicle theft,FALSE,573
+LA,Motor vehicle theft,TRUE,4902
+LA,Rape,TRUE,1112
+LA,Robbery,FALSE,29
+LA,Robbery,TRUE,1086
+ME,Aggravated assault,TRUE,727
+ME,Arson,FALSE,65
+ME,Arson,TRUE,112
+ME,Burglary,FALSE,245
+ME,Burglary,TRUE,917
+ME,Homicide,TRUE,17
+ME,Larceny,FALSE,5355
+ME,Larceny,TRUE,6003
+ME,Motor vehicle theft,FALSE,92
+ME,Motor vehicle theft,TRUE,690
+ME,Rape,TRUE,375
+ME,Robbery,FALSE,22
+ME,Robbery,TRUE,165
+MD,Aggravated assault,TRUE,14887
+MD,Arson,FALSE,191
+MD,Arson,TRUE,197
+MD,Burglary,FALSE,4063
+MD,Burglary,TRUE,7825
+MD,Homicide,TRUE,329
+MD,Larceny,FALSE,38152
+MD,Larceny,TRUE,52178
+MD,Motor vehicle theft,FALSE,1219
+MD,Motor vehicle theft,TRUE,17756
+MD,Rape,TRUE,1927
+MD,Robbery,FALSE,1084
+MD,Robbery,TRUE,6075
+MA,Aggravated assault,TRUE,15915
+MA,Arson,FALSE,147
+MA,Arson,TRUE,168
+MA,Burglary,FALSE,1973
+MA,Burglary,TRUE,7053
+MA,Homicide,TRUE,94
+MA,Larceny,FALSE,23339
+MA,Larceny,TRUE,37256
+MA,Motor vehicle theft,FALSE,595
+MA,Motor vehicle theft,TRUE,5244
+MA,Rape,TRUE,1844
+MA,Robbery,FALSE,376
+MA,Robbery,TRUE,2371
+MI,Aggravated assault,TRUE,32964
+MI,Arson,FALSE,307
+MI,Arson,TRUE,908
+MI,Burglary,FALSE,3317
+MI,Burglary,TRUE,13832
+MI,Homicide,TRUE,438
+MI,Larceny,FALSE,37170
+MI,Larceny,TRUE,57875
+MI,Motor vehicle theft,FALSE,2624
+MI,Motor vehicle theft,TRUE,15485
+MI,Rape,TRUE,5137
+MI,Robbery,FALSE,363
+MI,Robbery,TRUE,2810
+MN,Aggravated assault,TRUE,8607
+MN,Arson,FALSE,265
+MN,Arson,TRUE,271
+MN,Burglary,FALSE,2533
+MN,Burglary,TRUE,8186
+MN,Homicide,TRUE,127
+MN,Larceny,FALSE,27655
+MN,Larceny,TRUE,37946
+MN,Motor vehicle theft,FALSE,579
+MN,Motor vehicle theft,TRUE,9008
+MN,Rape,TRUE,2139
+MN,Robbery,FALSE,155
+MN,Robbery,TRUE,2300
+MS,Aggravated assault,TRUE,3968
+MS,Arson,FALSE,67
+MS,Arson,TRUE,188
+MS,Burglary,FALSE,952
+MS,Burglary,TRUE,4642
+MS,Homicide,TRUE,155
+MS,Larceny,FALSE,8701
+MS,Larceny,TRUE,13840
+MS,Motor vehicle theft,FALSE,276
+MS,Motor vehicle theft,TRUE,2862
+MS,Rape,TRUE,679
+MS,Robbery,FALSE,44
+MS,Robbery,TRUE,545
+MO,Aggravated assault,TRUE,19873
+MO,Arson,FALSE,209
+MO,Arson,TRUE,680
+MO,Burglary,FALSE,3907
+MO,Burglary,TRUE,11407
+MO,Homicide,TRUE,436
+MO,Larceny,FALSE,29691
+MO,Larceny,TRUE,44759
+MO,Motor vehicle theft,FALSE,1556
+MO,Motor vehicle theft,TRUE,15499
+MO,Rape,TRUE,2339
+MO,Robbery,FALSE,397
+MO,Robbery,TRUE,3124
+MT,Aggravated assault,TRUE,3707
+MT,Arson,FALSE,56
+MT,Arson,TRUE,84
+MT,Burglary,FALSE,405
+MT,Burglary,TRUE,1330
+MT,Homicide,TRUE,27
+MT,Larceny,FALSE,5537
+MT,Larceny,TRUE,8714
+MT,Motor vehicle theft,FALSE,112
+MT,Motor vehicle theft,TRUE,1291
+MT,Rape,TRUE,705
+MT,Robbery,FALSE,46
+MT,Robbery,TRUE,220
+NE,Aggravated assault,TRUE,3010
+NE,Arson,FALSE,99
+NE,Arson,TRUE,116
+NE,Burglary,FALSE,782
+NE,Burglary,TRUE,1859
+NE,Homicide,TRUE,46
+NE,Larceny,FALSE,10013
+NE,Larceny,TRUE,12407
+NE,Motor vehicle theft,FALSE,293
+NE,Motor vehicle theft,TRUE,3376
+NE,Rape,TRUE,836
+NE,Robbery,FALSE,48
+NE,Robbery,TRUE,395
+NV,Aggravated assault,TRUE,8703
+NV,Arson,FALSE,173
+NV,Arson,TRUE,193
+NV,Burglary,FALSE,3171
+NV,Burglary,TRUE,8188
+NV,Homicide,TRUE,157
+NV,Larceny,FALSE,18085
+NV,Larceny,TRUE,28449
+NV,Motor vehicle theft,FALSE,819
+NV,Motor vehicle theft,TRUE,11818
+NV,Rape,TRUE,1680
+NV,Robbery,FALSE,284
+NV,Robbery,TRUE,2025
+NH,Aggravated assault,TRUE,947
+NH,Arson,FALSE,51
+NH,Arson,TRUE,54
+NH,Burglary,FALSE,214
+NH,Burglary,TRUE,604
+NH,Homicide,TRUE,14
+NH,Larceny,FALSE,4621
+NH,Larceny,TRUE,5856
+NH,Motor vehicle theft,FALSE,110
+NH,Motor vehicle theft,TRUE,535
+NH,Rape,TRUE,469
+NH,Robbery,FALSE,51
+NH,Robbery,TRUE,173
+NJ,Aggravated assault,TRUE,10311
+NJ,Arson,FALSE,109
+NJ,Arson,TRUE,146
+NJ,Burglary,FALSE,1860
+NJ,Burglary,TRUE,7543
+NJ,Homicide,TRUE,135
+NJ,Larceny,FALSE,34299
+NJ,Larceny,TRUE,44768
+NJ,Motor vehicle theft,FALSE,987
+NJ,Motor vehicle theft,TRUE,10329
+NJ,Rape,TRUE,1256
+NJ,Robbery,FALSE,230
+NJ,Robbery,TRUE,2955
+NM,Aggravated assault,TRUE,10395
+NM,Arson,FALSE,107
+NM,Arson,TRUE,151
+NM,Burglary,FALSE,2546
+NM,Burglary,TRUE,6004
+NM,Homicide,TRUE,174
+NM,Larceny,FALSE,16823
+NM,Larceny,TRUE,15968
+NM,Motor vehicle theft,FALSE,489
+NM,Motor vehicle theft,TRUE,5759
+NM,Rape,TRUE,1021
+NM,Robbery,FALSE,261
+NM,Robbery,TRUE,1146
+NY,Aggravated assault,TRUE,45189
+NY,Arson,FALSE,468
+NY,Arson,TRUE,709
+NY,Burglary,FALSE,8518
+NY,Burglary,TRUE,13335
+NY,Homicide,TRUE,420
+NY,Larceny,FALSE,95475
+NY,Larceny,TRUE,134956
+NY,Motor vehicle theft,FALSE,1532
+NY,Motor vehicle theft,TRUE,20075
+NY,Rape,TRUE,4544
+NY,Robbery,FALSE,1871
+NY,Robbery,TRUE,18651
+NC,Aggravated assault,TRUE,24947
+NC,Arson,FALSE,448
+NC,Arson,TRUE,875
+NC,Burglary,FALSE,9047
+NC,Burglary,TRUE,22409
+NC,Homicide,TRUE,625
+NC,Larceny,FALSE,57566
+NC,Larceny,TRUE,87437
+NC,Motor vehicle theft,FALSE,1763
+NC,Motor vehicle theft,TRUE,17739
+NC,Rape,TRUE,2561
+NC,Robbery,FALSE,907
+NC,Robbery,TRUE,4459
+ND,Aggravated assault,TRUE,901
+ND,Arson,FALSE,11
+ND,Arson,TRUE,54
+ND,Burglary,FALSE,309
+ND,Burglary,TRUE,1329
+ND,Homicide,TRUE,9
+ND,Larceny,FALSE,3214
+ND,Larceny,TRUE,3919
+ND,Motor vehicle theft,FALSE,83
+ND,Motor vehicle theft,TRUE,776
+ND,Rape,TRUE,258
+ND,Robbery,FALSE,17
+ND,Robbery,TRUE,149
+OH,Aggravated assault,TRUE,20826
+OH,Arson,FALSE,313
+OH,Arson,TRUE,590
+OH,Burglary,FALSE,4788
+OH,Burglary,TRUE,18150
+OH,Homicide,TRUE,507
+OH,Larceny,FALSE,45855
+OH,Larceny,TRUE,74982
+OH,Motor vehicle theft,FALSE,1942
+OH,Motor vehicle theft,TRUE,18641
+OH,Rape,TRUE,4854
+OH,Robbery,FALSE,768
+OH,Robbery,TRUE,4776
+OK,Aggravated assault,TRUE,12660
+OK,Arson,FALSE,166
+OK,Arson,TRUE,466
+OK,Burglary,FALSE,3230
+OK,Burglary,TRUE,12729
+OK,Homicide,TRUE,199
+OK,Larceny,FALSE,22109
+OK,Larceny,TRUE,31770
+OK,Motor vehicle theft,FALSE,618
+OK,Motor vehicle theft,TRUE,6984
+OK,Rape,TRUE,2414
+OK,Robbery,FALSE,146
+OK,Robbery,TRUE,1488
+OR,Aggravated assault,TRUE,9097
+OR,Arson,FALSE,684
+OR,Arson,TRUE,554
+OR,Burglary,FALSE,3501
+OR,Burglary,TRUE,7914
+OR,Homicide,TRUE,120
+OR,Larceny,FALSE,33720
+OR,Larceny,TRUE,38925
+OR,Motor vehicle theft,FALSE,853
+OR,Motor vehicle theft,TRUE,8112
+OR,Rape,TRUE,1593
+OR,Robbery,FALSE,796
+OR,Robbery,TRUE,2210
+PA,Aggravated assault,TRUE,13503
+PA,Arson,FALSE,349
+PA,Arson,TRUE,797
+PA,Burglary,FALSE,2293
+PA,Burglary,TRUE,8383
+PA,Homicide,TRUE,417
+PA,Larceny,FALSE,38503
+PA,Larceny,TRUE,49432
+PA,Motor vehicle theft,FALSE,1251
+PA,Motor vehicle theft,TRUE,18296
+PA,Rape,TRUE,2535
+PA,Robbery,FALSE,584
+PA,Robbery,TRUE,4980
+RI,Aggravated assault,TRUE,1017
+RI,Arson,FALSE,42
+RI,Arson,TRUE,58
+RI,Burglary,FALSE,179
+RI,Burglary,TRUE,827
+RI,Homicide,TRUE,19
+RI,Larceny,FALSE,2664
+RI,Larceny,TRUE,5323
+RI,Motor vehicle theft,FALSE,170
+RI,Motor vehicle theft,TRUE,931
+RI,Rape,TRUE,350
+RI,Robbery,FALSE,15
+RI,Robbery,TRUE,221
+SC,Aggravated assault,TRUE,16197
+SC,Arson,FALSE,143
+SC,Arson,TRUE,385
+SC,Burglary,FALSE,2991
+SC,Burglary,TRUE,10385
+SC,Homicide,TRUE,337
+SC,Larceny,FALSE,26001
+SC,Larceny,TRUE,45725
+SC,Motor vehicle theft,FALSE,788
+SC,Motor vehicle theft,TRUE,7283
+SC,Rape,TRUE,1668
+SC,Robbery,FALSE,183
+SC,Robbery,TRUE,1693
+SD,Aggravated assault,TRUE,2091
+SD,Arson,FALSE,28
+SD,Arson,TRUE,37
+SD,Burglary,FALSE,236
+SD,Burglary,TRUE,1096
+SD,Homicide,TRUE,25
+SD,Larceny,FALSE,4692
+SD,Larceny,TRUE,5187
+SD,Motor vehicle theft,FALSE,105
+SD,Motor vehicle theft,TRUE,1029
+SD,Rape,TRUE,394
+SD,Robbery,FALSE,20
+SD,Robbery,TRUE,161
+TN,Aggravated assault,TRUE,29971
+TN,Arson,FALSE,227
+TN,Arson,TRUE,623
+TN,Burglary,FALSE,4200
+TN,Burglary,TRUE,12473
+TN,Homicide,TRUE,468
+TN,Larceny,FALSE,37796
+TN,Larceny,TRUE,57983
+TN,Motor vehicle theft,FALSE,1136
+TN,Motor vehicle theft,TRUE,15160
+TN,Rape,TRUE,2556
+TN,Robbery,FALSE,337
+TN,Robbery,TRUE,3653
+TX,Aggravated assault,TRUE,75927
+TX,Arson,FALSE,1135
+TX,Arson,TRUE,1510
+TX,Burglary,FALSE,22789
+TX,Burglary,TRUE,61972
+TX,Homicide,TRUE,1443
+TX,Larceny,FALSE,146777
+TX,Larceny,TRUE,302628
+TX,Motor vehicle theft,FALSE,5901
+TX,Motor vehicle theft,TRUE,71366
+TX,Rape,TRUE,14846
+TX,Robbery,FALSE,3243
+TX,Robbery,TRUE,18987
+UT,Aggravated assault,TRUE,4542
+UT,Arson,FALSE,155
+UT,Arson,TRUE,149
+UT,Burglary,FALSE,1060
+UT,Burglary,TRUE,3596
+UT,Homicide,TRUE,78
+UT,Larceny,FALSE,15911
+UT,Larceny,TRUE,22404
+UT,Motor vehicle theft,FALSE,381
+UT,Motor vehicle theft,TRUE,2611
+UT,Rape,TRUE,2045
+UT,Robbery,FALSE,139
+UT,Robbery,TRUE,882
+VT,Aggravated assault,TRUE,1043
+VT,Arson,FALSE,28
+VT,Arson,TRUE,15
+VT,Burglary,FALSE,192
+VT,Burglary,TRUE,438
+VT,Homicide,TRUE,10
+VT,Larceny,FALSE,3899
+VT,Larceny,TRUE,4335
+VT,Motor vehicle theft,FALSE,32
+VT,Motor vehicle theft,TRUE,244
+VT,Rape,TRUE,213
+VT,Robbery,FALSE,12
+VT,Robbery,TRUE,68
+VA,Aggravated assault,TRUE,12333
+VA,Arson,FALSE,211
+VA,Arson,TRUE,298
+VA,Burglary,FALSE,2146
+VA,Burglary,TRUE,6178
+VA,Homicide,TRUE,350
+VA,Larceny,FALSE,41951
+VA,Larceny,TRUE,51511
+VA,Motor vehicle theft,FALSE,833
+VA,Motor vehicle theft,TRUE,7777
+VA,Rape,TRUE,1911
+VA,Robbery,FALSE,564
+VA,Robbery,TRUE,2563
+WA,Aggravated assault,TRUE,14951
+WA,Arson,FALSE,502
+WA,Arson,TRUE,545
+WA,Burglary,FALSE,9479
+WA,Burglary,TRUE,18721
+WA,Homicide,TRUE,219
+WA,Larceny,FALSE,41979
+WA,Larceny,TRUE,75500
+WA,Motor vehicle theft,FALSE,1474
+WA,Motor vehicle theft,TRUE,16905
+WA,Rape,TRUE,2882
+WA,Robbery,FALSE,1165
+WA,Robbery,TRUE,4502
+WV,Aggravated assault,TRUE,2435
+WV,Arson,FALSE,25
+WV,Arson,TRUE,88
+WV,Burglary,FALSE,375
+WV,Burglary,TRUE,1677
+WV,Homicide,TRUE,59
+WV,Larceny,FALSE,5962
+WV,Larceny,TRUE,5563
+WV,Motor vehicle theft,FALSE,90
+WV,Motor vehicle theft,TRUE,839
+WV,Rape,TRUE,787
+WV,Robbery,FALSE,16
+WV,Robbery,TRUE,119
+WI,Aggravated assault,TRUE,10172
+WI,Arson,FALSE,124
+WI,Arson,TRUE,268
+WI,Burglary,FALSE,1321
+WI,Burglary,TRUE,5143
+WI,Homicide,TRUE,232
+WI,Larceny,FALSE,22667
+WI,Larceny,TRUE,24329
+WI,Motor vehicle theft,FALSE,639
+WI,Motor vehicle theft,TRUE,6860
+WI,Rape,TRUE,1810
+WI,Robbery,FALSE,197
+WI,Robbery,TRUE,2051
+WY,Aggravated assault,TRUE,700
+WY,Arson,FALSE,18
+WY,Arson,TRUE,19
+WY,Burglary,FALSE,179
+WY,Burglary,TRUE,694
+WY,Homicide,TRUE,15
+WY,Larceny,FALSE,2367
+WY,Larceny,TRUE,2522
+WY,Motor vehicle theft,FALSE,60
+WY,Motor vehicle theft,TRUE,371
+WY,Rape,TRUE,220
+WY,Robbery,FALSE,10
+WY,Robbery,TRUE,56
+DC,Aggravated assault,TRUE,2929
+DC,Arson,FALSE,3
+DC,Burglary,FALSE,657
+DC,Burglary,TRUE,920
+DC,Homicide,TRUE,116
+DC,Larceny,FALSE,5402
+DC,Larceny,TRUE,11640
+DC,Motor vehicle theft,FALSE,164
+DC,Motor vehicle theft,TRUE,4634
+DC,Rape,TRUE,164
+DC,Robbery,FALSE,293
+DC,Robbery,TRUE,2661
