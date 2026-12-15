@@ -65,6 +65,7 @@ quarto::quarto_render("index-agency-level-analysis.qmd",
 ## Handout charts page
 
 - `handout-charts.qmd` (`HANDOUT` in 02) has interactive versions of the Crime Without Consequence handout's charts, pages 1–5, national only, with no text beyond chart titles and the table note.
+- The page saves each visual as a self-contained widget, `chart-1.html` to `chart-8.html` in page order, in `exports/html_widgets/`. `R/02-render-site.R` copies them back from the page's render copy. Commit them after they change.
 - Page 1 reuses `backlog_charts()` with handout titles. Pages 2–5 read the handout's CSVs through `analysis/crime_wo_conseq/helpers.R`, so they match the printed handout. Page 5 pools the same national series by 5-year period, as page 3 does, with the same footnote.
 - Map classes come from `solved_share_class()` and `unsolved_share_class()`. The solved map bins the rounded percent it prints. The unsolved map splits at exactly half.
 
