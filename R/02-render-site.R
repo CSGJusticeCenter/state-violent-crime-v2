@@ -17,6 +17,9 @@ agency_qmd <- "index-agency-level-analysis.qmd"
 handout_qmd <- "handout-charts.qmd"
 nibrs_qmd <- "analysis/nibrs_solve_rate/nibrs-solve-rate-explore.qmd"
 
+# the handout page saves each chart as a self-contained widget here
+widget_dir <- "exports/html_widgets"
+
 state_pages <- c(state.abb, "DC")
 all_pages <- c("US", "AGENCY", "HANDOUT", "NIBRS", state_pages, paste0("BACKLOG-", state_pages))
 pages <- unique(toupper(commandArgs(trailingOnly = TRUE)))
@@ -165,6 +168,14 @@ render_pages <- function(pages) {
         }
 
         stop(job$page, " page failed to render ", max_attempts, " times", call. = FALSE)
+      }
+
+      # the widgets are saved in the page's slot; other slots hold old copies
+      if (job$page == "HANDOUT") {
+        widgets <- list.files(file.path(job$slot, widget_dir), pattern = "^chart-.*\\.html$", full.names = TRUE)
+        if (length(widgets) == 0) stop("HANDOUT saved no widgets in ", widget_dir, call. = FALSE)
+        dir.create(widget_dir, recursive = TRUE, showWarnings = FALSE)
+        file.copy(widgets, widget_dir, overwrite = TRUE)
       }
 
       secs <- as.numeric(difftime(Sys.time(), job$start, units = "secs"))

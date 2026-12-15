@@ -25,6 +25,7 @@ netlify login
 1. `R/01-prep-agency-county-data.R` builds the county map, agency tables and state reporting coverage in `data/` from the CDE agency file in `Public_Data_Library`. It also writes the clearance screen (`data/clearance_screen.rds`) and New York's repaired 2022 clearance rates (`data/clearance_repairs.rds`), and prints the state-years the screen flags. Rerun when that file refreshes. State pages stop rendering when the agency year differs from the latest year in the state estimates.
 2. `R/02-render-site.R` empties `_site/`, renders the 51 state pages, the 51 backlog pages, the national page and the agency-level page four at a time, then copies `styles.css`, `img/` and `fonts/` into `_site/`. It prints each page's render time. A page that fails is retried once, and a second failure stops the script. Each failure prints the exit status, the last knitr chunk reached and Quarto's output.
    - `Rscript R/02-render-site.R NY US BACKLOG-NY` renders only the listed pages. Unknown page names stop the script before `_site/` is touched.
+   - The handout page saves its eight charts as self-contained widgets in `exports/html_widgets/` (`chart-1.html` to `chart-8.html`). The script copies them back from the render copy. Commit them when they change.
    - Set `n_parallel <- 1` at the top of the script to render one page at a time.
    - After rendering, it warns about NA, NaN or Inf in page text and in `alt`, `title` and `aria-label` attributes. Chart and table contents are not checked, because widget data holds many legitimate NA values.
 
