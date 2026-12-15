@@ -16,4 +16,5 @@
 *.stackdump
 
 /_site/
+/.deploy-password
 /libs/

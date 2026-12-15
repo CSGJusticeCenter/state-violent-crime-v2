@@ -2,15 +2,25 @@
 ## with no argument: on main this updates the live site and deletes previews of
 ## branches that no longer exist on github; on any other branch it makes a preview
 ## with a target named in extra_sites, e.g. Rscript R/03-deploy-site.R update-2026,
-## it replaces that site from any branch and deletes nothing
+## it replaces that site from any branch and deletes nothing, leaving out the
+## pages its drop pattern matches and putting a password on its protect paths
 
 netlify_site <- "csg-state-violent-crime"
 netlify_site_id <- "73896f77-5251-423c-9da5-c47f6603905f"
 
 # separate sites for updates the team reviews while the live site stays as is
-extra_sites <- c(
-  "update-2026" = "csg-state-violent-crime-update-2026"  # 75fb88b6-47c2-4754-97cb-d4622e337f56
+extra_sites <- list(
+  "update-2026" = list(
+    site = "csg-state-violent-crime-update-2026",  # 75fb88b6-47c2-4754-97cb-d4622e337f56
+    drop = "^state-backlog-viz-only-",
+    ### netlify also serves each page without .html
+    protect = c("/index-agency-level-analysis.html", "/index-agency-level-analysis",
+                "/analysis/nibrs_solve_rate/*")
+  )
 )
+
+# one line, user:password, for the protect paths; git-ignored
+deploy_password_file <- ".deploy-password"
 
 target <- commandArgs(trailingOnly = TRUE)
 if (length(target) > 1 || (length(target) == 1 && !target %in% names(extra_sites))) {
@@ -99,11 +109,30 @@ if (length(missing_pages) > 0) {
 branch <- system2("git", c("branch", "--show-current"), stdout = TRUE)
 commit <- system2("git", c("rev-parse", "--short", "HEAD"), stdout = TRUE)
 is_main <- identical(branch, "main") && length(target) == 0
-site <- if (length(target) == 1) extra_sites[[target]] else netlify_site
+site <- if (length(target) == 1) extra_sites[[target]]$site else netlify_site
+deploy_dir <- "_site"
+
+# a copy of _site without the dropped pages, with a _headers file that netlify
+# reads and doesn't serve
+if (length(target) == 1) {
+  spec <- extra_sites[[target]]
+  if (!file.exists(deploy_password_file)) {
+    stop("Put user:password on one line in ", deploy_password_file, " before deploying ", target)
+  }
+  login <- trimws(readLines(deploy_password_file, n = 1, warn = FALSE))
+  if (!grepl("^[^:]+:.+$", login)) stop(deploy_password_file, " must hold user:password")
+
+  deploy_dir <- file.path(tempdir(), "site")
+  unlink(deploy_dir, recursive = TRUE)
+  dir.create(deploy_dir)
+  file.copy(list.files("_site", full.names = TRUE), deploy_dir, recursive = TRUE)
+  file.remove(list.files(deploy_dir, pattern = spec$drop, full.names = TRUE))
+  writeLines(paste0(spec$protect, "\n  Basic-Auth: ", login), file.path(deploy_dir, "_headers"))
+}
 
 deploy_args <- c(
   "deploy",
-  "--dir=_site",
+  paste0("--dir=", deploy_dir),
   "--no-build",
   paste0("--site=", site),
   paste0("--message=\"", branch, " ", commit, "\"")

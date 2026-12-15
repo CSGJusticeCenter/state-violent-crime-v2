@@ -4,9 +4,9 @@ Quarto site with one page per state plus DC (`state-viol-crime.qmd`), a backlog-
 
 Live site: https://csg-state-violent-crime.netlify.app/
 
-2026 update: https://csg-state-violent-crime-update-2026.netlify.app/, a separate Netlify site for the team, published from `main` while the live site stays as it was.
+2026 update: https://csg-state-violent-crime-update-2026.netlify.app/, a separate Netlify site for the team, published from `main` while the live site stays as it was. It has no backlog-only pages. The agency-level and NIBRS pages ask for a password; ask the team for it.
 
-Neither site has a password, so anyone with a link can open it.
+The rest of both sites has no password, so anyone with a link can open it.
 
 ### Setup
 
@@ -38,9 +38,9 @@ Pushing to GitHub does not update the site. Netlify builds are stopped, and `_si
 |---|---|
 | `Rscript R/03-deploy-site.R` on `main` | Live site, then deletes previews of branches no longer on GitHub |
 | `Rscript R/03-deploy-site.R` on any other branch | Preview at `<branch>--csg-state-violent-crime.netlify.app` |
-| `Rscript R/03-deploy-site.R update-2026` on any branch | https://csg-state-violent-crime-update-2026.netlify.app, deleting nothing |
+| `Rscript R/03-deploy-site.R update-2026` on any branch | https://csg-state-violent-crime-update-2026.netlify.app, deleting nothing. Needs `.deploy-password` (see below) |
 
-Add a site to `extra_sites` in the script to publish another update without replacing the live site.
+Add a site to `extra_sites` in the script to publish another update without replacing the live site. Its `drop` pattern names pages to leave out, and its `protect` paths ask for the login in `.deploy-password`, a git-ignored file in the project root that holds `user:password` on one line. The script adds a Netlify `_headers` file to a copy of `_site/`, so the login never reaches GitHub.
 
 Workflow for an update:
 
