@@ -2,15 +2,23 @@
 title: "Solve rates by victim–offender relationship and victim demographics, NIBRS 2025"
 format:
   html:
+    # flatly as is: skip the site stylesheet, font and link color from _quarto.yaml
+    theme: flatly
+    css: []
+    mainfont: Lato
+    linkcolor: "#18BC9C"
     embed-resources: true
     toc: true
     toc-depth: 2
+    toc-location: left
 execute:
   echo: false
   warning: false
   message: false
 fig-width: 10
 fig-height: 5.6
+# with the contents on the left, charts can widen into the empty right margin
+fig-column: page-right
 ---
 
 <!--
@@ -43,6 +51,9 @@ library(scales)
 source("R/page-data.R")
 source("analysis/marshall_requests/helpers.R")
 source("analysis/nibrs_solve_rate/helpers.R")
+
+### ragg draws smoother text than the default windows device
+knitr::opts_chunk$set(dev = "ragg_png")
 
 save_nibrs <- \(plot, name, ...) save_slide(plot, name, ..., dir = nibrs_png_dir)
 nibrs_source <- paste0("FBI National Incident-Based Reporting System (NIBRS), ", nibrs_year, ".")
