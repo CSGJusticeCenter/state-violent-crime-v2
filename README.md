@@ -6,7 +6,9 @@ Live site: https://csg-state-violent-crime.netlify.app/
 
 2026 update: https://csg-state-violent-crime-update-2026.netlify.app/, a separate Netlify site for the team, published from `main` while the live site stays as it was. It has no backlog-only pages. The agency-level and NIBRS pages ask for a password; ask the team for it.
 
-The rest of both sites has no password, so anyone with a link can open it.
+Drafts: https://csg-state-violent-crime-exploration.netlify.app/, a separate Netlify site published from the `solve-rate-data-exploration` branch, with the unfinished agency-level and NIBRS pages. The whole site asks for a password, with no username; ask the team for it.
+
+The rest of the live and 2026 update sites has no password, so anyone with a link can open it.
 
 ### Setup
 
@@ -39,6 +41,7 @@ Pushing to GitHub does not update the site. Netlify builds are stopped, and `_si
 |---|---|
 | `Rscript R/03-deploy-site.R` on `main` | Live site, then deletes previews of branches no longer on GitHub |
 | `Rscript R/03-deploy-site.R` on any other branch | Preview at `<branch>--csg-state-violent-crime.netlify.app` |
+| `Rscript R/03-deploy-site.R exploration` on any branch | https://csg-state-violent-crime-exploration.netlify.app, deleting nothing. Netlify's site password must be on |
 | `Rscript R/03-deploy-site.R update-2026` on any branch | https://csg-state-violent-crime-update-2026.netlify.app, deleting nothing. Needs `.deploy-password` (see below) |
 
 Add a site to `extra_sites` in the script to publish another update without replacing the live site. Its `drop` pattern names pages to leave out, and its `protect` paths ask for the login in `.deploy-password`, a git-ignored file in the project root that holds `user:password` on one line. The script adds a Netlify `_headers` file to a copy of `_site/`, so the login never reaches GitHub.
