@@ -1,12 +1,12 @@
 ## State violent crime interactive pages
 
-Quarto site with one page per state plus DC (`state-viol-crime.qmd`), a backlog-charts-only page per state plus DC (`state-backlog-viz-only.qmd`) , a national page (`index.qmd`), an agency-level page comparing big-city police departments (`index-agency-level-analysis.qmd`), interactive versions of the Crime Without Consequence handout's charts (`handout-charts.qmd`) and a NIBRS page on solve rates by victim–offender relationship (`analysis/nibrs_solve_rate/nibrs-solve-rate-explore.qmd`). The agency-level and NIBRS pages aren't final, so they're rendered and published only from the `solve-rate-data-exploration` branch. Pages render to `_site/`, which is uploaded to Netlify from a local machine. `_site/` is not committed.
+Quarto site with one page per state plus DC (`state-viol-crime.qmd`), a backlog-charts-only page per state plus DC (`state-backlog-viz-only.qmd`) , a national page (`index.qmd`), an agency-level page comparing big-city police departments (`index-agency-level-analysis.qmd`), interactive versions of the Crime Without Consequence handout's charts (`handout-charts.qmd`) and a NIBRS page on solve rates by victim–offender relationship (`analysis/nibrs_solve_rate/nibrs-solve-rate-explore.qmd`). Pages render to `_site/`, which is uploaded to Netlify from a local machine. `_site/` is not committed.
 
 Live site: https://csg-state-violent-crime.netlify.app/
 
-2026 update: https://csg-state-violent-crime-update-2026.netlify.app/, a separate Netlify site for the team, published from `main` while the live site stays as it was. It has no backlog-only pages.
+2026 update: https://csg-state-violent-crime-update-2026.netlify.app/, a separate Netlify site for the team, published from `main` while the live site stays as it was. It has no backlog-only pages. The agency-level and NIBRS pages ask for a password; ask the team for it.
 
-Neither site has a password, so anyone with a link can open it.
+The rest of both sites has no password, so anyone with a link can open it.
 
 ### Setup
 
@@ -23,7 +23,7 @@ netlify login
 ### Build
 
 1. `R/01-prep-agency-county-data.R` builds the county map, agency tables and state reporting coverage in `data/` from the CDE agency file in `Public_Data_Library`. It also writes the clearance screen (`data/clearance_screen.rds`) and New York's repaired 2022 clearance rates (`data/clearance_repairs.rds`), and prints the state-years the screen flags. Rerun when that file refreshes. State pages stop rendering when the agency year differs from the latest year in the state estimates.
-2. `R/02-render-site.R` empties `_site/`, renders the 51 state pages, the 51 backlog pages, the national page and the handout charts page four at a time, then copies `styles.css`, `img/` and `fonts/` into `_site/`. It prints each page's render time. A page that fails is retried once, and a second failure stops the script. Each failure prints the exit status, the last knitr chunk reached and Quarto's output.
+2. `R/02-render-site.R` empties `_site/`, renders the 51 state pages, the 51 backlog pages, the national page and the agency-level page four at a time, then copies `styles.css`, `img/` and `fonts/` into `_site/`. It prints each page's render time. A page that fails is retried once, and a second failure stops the script. Each failure prints the exit status, the last knitr chunk reached and Quarto's output.
    - `Rscript R/02-render-site.R NY US BACKLOG-NY` renders only the listed pages. Unknown page names stop the script before `_site/` is touched.
    - The handout page saves its eight charts as self-contained widgets in `exports/html_widgets/` (`chart-1.html` to `chart-8.html`). The script copies them back from the render copy. Commit them when they change.
    - Set `n_parallel <- 1` at the top of the script to render one page at a time.
@@ -39,9 +39,9 @@ Pushing to GitHub does not update the site. Netlify builds are stopped, and `_si
 |---|---|
 | `Rscript R/03-deploy-site.R` on `main` | Live site, then deletes previews of branches no longer on GitHub |
 | `Rscript R/03-deploy-site.R` on any other branch | Preview at `<branch>--csg-state-violent-crime.netlify.app` |
-| `Rscript R/03-deploy-site.R update-2026` on any branch | https://csg-state-violent-crime-update-2026.netlify.app, deleting nothing |
+| `Rscript R/03-deploy-site.R update-2026` on any branch | https://csg-state-violent-crime-update-2026.netlify.app, deleting nothing. Needs `.deploy-password` (see below) |
 
-Add a site to `extra_sites` in the script to publish another update without replacing the live site. Its `drop` pattern names pages to leave out.
+Add a site to `extra_sites` in the script to publish another update without replacing the live site. Its `drop` pattern names pages to leave out, and its `protect` paths ask for the login in `.deploy-password`, a git-ignored file in the project root that holds `user:password` on one line. The script adds a Netlify `_headers` file to a copy of `_site/`, so the login never reaches GitHub.
 
 Workflow for an update:
 

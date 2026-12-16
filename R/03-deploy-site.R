@@ -3,7 +3,7 @@
 ## branches that no longer exist on github; on any other branch it makes a preview
 ## with a target named in extra_sites, e.g. Rscript R/03-deploy-site.R update-2026,
 ## it replaces that site from any branch and deletes nothing, leaving out the
-## pages its drop pattern matches
+## pages its drop pattern matches and putting a password on its protect paths
 
 netlify_site <- "csg-state-violent-crime"
 netlify_site_id <- "73896f77-5251-423c-9da5-c47f6603905f"
@@ -12,9 +12,15 @@ netlify_site_id <- "73896f77-5251-423c-9da5-c47f6603905f"
 extra_sites <- list(
   "update-2026" = list(
     site = "csg-state-violent-crime-update-2026",  # 75fb88b6-47c2-4754-97cb-d4622e337f56
-    drop = "^state-backlog-viz-only-"
+    drop = "^state-backlog-viz-only-",
+    ### netlify also serves each page without .html
+    protect = c("/index-agency-level-analysis.html", "/index-agency-level-analysis",
+                "/analysis/nibrs_solve_rate/*")
   )
 )
+
+# one line, user:password, for the protect paths; git-ignored
+deploy_password_file <- ".deploy-password"
 
 target <- commandArgs(trailingOnly = TRUE)
 if (length(target) > 1 || (length(target) == 1 && !target %in% names(extra_sites))) {
@@ -77,14 +83,16 @@ delete_stale_previews <- function() {
 }
 
 # netlify replaces the whole site on each deploy, so a missing page would go
-# offline. stop unless the US page, the handout charts page and every state page
-# of each type are present.
+# offline. stop unless the US page, the agency-level page, the handout charts
+# page, the nibrs relationship page and every state page of each type are present.
 page_prefixes <- c("state-viol-crime", "state-backlog-viz-only")
 abbs <- tolower(c(state.abb, "DC"))
 
 expected_pages <- c(
   "index.html",
+  "index-agency-level-analysis.html",
   "handout-charts.html",
+  "analysis/nibrs_solve_rate/nibrs-solve-rate-explore.html",
   unlist(lapply(page_prefixes, \(p) paste0(p, "-", abbs, ".html")))
 )
 
@@ -104,14 +112,22 @@ is_main <- identical(branch, "main") && length(target) == 0
 site <- if (length(target) == 1) extra_sites[[target]]$site else netlify_site
 deploy_dir <- "_site"
 
-# a copy of _site without the dropped pages
+# a copy of _site without the dropped pages, with a _headers file that netlify
+# reads and doesn't serve
 if (length(target) == 1) {
   spec <- extra_sites[[target]]
+  if (!file.exists(deploy_password_file)) {
+    stop("Put user:password on one line in ", deploy_password_file, " before deploying ", target)
+  }
+  login <- trimws(readLines(deploy_password_file, n = 1, warn = FALSE))
+  if (!grepl("^[^:]+:.+$", login)) stop(deploy_password_file, " must hold user:password")
+
   deploy_dir <- file.path(tempdir(), "site")
   unlink(deploy_dir, recursive = TRUE)
   dir.create(deploy_dir)
   file.copy(list.files("_site", full.names = TRUE), deploy_dir, recursive = TRUE)
   file.remove(list.files(deploy_dir, pattern = spec$drop, full.names = TRUE))
+  writeLines(paste0(spec$protect, "\n  Basic-Auth: ", login), file.path(deploy_dir, "_headers"))
 }
 
 deploy_args <- c(
