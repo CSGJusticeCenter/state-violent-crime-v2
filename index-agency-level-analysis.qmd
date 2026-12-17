@@ -1,6 +1,24 @@
 ---
 pagetitle: "Solved violent crime in major cities"
+format:
+  html:
+    # flatly, as on the NIBRS page; styles.css stays for the pills, notes and tables
+    theme: flatly
+    mainfont: Lato
+    linkcolor: "#18BC9C"
+    toc: true
+    toc-depth: 2
+    toc-location: left
 ---
+
+```{=html}
+<style>
+/* flatly link color for tabs and contents, in place of the site blue */
+.nav-link { color: #18BC9C; }
+/* flatly pads tabs widely, which wraps the five offense tabs onto two lines */
+.panel-tabset .nav-tabs .nav-link { padding: 0.5rem 1rem; }
+</style>
+```
 
 ```{r}
 library(tidyverse)
@@ -58,7 +76,8 @@ city_rows <- city_rows |>
 n_cities <- nrow(city_rows)
 ```
 
-# Solved violent crime in major cities, `r agency_year`
+<!-- a raw heading, so the contents list starts with the sections under it -->
+<h1>Solved violent crime in major cities, `r agency_year`</h1>
 
 ```{r}
 ### U.S. solve rate and crime rate per 100k for an offense, or for all violent
