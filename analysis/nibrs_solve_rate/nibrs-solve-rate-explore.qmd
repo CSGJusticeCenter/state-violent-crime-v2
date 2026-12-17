@@ -355,7 +355,7 @@ unknown <- solve_victims |>
   mutate(offense = fct_rev(offense))
 
 unknown_chart <- ggplot(unknown, aes(value, offense)) +
-  geom_col(width = 0.6, fill = site_colors[["gray_mid"]]) +
+  geom_col(width = 0.6, fill = site_colors[["blue"]]) +
   slide_text(aes(label = pct(value)), hjust = -0.15, size = 3.4, fontface = "bold", color = site_colors[["text"]]) +
   facet_wrap(~measure) +
   scale_x_continuous(labels = percent, limits = c(0, 1.1), breaks = c(0, 0.5, 1), expand = expansion(0)) +
@@ -491,7 +491,7 @@ us_unknown <- with(filter(victims, offense == state_offense),
                    sum(n_victims[relationship %in% c("Unknown", "Not recorded")]) / sum(n_victims))
 
 state_unknown_chart <- ggplot(state_unknown, aes(share, state_name)) +
-  geom_col(width = 0.65, fill = site_colors[["gray_mid"]]) +
+  geom_col(width = 0.65, fill = site_colors[["blue"]]) +
   geom_vline(xintercept = us_unknown, color = site_colors[["text"]], linetype = "22") +
   slide_text(aes(label = pct(share)), hjust = -0.2, size = 2.8, color = site_colors[["text"]]) +
   scale_x_continuous(labels = percent, limits = c(0, NA), expand = expansion(mult = c(0, 0.08))) +
