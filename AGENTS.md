@@ -72,7 +72,7 @@ quarto::quarto_render("index-agency-level-analysis.qmd",
 ## NIBRS relationship page
 
 - `analysis/nibrs_solve_rate/nibrs-solve-rate-explore.qmd` (`NIBRS` in 02) renders to `_site/analysis/nibrs_solve_rate/`. It reads the CSVs that `analysis/nibrs_solve_rate/01-prep-nibrs-relationship.R` writes to `analysis/nibrs_solve_rate/data/`.
-- The victim demographics sections read `nibrs_victim_demographics_2025.csv` (agency level) and `nibrs_offender_race_2025.csv` (state level), from the same script. Race and ethnicity groups come from `race_eth_group()` in `analysis/nibrs_solve_rate/helpers.R`: Hispanic people of any race, then everyone else by race. Offender race is only described, never given as a solve rate, because it is mostly missing in unsolved cases.
+- The victim demographics sections read `nibrs_victim_demographics_2025.csv` (agency level), from the same script. Race and ethnicity groups come from `race_eth_group()` in `analysis/nibrs_solve_rate/helpers.R`: Hispanic people of any race, then everyone else by race. The script also writes `nibrs_offender_race_2025.csv`, which the page no longer uses.
 - The "Modeled gaps" section reads the CSVs that `analysis/nibrs_solve_rate/02-fit-solve-models.R` writes (fixest linear probability models with agency fixed effects). 02 reads the git-ignored victim-level `nibrs_model_victims_2025.rds` from 01, so run 01 before 02 on a fresh checkout, or copy the saved file from SharePoint `Crime_Crisis_Unsolved_Crime/nibrs_solve_rate/`. The page doesn't load fixest.
 
 ## Table rules

@@ -34,8 +34,8 @@ how to use this file
 
 Are crimes solved more often when the victim knows the offender, and do solve rates differ by
 the victim's race, ethnicity and sex? This exploration uses the FBI's 2025 incident-level NIBRS
-files, which record each victim's demographics and how they were related to each offender. Each
-part starts with the nation and then looks at how states differ.
+files, which record each victim's demographics and how they were related to each offender. The
+relationship part starts with the nation and then looks at how states differ.
 
 ```{r}
 #| label: setup
@@ -107,8 +107,7 @@ low_cover <- filter(coverage, nibrs_file, coverage < 0.5)
 
 - **Source:** each state's 2025 NIBRS incident file from the FBI Crime Data Explorer, read by
   `01-prep-nibrs-relationship.R` into `data/nibrs_relationship_2025.csv` and, for the
-  demographic sections, `data/nibrs_victim_demographics_2025.csv` and
-  `data/nibrs_offender_race_2025.csv`.
+  demographic sections, `data/nibrs_victim_demographics_2025.csv`.
 - **Agencies:** those reporting all 12 months of 2025, which serve `r pct(us_covered / us_pop)` of
   the U.S. population (`r fmt_n(us_covered)` of `r fmt_n(us_pop)`). National figures pool these
   agencies. They are not national estimates.
@@ -136,8 +135,7 @@ person_share <- victim_types |>
   arrange(offense)
 ```
 
-**Victims who are people**, as a share of all index crime victims (the rest are businesses,
-governments and the like, with no relationship):
+**Victims who are people**, as a share of all index crime victims (the rest are businesses, etc.):
 `r paste0(person_share$offense, " ", pct(person_share$share), collapse = "; ")`.
 
 ## Who victims knew
@@ -519,7 +517,6 @@ state_unknown_chart
 ```{r}
 #| label: demo-data
 min_group_victims <- 100
-eth_min_share <- 0.9
 
 race_colors <- c(
   Hispanic = site_colors[["dark_teal"]],
@@ -544,10 +541,6 @@ demo <- read_csv(demographics_path, show_col_types = FALSE) |>
          victim_race_eth = factor(victim_race_eth, race_eth_levels),
          relationship_simple = factor(relationship_simple, relationship_simple_levels),
          crime_cat = factor(if_else(offense %in% violent_offenses, "Violent", "Property"), c("Violent", "Property")))
-offender_race <- read_csv(offender_race_path, show_col_types = FALSE) |>
-  mutate(offense = factor(offense, index_offenses),
-         victim_race_eth = factor(victim_race_eth, race_eth_levels),
-         offender_race_eth = factor(offender_race_eth, offender_race_levels))
 demo_solve <- filter(demo, !state_abbr %in% excluded_abbr)
 solve_states_note <- paste0("Agencies reporting all 12 months to NIBRS, leaving out ",
                             knitr::combine_words(states_to_exclude_from_solved_rate_viz), ".")
@@ -874,21 +867,6 @@ rel_adjusted_chart
 
 ## Modeled gaps
 
-### Why use a model
-
-The raw solve rates above compare all Black victims with all White victims, but those two groups
-differ in more than race. They live in different places, so different police departments handle
-their cases, and those departments solve cases at very different rates. They are also hurt in
-different kinds of crimes. Cases involving guns, for example, are solved less often than cases
-involving knives or fists, and cases on the street less often than those in a home. A raw gap
-mixes all of these differences together.
-
-A model pulls them apart. It compares victims who are alike in everything NIBRS measures,
-except race and ethnicity. It asks: among victims whose cases were handled by the same agency,
-who were the same sex and age, and whose cases involved the same kind of weapon, place and
-injury, how much more or less often were Black, Hispanic, Asian/Pacific Islander or American
-Indian/Alaska Native victims' cases solved than White victims'?
-
 ### How the model is built
 
 The model adds these traits one step at a time, so each chart shows how much of the gap each
@@ -1113,231 +1091,3 @@ cat("\nThe step 4 models cover ", fmt_n(sum(fit4$victims)), " victims: ",
     paste0(tolower(fit4$offense), " ", fmt_n(fit4$victims), " in ", fmt_n(fit4$agencies), " agencies", collapse = "; "),
     ".\n", sep = "")
 ```
-
-## Hispanic victims where ethnicity is reported
-
-```{r}
-#| label: us-hispanic-check
-#| fig-height: 4.6
-eth_agencies <- demo |>
-  summarize(eth_share = sum(n_ethnicity_known) / sum(n_victims), .by = ori) |>
-  filter(eth_share >= eth_min_share)
-eth_check <- bind_rows(
-  `All agencies` = solve_summary(filter(demo_solve, offense %in% violent_offenses), victim_race_eth),
-  `Agencies reporting ethnicity` = demo_solve |>
-    filter(offense %in% violent_offenses, ori %in% eth_agencies$ori) |>
-    solve_summary(victim_race_eth),
-  .id = "agencies"
-) |>
-  mutate(share = victims / sum(victims), .by = agencies) |>
-  filter(victim_race_eth %in% c("Hispanic", "White", "Black")) |>
-  mutate(race = fct_rev(fct_drop(victim_race_eth)))
-eth_agency_share <- demo |>
-  filter(!state_abbr %in% excluded_abbr) |>
-  summarize(share = sum(n_victims[ori %in% eth_agencies$ori]) / sum(n_victims))
-
-eth_chart <- ggplot(eth_check, aes(rate, race)) +
-  geom_line(aes(group = race), color = site_colors[["border"]], linewidth = 1.6) +
-  geom_point(aes(color = agencies), size = 3.2) +
-  scale_color_manual(values = c(`All agencies` = site_colors[["navy"]], `Agencies reporting ethnicity` = site_colors[["dark_teal"]]),
-                     name = NULL) +
-  scale_x_continuous(labels = percent, limits = c(0, 1), breaks = seq(0, 1, 0.25)) +
-  labs(
-    title = paste0("Violent Crime Solve Rates by Victim Race and Ethnicity, by Ethnicity Reporting, ", nibrs_year),
-    x = NULL, y = NULL,
-    caption = slide_caption(
-      paste0("Agencies reporting ethnicity are those that reported it for at least ", pct(eth_min_share),
-             " of victims; they handled ", pct(eth_agency_share$share), " of victims."),
-      "Violent crimes are homicide, rape, robbery and aggravated assault, pooled.",
-      solve_states_note, source = nibrs_source
-    )
-  ) +
-  theme_slide() +
-  theme(legend.position = "top", legend.justification = "left",
-        legend.text = element_text(size = 11, color = site_colors[["text"]]),
-        axis.text.y = element_text(color = site_colors[["text"]], size = 11),
-        panel.grid.major.y = element_line(color = site_colors[["grid"]], linewidth = 0.3),
-        axis.line.x = element_blank(), axis.ticks.x = element_blank())
-save_nibrs(eth_chart, "us-hispanic-check", height = 4.6)
-eth_chart
-```
-
-```{r}
-#| label: us-hispanic-check-key-numbers
-#| results: asis
-for (g in c("Hispanic", "White", "Black")) {
-  r <- filter(eth_check, victim_race_eth == g)
-  cat("- **", g, ":** ", pct(r$share[r$agencies == "All agencies"]), " of violent victims and ",
-      pct(r$rate[r$agencies == "All agencies"]), " solved in all agencies; ",
-      pct(r$share[r$agencies != "All agencies"]), " and ", pct(r$rate[r$agencies != "All agencies"]),
-      " in agencies reporting ethnicity.\n", sep = "")
-}
-```
-
-## Offender race and ethnicity (not solve rates)
-
-An offender's race is usually known only when someone saw the offender or the case was solved.
-So the charts below describe recorded offenders. They are not solve rates, and offender race
-can't explain solve rates, because it is missing mostly in the unsolved cases.
-
-```{r}
-#| label: us-offender-known
-#| fig-height: 5
-offender_known <- offender_race |>
-  filter(!state_abbr %in% excluded_abbr) |>
-  mutate(case = if_else(outcome == "not_cleared", "Not solved", "Solved")) |>
-  summarize(share = sum(n_victims[offender_race_eth != "Unknown"]) / sum(n_victims), .by = c(offense, case)) |>
-  mutate(offense = fct_rev(offense))
-known_colors <- c(Solved = site_colors[["navy"]], `Not solved` = site_colors[["gray_mid"]])
-
-offender_known_chart <- ggplot(offender_known, aes(share, offense, fill = case)) +
-  geom_col(position = position_dodge(width = 0.75), width = 0.7) +
-  slide_text(aes(label = pct(share), group = case), position = position_dodge(width = 0.75),
-             hjust = -0.15, size = 3, color = site_colors[["text"]]) +
-  scale_fill_manual(values = known_colors, breaks = names(known_colors), name = NULL) +
-  scale_x_continuous(labels = percent, limits = c(0, 1.1), breaks = c(0, 0.5, 1), expand = expansion(0)) +
-  labs(
-    title = paste0("Share of Victims Whose Offender's Race Was Recorded, Solved vs. Unsolved Cases, ", nibrs_year),
-    x = NULL, y = NULL,
-    caption = slide_caption(
-      "Recorded means at least one offender in the incident has a known race.",
-      solve_states_note, source = nibrs_source
-    )
-  ) +
-  theme_slide() +
-  theme(legend.position = "top", legend.justification = "left",
-        legend.text = element_text(size = 11, color = site_colors[["text"]]),
-        axis.text.y = element_text(color = site_colors[["text"]], size = 11),
-        panel.grid.major.y = element_blank(),
-        panel.grid.major.x = element_line(color = site_colors[["grid"]], linewidth = 0.3),
-        axis.line.x = element_blank(), axis.ticks.x = element_blank())
-save_nibrs(offender_known_chart, "us-offender-known", height = 5)
-offender_known_chart
-```
-
-```{r}
-#| label: us-victim-offender-race
-#| fig-height: 7.6
-### 2025 NIBRS files use no other or multiple race codes
-vo_races <- main_races
-victim_offender <- offender_race |>
-  filter(offense %in% violent_offenses, victim_race_eth %in% vo_races, offender_race_eth != "Unknown") |>
-  summarize(n = sum(n_victims), .by = c(offense, victim_race_eth, offender_race_eth)) |>
-  complete(offense, victim_race_eth, offender_race_eth, fill = list(n = 0)) |>
-  filter(offense %in% violent_offenses, victim_race_eth %in% vo_races, offender_race_eth != "Unknown") |>
-  mutate(share = n / sum(n), .by = c(offense, victim_race_eth)) |>
-  mutate(offense = fct_drop(offense),
-         victim = fct_rev(factor(short_race(victim_race_eth), short_race(vo_races))),
-         offender = factor(short_race(offender_race_eth), short_race(c(vo_races, mixed_label))))
-
-victim_offender_chart <- ggplot(victim_offender, aes(offender, victim, fill = share)) +
-  geom_tile(color = "white", linewidth = 0.8) +
-  slide_text(aes(label = pct(share), color = share >= 0.4), size = 2.7) +
-  facet_wrap(~offense, ncol = 2) +
-  scale_fill_gradient(low = site_colors[["gray_pale"]], high = site_colors[["navy"]], limits = c(0, 1), guide = "none") +
-  scale_color_manual(values = c(`TRUE` = "white", `FALSE` = site_colors[["text"]]), guide = "none") +
-  scale_x_discrete(labels = \(x) str_wrap(x, 12), position = "top") +
-  labs(
-    title = paste0("Recorded Offender's Race and Ethnicity, by Victim's, Violent Crimes, ", nibrs_year),
-    subtitle = "Each row sums to 100%: the share of a victim group's recorded offenders in each group",
-    x = "Offender", y = "Victim",
-    caption = slide_caption(
-      "Victims whose incident has at least one offender of known race. Mixed means the incident's offenders are of more than one group.",
-      "Hispanic people are of any race. These are not solve rates. Agencies reporting all 12 months to NIBRS, all states.",
-      source = nibrs_source
-    )
-  ) +
-  theme_slide() +
-  theme(axis.text.x = element_text(color = site_colors[["text"]], size = 7.5),
-        axis.text.y = element_text(color = site_colors[["text"]], size = 8.5),
-        axis.title = element_text(color = site_colors[["muted"]], size = 9),
-        panel.grid.major.y = element_blank(),
-        axis.line.x = element_blank(), axis.ticks.x = element_blank(),
-        panel.spacing.x = unit(1.5, "lines"), panel.spacing.y = unit(1.2, "lines"))
-save_nibrs(victim_offender_chart, "us-victim-offender-race", height = 7.6)
-victim_offender_chart
-```
-
-```{r}
-#| label: us-victim-offender-race-key-numbers
-#| results: asis
-same_group <- victim_offender |>
-  filter(as.character(victim_race_eth) == as.character(offender_race_eth)) |>
-  select(offense, victim_race_eth, share)
-for (o in violent_offenses) {
-  r <- filter(same_group, offense == o, victim_race_eth %in% c("Black", "White", "Hispanic"))
-  cat("- **", o, ":** recorded offender in the same group as the victim for ",
-      paste0(pct(r$share), " of ", r$victim_race_eth, " victims", collapse = ", "), ".\n", sep = "")
-}
-```
-
-## States: Black and White victims
-
-```{r}
-#| label: state-black-white
-#| fig-height: 9
-bw_colors <- c(Black = site_colors[["navy"]], White = site_colors[["slate"]])
-state_bw <- demo_solve |>
-  filter(offense == state_offense, victim_race_eth %in% c("Black", "White")) |>
-  mutate(victim_race_eth = fct_drop(victim_race_eth)) |>
-  solve_summary(state_abbr, victim_race_eth) |>
-  left_join(select(coverage, state_abbr, state_name, coverage), by = "state_abbr") |>
-  filter(coverage >= state_min_coverage) |>
-  filter(all(victims >= state_min_victims) && n() == 2, .by = state_abbr) |>
-  mutate(gap = rate[victim_race_eth == "White"] - rate[victim_race_eth == "Black"], .by = state_abbr) |>
-  mutate(state_name = fct_reorder(state_name, gap))
-us_bw <- demo_solve |>
-  filter(offense == state_offense, victim_race_eth %in% c("Black", "White")) |>
-  solve_summary(victim_race_eth)
-
-state_bw_chart <- ggplot(state_bw, aes(rate, state_name)) +
-  geom_line(aes(group = state_name), color = site_colors[["border"]], linewidth = 1.6) +
-  geom_point(aes(color = victim_race_eth), size = 2.6) +
-  scale_color_manual(values = bw_colors, name = NULL) +
-  scale_x_continuous(labels = percent, limits = c(0, 1), breaks = seq(0, 1, 0.25)) +
-  labs(
-    title = paste0("Aggravated Assault Solve Rates, Black vs. White Victims, by State, ", nibrs_year),
-    subtitle = paste0("Sorted by the gap, White minus Black, largest at the top. All states shown: ",
-                      pct(us_bw$rate[us_bw$victim_race_eth == "Black"]), " Black vs. ",
-                      pct(us_bw$rate[us_bw$victim_race_eth == "White"]), " White"),
-    x = NULL, y = NULL,
-    caption = slide_caption(
-      paste0("States where agencies reporting all 12 months to NIBRS serve at least ", pct(state_min_coverage),
-             " of residents and each group has at least ", state_min_victims, " victims."),
-      "Black and White victims are non-Hispanic or of unknown ethnicity. Solved means cleared by arrest or exceptional means.",
-      source = nibrs_source
-    )
-  ) +
-  theme_slide() +
-  theme(legend.position = "top", legend.justification = "left",
-        legend.text = element_text(size = 11, color = site_colors[["text"]]),
-        axis.text.y = element_text(color = site_colors[["text"]], size = 9),
-        panel.grid.major.y = element_line(color = site_colors[["grid"]], linewidth = 0.3),
-        axis.line.x = element_blank(), axis.ticks.x = element_blank())
-save_nibrs(state_bw_chart, "state-black-white", height = 9)
-state_bw_chart
-
-bw_range <- state_bw |>
-  distinct(state_name, gap) |>
-  arrange(desc(gap))
-```
-
-- **States shown:** `r nrow(bw_range)`.
-- **Largest gap:** `r bw_range$state_name[1]`, `r number(100 * bw_range$gap[1], accuracy = 1)` points.
-- **Smallest gap:** `r last(bw_range$state_name)`, `r number(100 * last(bw_range$gap), accuracy = 1)` points.
-- **States where Black victims' cases are solved more often:** `r sum(bw_range$gap < 0)`.
-
-## Ideas for the state section
-
-- **Small multiples of the main chart** for a handful of states chosen for contrast, such as the
-  largest and smallest gaps above, or states of interest to a project.
-- **The exceptional clearance share** of known-offender cases by state. Where exceptional
-  clearances carry the known-offender advantage, the gap reflects victims declining to cooperate
-  more than investigative success.
-- **Agency-level views** within one state, since the data keep each agency's ORI.
-- **Pooling 2023–2025** to steady homicide and rape by state, if a later pass needs them.
-- **Victim age**, which NIBRS also records, alone and with race and sex.
-- **Homicide by victim race and sex by state**, pooling 2023–2025, to compare with the site's
-  Supplementary Homicide Report charts.
-- **Model by state or agency size**, to see whether the within-agency gap is concentrated in
-  large departments.
